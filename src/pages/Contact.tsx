@@ -171,8 +171,8 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Local Focus Map Indicator */}
-      {/* <section className="relative h-[400px] border-b border-studio-line overflow-hidden grayscale bg-studio-line/20">
+      {/* Local Focus Map Indicator
+      <section className="relative h-[400px] border-b border-studio-line overflow-hidden grayscale bg-studio-line/20">
          <div className="absolute inset-0 studio-grid opacity-30" />
          <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center relative">
@@ -189,7 +189,7 @@ export default function Contact() {
                </p>
             </div>
          </div>
-      </section> }*/
+      </section> */}
     </motion.div>
   );
 }
