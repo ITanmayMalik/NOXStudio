@@ -122,7 +122,7 @@ export default function Navigation() {
 
             <div className="space-y-4 pt-12 border-t border-studio-line">
               <p className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-40">Contact Studio</p>
-              <p className="text-sm font-medium">hello@nox.studio</p>
+              <p className="text-sm font-medium">make an email.</p>
             </div>
           </motion.div>
         )}
