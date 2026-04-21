@@ -37,7 +37,7 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-60 mb-2 text-studio-text font-bold">Email us</h4>
-                <p className="text-sm font-medium">make an email.</p>
+                <p className="text-sm font-medium">info@noxstdio.com</p>
               </div>
             </div>
 
@@ -45,10 +45,10 @@ export default function Contact() {
               <div className="w-10 h-10 border border-studio-line flex items-center justify-center flex-shrink-0">
                 <Phone size={18} strokeWidth={1.5} />
               </div>
-              <div>
+              {/* <div>
                 <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-60 mb-2 text-studio-text font-bold">Call us</h4>
                 <p className="text-sm font-medium">get a number</p>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
