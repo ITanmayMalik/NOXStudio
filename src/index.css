@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-studio-bg: #FFFFFF;
+  --color-studio-text: #000000;
+  --color-studio-line: #DCDCDC;
+  --color-studio-line-dark: #707070;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  --animation-marquee: marquee 30s linear infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-studio-bg text-studio-text font-sans antialiased selection:bg-studio-text selection:text-studio-bg;
+  }
+
+  /* Thin 1px lines throughout the UI */
+  .grid-border {
+    @apply border-studio-line;
+  }
+
+  .grid-border-dark {
+    @apply border-studio-line-dark;
+  }
+}
+
+@layer components {
+  .studio-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, #DCDCDC 1px, transparent 1px),
+      linear-gradient(to bottom, #DCDCDC 1px, transparent 1px);
+    opacity: 0.2;
+  }
+
+  .menu-link {
+    @apply relative py-2 overflow-hidden block;
+  }
+
+  .menu-link::after {
+    content: '';
+    @apply absolute bottom-2 left-0 w-full h-[1px] bg-studio-text transform scale-x-0 transition-transform duration-300 origin-right;
+  }
+
+  .menu-link:hover::after {
+    @apply scale-x-100 origin-left;
+  }
+
+  .block-container {
+    @apply border-studio-line p-8 md:p-12;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 1px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-studio-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-studio-text;
+}
