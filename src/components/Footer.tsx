@@ -33,12 +33,12 @@ export default function Footer() {
               </div>
               <div className="flex items-start gap-4">
                 <Mail size={14} className="mt-0.5 opacity-60" />
-                <p className="text-xs font-medium">make an email.</p>
+                <p className="text-xs font-medium">info@noxstdio.com</p>
               </div>
-              <div className="flex items-start gap-4">
+              {/* <div className="flex items-start gap-4">
                 <Phone size={14} className="mt-0.5 opacity-60" />
                 <p className="text-xs font-medium">get a number.</p>
-              </div>
+              </div> */}
             </div>
           </div>
 
