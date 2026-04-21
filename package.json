@@ -1,16 +1,11 @@
 {
-  "name": "react-example",
+  "name": "nox-stdio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
-  "main": "server.js",
-  "engines": {
-    "node": ">=18.0.0"
-  },
   "scripts": {
-    "dev": "tsx server.js",
+    "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
-    "start": "node server.js",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
