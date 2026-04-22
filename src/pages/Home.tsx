@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PROJECTS } from '../constants';
 
 export default function Home() {
   return (
@@ -23,7 +24,7 @@ export default function Home() {
               transition={{ delay: 0.2 }}
               className="mb-6"
             >
-              <span className="text-[10px] uppercase tracking-[0.3em] opacity-60">Alberta / Canada — Studio 01</span>
+              <span className="text-[10px] uppercase tracking-[0.3em] opacity-60">North American Based -- Studio 01</span>
             </motion.div>
             <motion.h1 
               initial={{ y: 30, opacity: 0 }}
@@ -31,7 +32,7 @@ export default function Home() {
               transition={{ delay: 0.3 }}
               className="text-5xl md:text-[80px] font-bold leading-[0.9] tracking-tighter mb-12 max-w-2xl uppercase"
             >
-              Structured <br/> design for <br/> serious <br/> businesses.
+              Structured <br/> design for <br/> <span className="text-studio-line-dark italic">your</span> <br/> business.
             </motion.h1>
             
             <motion.p 
@@ -40,7 +41,7 @@ export default function Home() {
               transition={{ delay: 0.4 }}
               className="max-w-md text-sm leading-relaxed opacity-100 font-medium mb-12"
             >
-              We engineer high-performance design systems that provide architectural stability for growing brands. Based in Calgary, serving global standards.
+              We build well structured design systems that give your business a solid foundation to grow. North American based, we create uncompromising work for the local brands that keep your business moving.
             </motion.p>
 
             <motion.div
@@ -71,7 +72,7 @@ export default function Home() {
               <div className="border-t border-studio-line pt-4">
                 <p className="text-[10px] uppercase tracking-widest opacity-50 mb-4 font-bold">Current Status</p>
                 <div className="space-y-1 font-mono text-[10px] uppercase">
-                  <p className="opacity-90 font-bold">CALGARY, AB — {new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })} MST</p>
+                  <p className="opacity-90 font-bold">NORTH AMERICA — {new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })} MST</p>
                   <p className="text-green-700 font-bold">[ TAKING NEW PROJECTS ]</p>
                 </div>
               </div>
@@ -85,14 +86,22 @@ export default function Home() {
         </div>
 
         {/* Marquee or subtle secondary line */}
-        <div className="h-20 border-b border-studio-line flex items-center px-10 overflow-hidden whitespace-nowrap">
-          <div className="flex animate-marquee gap-20">
-            {[...Array(5)].map((_, i) => (
+        <div className="h-20 border-b border-studio-line flex items-center overflow-hidden whitespace-nowrap bg-studio-bg text-studio-text selection:bg-black selection:text-white">
+          <motion.div 
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ 
+              duration: 40, 
+              repeat: Infinity, 
+              ease: "linear" 
+            }}
+            className="flex gap-20 px-10 w-fit"
+          >
+            {[...Array(4)].map((_, i) => (
               <span key={i} className="font-mono text-[10px] uppercase tracking-[0.5em] opacity-60 font-bold">
-                Better Logos / Faster Websites / Real Social Content / Alberta Businesses
+                Better Logos / Faster Websites / Real Social Content / North American Businesses
               </span>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -101,9 +110,18 @@ export default function Home() {
         <div className="block-container border-b md:border-b-0 md:border-r">
           <h2 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 mb-12 font-bold">Latest Project</h2>
           <div className="aspect-[16/10] bg-black relative overflow-hidden group selection:bg-white selection:text-black">
-            <div className="absolute inset-0 flex items-center justify-center">
-               <span className="font-mono text-[10px] uppercase tracking-widest text-white/30">Project Display Placeholder</span>
-            </div>
+            {PROJECTS[0].image && PROJECTS[0].image !== "/placeholder_black.png" ? (
+              <img 
+                src={PROJECTS[0].image} 
+                alt={PROJECTS[0].title}
+                className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                referrerPolicy="no-referrer"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center">
+                 <span className="font-mono text-[10px] uppercase tracking-widest text-white/30">Project Display Placeholder</span>
+              </div>
+            )}
             <div className="absolute inset-0 border border-studio-text/20 pointer-events-none" />
             <div className="absolute inset-0 studio-grid opacity-10" />
           </div>

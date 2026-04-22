@@ -27,9 +27,21 @@ export default function Portfolio() {
             {/* Visual Pane */}
             <div className="md:col-span-12 lg:col-span-7 block-container bg-black/5 border-b lg:border-b-0 lg:border-r">
               <div className="aspect-[16/9] bg-black relative overflow-hidden group selection:bg-white selection:text-black">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 font-bold">Project Display Placeholder</span>
-                </div>
+                {project.image && project.image !== "/placeholder_black.png" ? (
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.display = 'none';
+                    }}
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 font-bold">Project Display Placeholder</span>
+                  </div>
+                )}
                 <div className="absolute inset-0 studio-grid opacity-10" />
               </div>
             </div>
