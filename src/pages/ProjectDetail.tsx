@@ -78,7 +78,7 @@ export default function ProjectDetail() {
         )}
         <div className="absolute inset-0 studio-grid opacity-10" />
         <div className="absolute bottom-8 left-8">
-           <span className="text-[8px] font-mono text-white/40 uppercase tracking-widest">Fig 1.0 — {project.title} Visual Assets</span>
+           <span className="text-[8px] font-mono text-white/40 uppercase tracking-widest">Fig 1.0 -- {project.title} Visual Assets</span>
         </div>
       </section>
 

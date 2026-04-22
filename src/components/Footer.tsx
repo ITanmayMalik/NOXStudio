@@ -29,7 +29,7 @@ export default function Footer() {
             <div className="space-y-4">
               <div className="flex items-start gap-4">
                 <MapPin size={14} className="mt-0.5 opacity-60" />
-                <p className="text-xs font-medium">North American Based</p>
+                <p className="text-xs font-medium">Calgary & Edmonton, Alberta, CA</p>
               </div>
               <div className="flex items-start gap-4">
                 <Mail size={14} className="mt-0.5 opacity-60" />
@@ -75,12 +75,12 @@ export default function Footer() {
            <div>
               <h4 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 mb-4 font-bold">Studio Statement</h4>
               <p className="text-sm max-w-sm leading-relaxed font-medium">
-                Helping businesses across North America build credit through clean, intentional design. We focus on results that matter for your bottom line.
+                Helping businesses everywhere build consistency through clean, intentional design. We operate locally out of Alberta, and deliver uncompromising work that competes globally.
               </p>
            </div>
            <div className="mt-6 flex justify-between items-end">
               <span className="text-[10px] font-mono opacity-40 tracking-widest">© {currentYear} NOX. STUDIO</span>
-              <span className="text-[10px] font-mono opacity-40 uppercase tracking-tighter">Engineered in North America</span>
+              <span className="text-[10px] font-mono opacity-40 uppercase tracking-tighter">Engineered in Alberta</span>
            </div>
         </div>
       </div>

@@ -58,7 +58,7 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-60 mb-2 text-studio-text font-bold">Where we are</h4>
-                <p className="text-sm font-medium">North American Based</p>
+                <p className="text-sm font-medium">Calgary & Edmonton, Alberta</p>
               </div>
             </div>
 

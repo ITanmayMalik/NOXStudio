@@ -42,8 +42,8 @@ export default function Services() {
         <div className="max-w-4xl">
           <h1 className="text-xs font-mono uppercase tracking-[0.4em] opacity-60 mb-12 font-bold">Capabilities</h1>
           <h2 className="text-4xl md:text-7xl font-bold leading-[1.1] tracking-tight">
-            Services built <br />
-            <span className="text-studio-line-dark">to help you grow.</span>
+            Design services built <br />
+            <span className="text-studio-line-dark">to scale your business.</span>
           </h2>
         </div>
       </section>
