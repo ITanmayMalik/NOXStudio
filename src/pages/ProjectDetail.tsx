@@ -61,12 +61,24 @@ export default function ProjectDetail() {
 
       {/* Main Image / Stage Section */}
       <section className="bg-black aspect-video relative overflow-hidden selection:bg-white selection:text-black border-b border-studio-line">
-        <div className="absolute inset-0 flex items-center justify-center">
-            <span className="font-mono text-xs uppercase tracking-[0.5em] text-white/20">Case Study Visual Module</span>
-        </div>
+        {project.image && project.image !== "/placeholder_black.png" ? (
+          <img 
+            src={project.image} 
+            alt={project.title}
+            className="w-full h-full object-cover grayscale"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = 'none';
+            }}
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+              <span className="font-mono text-xs uppercase tracking-[0.5em] text-white/20">Case Study Visual Module</span>
+          </div>
+        )}
         <div className="absolute inset-0 studio-grid opacity-10" />
         <div className="absolute bottom-8 left-8">
-           <span className="text-[8px] font-mono text-white/40 uppercase tracking-widest">Fig 1.0 — Primary Identity Breakdown</span>
+           <span className="text-[8px] font-mono text-white/40 uppercase tracking-widest">Fig 1.0 — {project.title} Visual Assets</span>
         </div>
       </section>
 

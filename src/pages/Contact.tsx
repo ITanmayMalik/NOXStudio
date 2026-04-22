@@ -58,7 +58,7 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-60 mb-2 text-studio-text font-bold">Where we are</h4>
-                <p className="text-sm font-medium">Calgary & Edmonton, Alberta</p>
+                <p className="text-sm font-medium">North American Based</p>
               </div>
             </div>
 
@@ -170,26 +170,6 @@ export default function Contact() {
           )}
         </div>
       </section>
-
-      {/* Local Focus Map Indicator
-      <section className="relative h-[400px] border-b border-studio-line overflow-hidden grayscale bg-studio-line/20">
-         <div className="absolute inset-0 studio-grid opacity-30" />
-         <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center relative">
-               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-10 pointer-events-none">
-                  {[...Array(20)].map((_, i) => (
-                    <div key={i} className="absolute inset-0 border border-studio-text rounded-full" style={{ transform: `scale(${i * 0.1})` }} />
-                  ))}
-               </div>
-               <h3 className="font-mono text-xl tracking-[0.8em] uppercase opacity-20 relative z-10">
-                  Western Canada Focus
-               </h3>
-               <p className="font-mono text-[10px] uppercase tracking-[0.5em] opacity-20 mt-4 relative z-10">
-                  Latitude: 51.0447° N / 53.5461° N
-               </p>
-            </div>
-         </div>
-      </section> */}
     </motion.div>
   );
 }
