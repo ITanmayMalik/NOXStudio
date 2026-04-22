@@ -24,7 +24,7 @@ export default function Home() {
               transition={{ delay: 0.2 }}
               className="mb-6"
             >
-              <span className="text-[10px] uppercase tracking-[0.3em] opacity-60">North American Based -- Studio 01</span>
+              <span className="text-[10px] uppercase tracking-[0.3em] opacity-60">Alberta / Canada -- Studio 01</span>
             </motion.div>
             <motion.h1 
               initial={{ y: 30, opacity: 0 }}
@@ -41,7 +41,7 @@ export default function Home() {
               transition={{ delay: 0.4 }}
               className="max-w-md text-sm leading-relaxed opacity-100 font-medium mb-12"
             >
-              We build well structured design systems that give your business a solid foundation to grow. North American based, we create uncompromising work for the local brands that keep your business moving.
+              We build high-performance visual systems and websites. Based in Alberta, engineered for the global stage. No fluff. Just results.
             </motion.p>
 
             <motion.div
@@ -72,7 +72,7 @@ export default function Home() {
               <div className="border-t border-studio-line pt-4">
                 <p className="text-[10px] uppercase tracking-widest opacity-50 mb-4 font-bold">Current Status</p>
                 <div className="space-y-1 font-mono text-[10px] uppercase">
-                  <p className="opacity-90 font-bold">NORTH AMERICA — {new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })} MST</p>
+                  <p className="opacity-90 font-bold">CALGARY, AB -- {new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })} MST</p>
                   <p className="text-green-700 font-bold">[ TAKING NEW PROJECTS ]</p>
                 </div>
               </div>
@@ -98,7 +98,7 @@ export default function Home() {
           >
             {[...Array(4)].map((_, i) => (
               <span key={i} className="font-mono text-[10px] uppercase tracking-[0.5em] opacity-60 font-bold">
-                Better Logos / Faster Websites / Real Social Content / North American Businesses
+                Better Logos / Faster Websites / Real Social Content / High-Performance Design
               </span>
             ))}
           </motion.div>
@@ -137,22 +137,22 @@ export default function Home() {
         </div>
 
         <div className="block-container flex flex-col justify-center">
-          <h2 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 mb-12 font-bold">Our Approach</h2>
+          <h2 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 mb-12 font-bold">Why us?</h2>
           <p className="text-2xl md:text-3xl leading-tight font-bold mb-8">
-            We don't do "one-size-fits-all" design. We build visual systems that actually help you stand out. Whether it's a new brand or a better website, we keep things simple and effective.
+            We don't do "one-size-fits-all" design. We build visual systems that actually help you stand out. Whether it's a new brand or a better website, we keep things simple and effective. 
           </p>
           <div className="space-y-4">
             <div className="flex items-center gap-4 py-3 border-t border-studio-line">
               <span className="font-mono text-[10px] opacity-60 font-bold">001</span>
-              <span className="text-xs uppercase tracking-widest font-bold">Simple over complex</span>
+              <span className="text-xs uppercase tracking-widest font-bold">Identity for the long haul</span>
             </div>
             <div className="flex items-center gap-4 py-3 border-t border-studio-line text-studio-line-dark">
               <span className="font-mono text-[10px] opacity-60 font-bold">002</span>
-              <span className="text-xs uppercase tracking-widest font-bold">Fast over flashy</span>
+              <span className="text-xs uppercase tracking-widest font-bold">Speed as a feature</span>
             </div>
             <div className="flex items-center gap-4 py-3 border-t border-studio-line border-b">
               <span className="font-mono text-[10px] opacity-60 font-bold">003</span>
-              <span className="text-xs uppercase tracking-widest font-bold">Real results over filler</span>
+              <span className="text-xs uppercase tracking-widest font-bold">Calculated growth</span>
             </div>
           </div>
         </div>
