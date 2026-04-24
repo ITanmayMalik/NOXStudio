@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROJECTS } from '../constants';
 
+
 export default function Portfolio() {
   return (
     <motion.div
