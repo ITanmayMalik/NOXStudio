@@ -78,8 +78,13 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="aspect-square w-full bg-black border-b md:border-b-0 border-studio-line flex items-center justify-center p-12 relative overflow-hidden selection:bg-white selection:text-black">
-              <span className="font-mono text-[8px] uppercase tracking-[0.4em] text-white/40 relative z-10 text-center">Service Module / Visual Placeholder</span>
+            <div className="aspect-square w-full bg-black border-b md:border-b-0 border-studio-line flex items-center justify-center relative overflow-hidden selection:bg-white selection:text-black">
+              <img 
+                src="/comingsoon.png" 
+                alt="Coming Soon"
+                className="w-full h-full object-cover opacity-60"
+                referrerPolicy="no-referrer"
+              />
               <div className="absolute inset-0 studio-grid opacity-10" />
             </div>
           </div>
@@ -118,9 +123,12 @@ export default function Home() {
                 referrerPolicy="no-referrer"
               />
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center">
-                 <span className="font-mono text-[10px] uppercase tracking-widest text-white/30">Project Display Placeholder</span>
-              </div>
+              <img 
+                src="/comingsoon.png" 
+                alt="Project coming soon"
+                className="w-full h-full object-cover opacity-40 grayscale"
+                referrerPolicy="no-referrer"
+              />
             )}
             <div className="absolute inset-0 border border-studio-text/20 pointer-events-none" />
             <div className="absolute inset-0 studio-grid opacity-10" />
