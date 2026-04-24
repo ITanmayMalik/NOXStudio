@@ -78,14 +78,15 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="aspect-square w-full bg-black border-b md:border-b-0 border-studio-line flex items-center justify-center relative overflow-hidden selection:bg-white selection:text-black">
+            <div className="aspect-square w-full border-b md:border-b-0 border-studio-line flex items-center justify-center relative overflow-hidden selection:bg-white selection:text-black">
               <img 
                 src="/comingsoon.png" 
                 alt="Coming Soon"
-                className="w-full h-full object-cover opacity-60"
+                // CHANGED: Removed "opacity-60" so it stays 100% visible
+                className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 studio-grid opacity-10" />
+              <div className="absolute inset-0 studio-grid opacity-10 pointer-events-none" />
             </div>
           </div>
         </div>
@@ -114,24 +115,25 @@ export default function Home() {
       <section className="grid grid-cols-1 md:grid-cols-2 border-x border-b border-studio-line bg-studio-bg">
         <div className="block-container border-b md:border-b-0 md:border-r">
           <h2 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 mb-12 font-bold">Latest Project</h2>
-          <div className="aspect-[16/10] bg-black relative overflow-hidden group selection:bg-white selection:text-black">
+          <div className="aspect-[16/10] relative overflow-hidden group selection:bg-white selection:text-black">
             {PROJECTS[0].image && PROJECTS[0].image !== "/placeholder_black.png" ? (
               <img 
                 src={PROJECTS[0].image} 
                 alt={PROJECTS[0].title}
-                className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                className="w-full h-full object-contain transition-all duration-700 group-hover:scale-105"
                 referrerPolicy="no-referrer"
               />
             ) : (
               <img 
                 src="/comingsoon.png" 
                 alt="Project coming soon"
-                className="w-full h-full object-cover opacity-40 grayscale"
+                // CHANGED: Removed "opacity-40" and "grayscale"
+                className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
               />
             )}
             <div className="absolute inset-0 border border-studio-text/20 pointer-events-none" />
-            <div className="absolute inset-0 studio-grid opacity-10" />
+            <div className="absolute inset-0 studio-grid opacity-10 pointer-events-none" />
           </div>
           <div className="mt-8 flex justify-between items-start">
             <div>
