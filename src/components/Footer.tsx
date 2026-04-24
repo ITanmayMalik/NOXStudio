@@ -19,7 +19,7 @@ export default function Footer() {
             </Link>
           </div>
           <div className="mt-8">
-             <img src="/noxstudiologo.png" alt="NOX Studio" className="h-20 w-auto invert opacity-50" />
+             <img src="/noxstudiologo.png" alt="NOX Studio" className="h-20 w-auto invert opacity-100" />
           </div>
         </div>
 
@@ -41,8 +41,8 @@ export default function Footer() {
           <div>
              <h4 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 mb-3 font-bold">Connect</h4>
              <div className="flex gap-6">
-                <a href="#" className="opacity-60 hover:opacity-100 transition-opacity"><Instagram size={18} /></a>
-                <a href="#" className="opacity-60 hover:opacity-100 transition-opacity"><Linkedin size={18} /></a>
+                <a href="https://www.instagram.com/noxstdio/" className="opacity-60 hover:opacity-100 transition-opacity"><Instagram size={18} /></a>
+                <a href="http://linkedin.com/company/noxstdio/" className="opacity-60 hover:opacity-100 transition-opacity"><Linkedin size={18} /></a>
              </div>
           </div>
         </div>
