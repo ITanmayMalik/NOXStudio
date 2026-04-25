@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 
+
 export default function About() {
   return (
     <motion.div

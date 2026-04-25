@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { name: 'Contact', path: '/contact' },
 ];
 
+
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
