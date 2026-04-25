@@ -61,6 +61,7 @@ export default function Footer() {
           </ul>
         </div>
 
+        
         <div className="block-container border-r border-white/10 py-6">
           <h4 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 mb-4 font-bold">Services</h4>
           <ul className="space-y-3">

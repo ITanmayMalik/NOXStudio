@@ -38,6 +38,7 @@ export const PROJECTS = [
       { step: "03 / DRAFTING", detail: "Deploying the brand identity across all touchpoints, producing viral-ready organic content, and fostering deep community interaction." },
       { step: "04 / PRECISION", detail: "Refining the community funnel and accelerating momentum to hit the 245k milestone, ultimately delivering a massive, self-sustaining audience." }
     ],
+    
     stats: [
       { label: "Followers", value: "+245k" },
       { label: "Leads", value: "+30%" },

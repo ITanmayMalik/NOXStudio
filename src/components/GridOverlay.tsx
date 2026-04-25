@@ -10,6 +10,7 @@ export default function GridOverlay() {
         ))}
       </div>
       
+      
       {/* Structural Decorative Lines */}
       <div className="absolute inset-y-0 left-0 w-[1px] bg-studio-line/20 ml-[20px] hidden lg:block" />
       <div className="absolute inset-y-0 right-0 w-[1px] bg-studio-line/20 mr-[20px] hidden lg:block" />
