@@ -1,72 +1,137 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import PageTransition from '../components/PageTransition';
+import SEO from '../components/SEO';
 
 
 export default function About() {
+  const capabilities = [
+    {
+      category: "Branding",
+      items: ["Visual ID", "Strategy", "Type Design"],
+      link: "/services#branding"
+    },
+    {
+      category: "Web",
+      items: ["React/Next.js", "UI/UX Engineering", "SEO Flow"],
+      link: "/services#website-developing"
+    },
+    {
+      category: "Social",
+      items: ["UGC Engines", "Paid Ad Design", "Content Ops"],
+      link: "/services#graphic-design-ugc"
+    },
+    {
+      category: "Tech",
+      items: ["Figma", "Custom Code", "AI Workflows"],
+      link: "/services#managed-hosting"
+    }
+  ];
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.8 }}
-      className="max-w-[1440px] mx-auto min-h-screen border-x border-studio-line"
-    >
-      <section className="grid grid-cols-1 md:grid-cols-12 border-b border-studio-line">
-        <div className="md:col-span-8 block-container md:border-r">
-          <h1 className="text-xs font-mono tracking-[0.4em] opacity-60 mb-12 font-bold">The Studio</h1>
-          <h2 className="text-4xl md:text-7xl font-bold leading-[1.1] tracking-tight mb-20 max-w-3xl">
-            We build brand identities and websites that work as hard as you do.
+    <PageTransition className="max-w-[1440px] mx-auto border-x border-studio-line font-sans">
+      <SEO 
+        title="The Studio | Design Philosophy & Capabilities" 
+        description="Learn about NOX Studio, an Alberta-based design studio helping businesses define their brand through strategic branding and high-performance web design in Calgary."
+      />
+      {/* Page Header */}
+      <section className="block-container border-b border-studio-line pt-32 pb-32 bg-pastel-blue/5">
+        <div className="max-w-4xl">
+          <h1 className="text-xs font-mono uppercase tracking-[0.4em] opacity-60 mb-12 font-bold">The Studio</h1>
+          <h2 className="text-5xl md:text-8xl font-display font-bold leading-[1] tracking-tight uppercase mb-12">
+            Brand <span className="text-studio-line-dark italic font-bold">identities</span> <br />
+            and websites <br />
+            that <span className="text-studio-line-dark italic font-bold">work</span>.
           </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-lg leading-relaxed text-studio-text">
-            <p className="font-medium">
-              NOX. Studio is a design shop based in Alberta. We skip the design fluff and get straight to building visual systems that actually work. Our job is to handle the branding and technical details so you can focus on what you do best, while making sure your business looks and feels the part.
-            </p>
-            <p className="font-medium">
-              We use a structured approach to every project. By sticking to simple grids and clear layouts, we create work that looks great and actually serves a purpose for you and your customers.
-            </p>
-          </div>
-        </div>
-        
-      <div className="md:col-span-4 bg-studio-text text-studio-bg block-container selection:bg-white! selection:text-black!">
-        <h3 className="text-xs font-mono uppercase tracking-[0.4em] opacity-60 mb-12 text-studio-line font-bold">What we value</h3>
-        <ul className="space-y-12">
-          <li>
-            <span className="block font-mono text-[10px] mb-2 opacity-60 font-bold">01 / HONESTY</span>
-            <p className="text-xl font-bold">We keep it real. No design jargon, just clear solutions that work.</p>
-          </li>
-          <li>
-            <span className="block font-mono text-[10px] mb-2 opacity-60 font-bold">02 / FOCUS</span>
-            <p className="text-xl font-bold">We focus on what matters to your brand and cut out the rest.</p>
-          </li>
-          <li>
-            <span className="block font-mono text-[10px] mb-2 opacity-60 font-bold">03 / LOCAL PRIDE</span>
-            <p className="text-xl font-bold">Proud to support the hard-working businesses across Calgary, Edmonton, and all of Alberta.</p>
-          </li>
-        </ul>
-      </div>
-      </section>
-
-
-      <section className="block-container py-32 flex flex-col md:flex-row gap-20 items-center justify-between">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl font-medium mb-6">Our Perspective</h2>
-          <p className="text-lg opacity-70">
-            We value engineering, trades, and hard work. Your visual identity should reflect that same level of competence. We don't just make things look good; we make them look like they're built to last.
+          <p className="text-xl md:text-2xl max-w-2xl leading-relaxed opacity-70 font-medium">
+             NOX Studio is a design studio based in Alberta. We help you figure out what your business actually stands for through strategic <Link to="/services" className="underline hover:opacity-100 transition-opacity mx-1">branding</Link> and high-performance <Link to="/services" className="underline hover:opacity-100 transition-opacity mx-1">web design</Link>.
           </p>
         </div>
-        <div className="w-full md:w-1/3 aspect-square border border-studio-line p-1 flex items-center justify-center">
-           <div className="w-full h-full border border-studio-line relative overflow-hidden group">
-              <img 
-                src="https://picsum.photos/seed/modern-landscape/800/800" 
-                alt="Alberta Context"
-                className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-110"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 studio-grid opacity-10" />
-           </div>
+      </section>
+
+      {/* Philosophy Section */}
+      <section className="grid grid-cols-1 md:grid-cols-2 border-b border-studio-line">
+        <div className="block-container border-b md:border-b-0 md:border-r border-studio-line bg-pastel-amber/10">
+          <h3 className="text-sm font-mono uppercase tracking-[0.4em] opacity-60 mb-12 font-bold">Our Take</h3>
+          <p className="text-2xl md:text-3xl font-display font-bold leading-tight mb-8">
+            We build brand identities and websites that work as hard as you do.
+          </p>
+          <p className="text-base opacity-70 leading-relaxed font-medium">
+            We handle the branding and technical details so you can focus on what you do best, while making sure your business looks and feels the part. We use a structured approach to every project, creating work that actually serves a purpose.
+          </p>
+        </div>
+        <div className="block-container flex flex-col justify-center bg-pastel-rose/5">
+          <div className="space-y-12">
+            <div>
+              <h4 className="text-xl font-display font-bold uppercase mb-4 font-bold">Precision First</h4>
+              <p className="text-sm opacity-60 leading-relaxed font-medium">We skip the design fluff and get straight to building visual systems that actually work.</p>
+            </div>
+            <div>
+              <h4 className="text-xl font-display font-bold uppercase mb-4 font-bold">Focus</h4>
+              <p className="text-sm opacity-60 leading-relaxed font-medium">We focus on what matters to your brand and cut out the rest, ensuring clarity across every touchpoint.</p>
+            </div>
+          </div>
         </div>
       </section>
-    </motion.div>
+
+      {/* Values Grid */}
+      <section className="border-b border-studio-line">
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-studio-line">
+          {[
+            { 
+              title: "Direct Communication", 
+              desc: "We give you what you need, not what you want to hear. If a request won't help your business, we'll tell you.",
+              bg: "bg-pastel-blue/20"
+            },
+            { 
+              title: "Strategic Clarity", 
+              desc: "We strip away the noise to find the core message. Minimalist design is about maximizing clarity.",
+              bg: "bg-pastel-green/20"
+            },
+            { 
+              title: "Professional Craft", 
+              desc: "We treat our work like a trade. We show up, we execute at a high level, and we deliver on our promises.",
+              bg: "bg-pastel-purple/20"
+            }
+          ].map((v, i) => (
+            <div key={i} className={`block-container ${v.bg}`}>
+              <h4 className="text-2xl font-display font-bold mb-6 uppercase tracking-tight">{v.title}</h4>
+              <p className="text-sm opacity-70 leading-relaxed font-medium">{v.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Tools & Capabilities */}
+      <section className="border-b border-studio-line bg-pastel-green/5">
+        <div className="pl-[45px] pr-0 pt-[40px] pb-0 h-[100px] border-b border-studio-line">
+          <h3 className="text-[15px] font-mono uppercase tracking-[0.4em] opacity-60 font-bold">Studio Capabilities</h3>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-studio-line">
+          {capabilities.map((cap, i) => (
+            <Link 
+              key={i} 
+              to={cap.link}
+              className="group block-container block hover:bg-black/75 hover:text-white transition-all duration-500"
+            >
+              <h5 className="text-xl font-display font-bold uppercase mb-8 group-hover:translate-x-2 transition-transform">{cap.category}</h5>
+              <div className="space-y-2 text-[10px] uppercase font-mono opacity-60 font-bold">
+                {cap.items.map((item, idx) => (
+                  <p key={idx} className="group-hover:opacity-100 transition-opacity">{item}</p>
+                ))}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-32 px-6 md:px-12 flex flex-col items-center text-center border-b border-studio-line bg-pastel-rose/10">
+        <h2 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-tighter mb-12 font-bold">Let's build your identity.</h2>
+        <Link to="/contact" className="btn-primary px-12">
+          Start Conversation
+        </Link>
+      </section>
+    </PageTransition>
   );
 }

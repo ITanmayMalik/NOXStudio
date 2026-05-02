@@ -1,17 +1,46 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { Send, MapPin, Phone, Mail, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import PageTransition from '../components/PageTransition';
+import SEO from '../components/SEO';
 
 
 export default function Contact() {
   const [formStatus, setFormStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const validateForm = (data: FormData): boolean => {
+    const errors: Record<string, string> = {};
+    const name = data.get('name') as string;
+    const email = data.get('email') as string;
+    const message = data.get('message') as string;
+
+    if (!name || name.trim().length < 2) {
+      errors.name = 'Full name required';
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.email = 'Valid email required';
+    }
+    if (!message || message.trim().length < 10) {
+      errors.message = 'Please provide more detail';
+    }
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormStatus('loading');
+    setFieldErrors({});
     
     const formData = new FormData(e.currentTarget);
+    if (!validateForm(formData)) {
+      setFormStatus('idle');
+      return;
+    }
+
     formData.append('access_key', 'b7866318-e4c9-40db-870b-63e4ea759b14');
 
     try {
@@ -19,7 +48,6 @@ export default function Contact() {
         method: 'POST',
         body: formData
       });
-
       const data = await response.json();
 
       if (data.success) {
@@ -27,150 +55,128 @@ export default function Contact() {
         (e.target as HTMLFormElement).reset();
       } else {
         setFormStatus('error');
-        setErrorMessage(data.message || 'Something went wrong. Please try again.');
+        setErrorMessage(data.message || 'Something went wrong.');
       }
     } catch (error) {
       setFormStatus('error');
-      setErrorMessage('Failed to connect to the server. Check your internet connection.');
+      setErrorMessage('Network connection failed.');
     }
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.8 }}
-      className="max-w-[1440px] mx-auto min-h-screen border-x border-studio-line"
-    >
-      <section className="grid grid-cols-1 md:grid-cols-12 border-b border-studio-line">
-        {/* Contact Info */}
-        <div className="md:col-span-5 block-container md:border-r py-20 md:py-32 flex flex-col justify-center">
-          <h1 className="text-xs font-mono uppercase tracking-[0.4em] opacity-60 mb-12 font-bold">Connect</h1>
-          <h2 className="text-4xl md:text-7xl font-bold tracking-tight mb-20 lowercase">
-            ready to start <br />
-            <span className="text-studio-line-dark">your project?</span>
+    <PageTransition className="max-w-[1440px] mx-auto border-x border-studio-line font-sans">
+      <SEO 
+        title="Inquire | Start Your Branding & Web Project"
+        description="Ready to professionalize your business? Get a custom quote for branding, web development, or managed hosting. Response within 72 hours."
+      />
+      {/* Header */}
+      <section className="block-container border-b border-studio-line pt-32 pb-32 bg-pastel-purple/5">
+        <div className="max-w-4xl">
+          <h1 className="text-xs font-mono uppercase tracking-[0.4em] opacity-60 mb-12 font-bold">Inquire</h1>
+          <h2 className="text-5xl md:text-8xl font-display font-bold leading-[1] tracking-tight uppercase mb-8">
+            Ready <span className="text-studio-line-dark italic font-bold">to</span> start <br />
+            your project?
           </h2>
-
-          <div className="space-y-12">
-            <div className="flex gap-6 items-start">
-              <div className="w-10 h-10 border border-studio-line flex items-center justify-center flex-shrink-0">
-                <MapPin size={18} strokeWidth={1.5} />
-              </div>
-              <div>
-                <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-60 mb-2 text-studio-text font-bold">Where we are</h4>
-                <p className="text-sm font-medium">Calgary & Edmonton, Alberta</p>
-              </div>
-            </div>
-
-            <div className="flex gap-6 items-start">
-              <div className="w-10 h-10 border border-studio-line flex items-center justify-center flex-shrink-0">
-                <Mail size={18} strokeWidth={1.5} />
-              </div>
-              <div>
-                <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-60 mb-2 text-studio-text font-bold">Email us</h4>
-                <p className="text-sm font-medium">info@noxstdio.com</p>
-              </div>
-            </div>
-          </div>
+          <p className="text-xl md:text-2xl max-w-2xl leading-relaxed opacity-70 font-medium">
+            We work with and around your budget to provide high-end results. Response time &lt;72 hours.
+          </p>
         </div>
+      </section>
 
-        {/* Contact Form */}
-        <div className="md:col-span-7 bg-black/5 block-container py-20 md:py-32 selection:bg-black selection:text-white">
+      {/* Main Grid */}
+      <section className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-studio-line border-b border-studio-line">
+        {/* Form Section */}
+        <div className="md:col-span-7 block-container bg-pastel-blue/5">
           {formStatus === 'success' ? (
             <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="max-w-xl mx-auto flex flex-col items-center justify-center text-center space-y-6 py-20"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="py-24 text-center bg-pastel-green/10"
             >
-              <div className="w-20 h-20 border border-black flex items-center justify-center">
-                <CheckCircle2 size={40} strokeWidth={1} />
-              </div>
-              <h3 className="text-2xl font-bold lowercase tracking-tight">Message Received</h3>
-              <p className="text-xs font-mono uppercase tracking-widest opacity-60 max-w-xs leading-relaxed">
-                Thank you for reaching out. A studio representative will contact you shortly.
-              </p>
-              <button 
-                onClick={() => setFormStatus('idle')}
-                className="text-[10px] font-mono uppercase tracking-widest border-b border-black pb-1 hover:opacity-60 transition-opacity"
-              >
-                Send another message
-              </button>
+              <CheckCircle2 size={48} className="mx-auto mb-6 text-green-500" />
+              <h3 className="text-2xl font-display font-bold uppercase mb-4">Transmission Received</h3>
+              <p className="text-sm opacity-60 font-medium mb-8">We will review your project and get back to you within one business day.</p>
+              <button onClick={() => setFormStatus('idle')} className="btn-secondary">Send Another</button>
             </motion.div>
           ) : (
-            <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-12">
-              {formStatus === 'error' && (
-                <div className="p-4 border border-red-200 bg-red-50 text-red-600 flex items-center gap-3 text-xs font-bold uppercase tracking-wider">
-                  <AlertCircle size={16} />
-                  {errorMessage}
-                </div>
-              )}
-              
+            <form onSubmit={handleSubmit} className="space-y-12">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div className="space-y-2 border-b border-studio-line pb-2 focus-within:border-studio-text transition-colors">
-                  <label className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 font-bold">Your Name</label>
-                  <input 
-                    name="name"
-                    type="text" 
-                    required
-                    placeholder="E.G. JOHN SMITH"
-                    className="w-full bg-transparent border-none outline-none text-sm placeholder:opacity-50 uppercase tracking-widest font-bold"
-                  />
+                <div className="space-y-2 border-b border-studio-line pb-4 focus-within:border-pastel-blue-muted transition-colors transition-all duration-300">
+                  <label className="text-[10px] font-mono uppercase tracking-widest opacity-50 font-bold">Your Name</label>
+                  <input name="name" type="text" placeholder="John Doe" className="w-full bg-transparent outline-none text-sm font-bold uppercase" />
+                  {fieldErrors.name && <p className="text-[8px] text-red-500 font-bold uppercase">{fieldErrors.name}</p>}
                 </div>
-                <div className="space-y-2 border-b border-studio-line pb-2 focus-within:border-studio-text transition-colors">
-                  <label className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 font-bold">Company</label>
-                  <input 
-                    name="company"
-                    type="text" 
-                    placeholder="E.G. LOCAL COFFEE SHOP"
-                    className="w-full bg-transparent border-none outline-none text-sm placeholder:opacity-50 uppercase tracking-widest font-bold"
-                  />
+                <div className="space-y-2 border-b border-studio-line pb-4 focus-within:border-pastel-purple-muted transition-colors">
+                  <label className="text-[10px] font-mono uppercase tracking-widest opacity-50 font-bold">Email</label>
+                  <input name="email" type="email" placeholder="john@example.com" className="w-full bg-transparent outline-none text-sm font-bold uppercase" />
+                  {fieldErrors.email && <p className="text-[8px] text-red-500 font-bold uppercase">{fieldErrors.email}</p>}
                 </div>
               </div>
 
-              <div className="space-y-2 border-b border-studio-line pb-2 focus-within:border-studio-text transition-colors">
-                <label className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 font-bold">Email Address</label>
-                <input 
-                  name="email"
-                  type="email" 
-                  required
-                  placeholder="MAIL@DOMAIN.COM"
-                  className="w-full bg-transparent border-none outline-none text-sm placeholder:opacity-50 uppercase tracking-widest font-bold"
-                />
+              <div className="space-y-2 border-b border-studio-line pb-4 focus-within:border-pastel-green-muted transition-colors">
+                <label className="text-[10px] font-mono uppercase tracking-widest opacity-50 font-bold">Project Category</label>
+                <select name="category" className="w-full bg-transparent outline-none text-sm font-bold uppercase">
+                  <option>Branding</option>
+                  <option>Website Engineering</option>
+                  <option>Content / UGC</option>
+                  <option>Managed Hosting</option>
+                  <option>Other / Custom</option>
+                </select>
               </div>
 
-              <div className="space-y-2 border-b border-studio-line pb-2 focus-within:border-studio-text transition-colors">
-                <label className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-60 font-bold">What do you need help with?</label>
-                <textarea 
-                  name="message"
-                  required
-                  rows={4}
-                  placeholder="TELL US ABOUT YOUR PROJECT GOALS..."
-                  className="w-full bg-transparent border-none outline-none text-sm placeholder:opacity-50 uppercase tracking-widest resize-none font-bold"
-                ></textarea>
+              <div className="space-y-2 border-b border-studio-line pb-4 focus-within:border-pastel-rose-muted transition-colors">
+                <label className="text-[10px] font-mono uppercase tracking-widest opacity-50 font-bold">Message</label>
+                <textarea name="message" rows={4} placeholder="Describe your objectives..." className="w-full bg-transparent outline-none text-sm font-bold uppercase resize-none h-32" />
+                {fieldErrors.message && <p className="text-[8px] text-red-500 font-bold uppercase">{fieldErrors.message}</p>}
               </div>
 
-              <button 
-                type="submit" 
-                disabled={formStatus === 'loading'}
-                className="group w-full md:w-auto px-12 py-6 bg-studio-text text-studio-bg flex items-center justify-between gap-6 uppercase block text-xs font-bold transition-all hover:bg-studio-line-dark disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {formStatus === 'loading' ? (
-                  <>
-                    Sending...
-                    <Loader2 size={14} className="animate-spin" />
-                  </>
-                ) : (
-                  <>
-                    Send Message
-                    <Send size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  </>
-                )}
+              <button type="submit" disabled={formStatus === 'loading'} className="btn-primary w-full md:w-auto">
+                {formStatus === 'loading' ? 'Transmitting...' : 'Send Inquiry'} <Send size={14} />
               </button>
             </form>
           )}
         </div>
+
+        {/* Sidebar Info */}
+        <div className="md:col-span-5 flex flex-col divide-y divide-studio-line">
+          <div className="block-container bg-pastel-amber/5">
+            <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-50 mb-8 font-bold">Direct Channels</h4>
+            <div className="space-y-12">
+              <a href="mailto:info@noxstdio.com" className="block group">
+                <p className="text-[10px] uppercase opacity-40 mb-1 font-bold">Email</p>
+                <p className="text-xl font-display font-medium border-b border-transparent group-hover:border-studio-text inline-block">info@noxstdio.com</p>
+              </a>
+            </div>
+          </div>
+
+          <div className="block-container bg-studio-text text-studio-bg selection:bg-white! selection:text-black!">
+            <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-50 mb-8 font-bold">Studio Ethics</h4>
+            <div className="space-y-6">
+              <div className="flex gap-4">
+                <div className="text-xs font-mono opacity-40">01</div>
+                <p className="text-sm font-medium leading-relaxed">No pressure sales. Only pure strategic consultation.</p>
+              </div>
+              <div className="flex gap-4">
+                <div className="text-xs font-mono opacity-40">02</div>
+                <p className="text-sm font-medium leading-relaxed">Fast response commitment. Expect a reply within 24 hours.</p>
+              </div>
+              <div className="flex gap-4">
+                <div className="text-xs font-mono opacity-40">03</div>
+                <p className="text-sm font-medium leading-relaxed">Strict confidentiality. Your project data is safe with us.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
-    </motion.div>
+
+      {/* Map/Location Section Placeholder */}
+      <section className="h-64 border-b border-studio-line flex items-center justify-center bg-pastel-blue/10 overflow-hidden relative">
+        <div className="absolute inset-0 studio-grid opacity-10"></div>
+        <div className="relative text-center">
+          <MapPin size={32} className="mx-auto mb-4 opacity-20" />
+          <p className="text-[10px] font-mono uppercase tracking-widest font-bold">Based in Calgary, AB / Serving Global Markets</p>
+        </div>
+      </section>
+    </PageTransition>
   );
 }
