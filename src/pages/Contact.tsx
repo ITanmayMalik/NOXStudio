@@ -66,8 +66,9 @@ export default function Contact() {
   return (
     <PageTransition className="max-w-[1440px] mx-auto border-x border-studio-line font-sans">
       <SEO 
-        title="Inquire | Start Your Branding & Web Project"
-        description="Ready to professionalize your business? Get a custom quote for branding, web development, or managed hosting. Response within 72 hours."
+        title="Contact NOX Studio | Branded Design Inquiries"
+        description="Ready to start your branding or web project? Contact NOX Studio in Calgary for a custom quote. We respond to all Alberta inquiries within 48-72 hours."
+        canonical="https://www.noxstdio.com/contact"
       />
       {/* Header */}
       <section className="block-container border-b border-studio-line pt-32 pb-32 bg-pastel-purple/5">
@@ -78,7 +79,7 @@ export default function Contact() {
             your project?
           </h2>
           <p className="text-xl md:text-2xl max-w-2xl leading-relaxed opacity-70 font-medium">
-            We work with and around your budget to provide high-end results. Response time &lt;72 hours.
+            We work with and around your budget to provide high-end results.
           </p>
         </div>
       </section>
@@ -158,7 +159,7 @@ export default function Contact() {
               </div>
               <div className="flex gap-4">
                 <div className="text-xs font-mono opacity-40">02</div>
-                <p className="text-sm font-medium leading-relaxed">Fast response commitment. Expect a reply within 24 hours.</p>
+                <p className="text-sm font-medium leading-relaxed">Fast response commitment. Expect a reply within 48 - 72 hours.</p>
               </div>
               <div className="flex gap-4">
                 <div className="text-xs font-mono opacity-40">03</div>

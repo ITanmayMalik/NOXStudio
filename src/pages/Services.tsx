@@ -10,9 +10,9 @@ const SERVICES_DETAILED = [
     id: "branding",
     title: "Branding",
     outcome: "Establishing a visual voice that commands attention.",
-    description: "We help you figure out what your business actually stands for. It's more than just a logo - it's about creating a language that tells your story clearly. View our latest branding work in our <Link to='/portfolio' className='underline hover:opacity-100 transition-opacity'>portfolio</Link>.",
+    description: "We help you figure out what your business actually stands for. It's more than just a logo - it's about creating a language that tells your story clearly. View our latest branding work in our portfolio.",
     deliverables: ["Primary & Secondary Logos", "Type System & Color Palette", "Visual Direction", "Brand Guidelines", "Social Media Kits"],
-    timeline: "2-4 Weeks",
+    timeline: "1-2 Weeks",
     anchor: "Flexible / Projects vary",
     bg: "bg-pastel-blue/20"
   },
@@ -20,9 +20,9 @@ const SERVICES_DETAILED = [
     id: "website-developing",
     title: "Website Developing",
     outcome: "Websites that actually work and convert.",
-    description: "We build websites that are fast, easy to use, and designed to help you connect with your customers. Check out our <Link to='/portfolio' className='underline hover:opacity-100 transition-opacity'>web design case studies</Link> for examples of high-performance builds.",
+    description: "We build websites that are fast, easy to use, and designed to help you connect with your customers. Check out our portfolio for some examples of high-performance builds.",
     deliverables: ["Custom UI/UX Design", "Responsive Development", "CMS Integration", "SEO Foundation", "Performance Optimization"],
-    timeline: "4-8 Weeks",
+    timeline: "1-2 Weeks",
     anchor: "Flexible / Projects vary",
     bg: "bg-pastel-green/20"
   },
@@ -67,8 +67,9 @@ export default function Services() {
   return (
     <PageTransition className="max-w-[1440px] mx-auto border-x border-studio-line font-sans">
       <SEO 
-        title="Branding & Web Development Services | Calgary"
-        description="Specialized design services including visual identity branding, high-performance website development, and managed hosting for serious Alberta businesses."
+        title="Design Services | Global Branding & Web Development"
+        description="NOX Studio provides specialized branding, website development, and managed hosting for businesses globally, headquartered in Calgary, Alberta."
+        canonical="https://www.noxstdio.com/services"
       />
       {/* Intro */}
       <section className="block-container border-b border-studio-line pt-32 pb-24 bg-pastel-amber/10">

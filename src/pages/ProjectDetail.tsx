@@ -29,8 +29,9 @@ export default function ProjectDetail() {
       className="max-w-[1440px] mx-auto min-h-screen border-x border-studio-line selection:bg-studio-text selection:text-studio-bg"
     >
       <SEO 
-        title={`${project.title} | Case Study`}
-        description={`${project.title} - ${project.category} case study in Alberta: ${project.problem.substring(0, 150)}...`}
+        title={`${project.title} | NOX Projects`}
+        description={`${project.title} - A ${project.category} case study by NOX Studio in Alberta: ${project.problem.substring(0, 150)}...`}
+        canonical={`https://www.noxstdio.com/portfolio/${project.id}`}
         ogType="article"
       />
       {/* Header / Intro Section */}
@@ -69,9 +70,9 @@ export default function ProjectDetail() {
           <img 
             src={project.image} 
             alt={project.title}
-            // CHANGED: Removed "grayscale"
             className="w-full h-full object-contain"
             referrerPolicy="no-referrer"
+            loading="lazy"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
             }}

@@ -23,8 +23,9 @@ export default function Portfolio() {
   return (
     <PageTransition className="max-w-[1440px] mx-auto border-x border-studio-line font-sans">
       <SEO 
-        title="Selected Portfolio | Branding & Web Case Studies"
-        description="Explore our high-impact portfolio of projects in branding and web development for Alberta-based startups and established businesses."
+        title="Portfolio of Design Projects | NOX Studio"
+        description="View selected NOX Projects. High-impact case studies in branding, web development, and visual systems for Alberta-based startups and businesses."
+        canonical="https://www.noxstdio.com/portfolio"
       />
       {/* Intro Section */}
       <section className="block-container border-b border-studio-line pt-32 pb-24 bg-pastel-amber/5">
@@ -81,6 +82,7 @@ export default function Portfolio() {
                    alt={project.title}
                    className="w-full h-full object-contain"
                    referrerPolicy="no-referrer"
+                   loading="lazy"
                  />
                </motion.div>
             </div>
