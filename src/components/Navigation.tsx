@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
@@ -47,35 +47,35 @@ export default function Navigation() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8 md:gap-12">
-          {NAV_LINKS.map((link) => {
+        <div className="hidden md:flex items-center gap-10">
+          {NAV_LINKS.filter(l => l.path !== '/contact').map((link) => {
             const isActive = location.pathname === link.path;
-            const isContact = link.path === '/contact';
-            
-            if (isContact) {
-              return (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className="bg-studio-text text-studio-bg px-4 py-1.5 text-[11px] font-bold tracking-widest uppercase hover:bg-studio-line-dark transition-colors"
-                >
-                  Contact
-                </Link>
-              );
-            }
-
             return (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-[11px] font-bold tracking-widest uppercase transition-opacity ${
-                  isActive ? 'opacity-100 underline decoration-2 underline-offset-[12px]' : 'opacity-90 hover:opacity-100 hover:underline hover:decoration-2 hover:underline-offset-[12px]'
+                className={`relative text-[10px] font-bold tracking-[0.2em] uppercase transition-all font-sans hover:opacity-100 ${
+                  isActive ? 'opacity-100' : 'opacity-50'
                 }`}
               >
                 {link.name}
+                {isActive && (
+                  <motion.div 
+                    layoutId="nav-underline"
+                    className="absolute -bottom-1 left-0 w-full h-[1px] bg-studio-text" 
+                  />
+                )}
               </Link>
             );
           })}
+          
+          <Link
+            to="/contact"
+            className="btn-primary py-3 px-6 text-[9px] group"
+          >
+            Get a Quote
+            <span className="absolute inset-0 bg-pastel-amber opacity-0 group-hover:opacity-20 transition-opacity"></span>
+          </Link>
         </div>
 
         {/* Mobile Toggle */}

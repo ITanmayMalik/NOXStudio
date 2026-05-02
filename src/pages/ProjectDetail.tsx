@@ -1,8 +1,10 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Clock, MapPin, Tag } from 'lucide-react';
 import { PROJECTS } from '../constants';
+import PageTransition from '../components/PageTransition';
+import SEO from '../components/SEO';
 
 export default function ProjectDetail() {
   const { id } = useParams();
@@ -11,6 +13,7 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="min-h-screen flex items-center justify-center">
+        <SEO title="Project Not Found" />
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
           <Link to="/portfolio" className="text-studio-line-dark hover:text-studio-text flex items-center gap-2 justify-center font-bold uppercase text-xs tracking-widest">
@@ -22,15 +25,16 @@ export default function ProjectDetail() {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.8 }}
+    <PageTransition
       className="max-w-[1440px] mx-auto min-h-screen border-x border-studio-line selection:bg-studio-text selection:text-studio-bg"
     >
+      <SEO 
+        title={`${project.title} | Case Study`}
+        description={`${project.title} - ${project.category} case study in Alberta: ${project.problem.substring(0, 150)}...`}
+        ogType="article"
+      />
       {/* Header / Intro Section */}
-      <section className="block-container border-b border-studio-line py-20 md:py-32">
+      <section className="block-container border-b border-studio-line py-20 md:py-32 bg-pastel-blue/5">
         <Link 
           to="/portfolio" 
           className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] opacity-40 hover:opacity-100 transition-opacity mb-12 font-bold"
@@ -103,7 +107,7 @@ export default function ProjectDetail() {
            </div>
         </div>
 
-        <div className="md:col-span-5 block-container py-24 space-y-16">
+        <div className="md:col-span-5 block-container py-24 space-y-16 bg-pastel-amber/5">
           <div className="space-y-12">
             <h3 className="text-[10px] font-mono uppercase tracking-[0.4em] opacity-40 font-bold">The Process</h3>
             <div className="space-y-8">
@@ -134,7 +138,7 @@ export default function ProjectDetail() {
       </section>
 
       {/* Footer Nav */}
-      <section className="grid grid-cols-2 divide-x divide-studio-line border-b border-studio-line">
+      <section className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-studio-line border-b border-studio-line">
          <Link 
           to="/portfolio" 
           className="block-container selection:bg-black selection:text-white hover:bg-studio-text hover:text-studio-bg transition-colors group flex items-center justify-between"
@@ -144,6 +148,16 @@ export default function ProjectDetail() {
                <span className="text-xs uppercase tracking-widest font-bold">Return to Works</span>
             </div>
             <ArrowLeft size={16} />
+         </Link>
+         <Link 
+          to="/services" 
+          className="block-container selection:bg-black selection:text-white hover:bg-studio-text hover:text-studio-bg transition-colors group flex items-center justify-between"
+         >
+            <div className="flex flex-col gap-2">
+               <span className="text-[8px] font-mono opacity-40 uppercase tracking-widest font-bold">Offerings</span>
+               <span className="text-xs uppercase tracking-widest font-bold">View Services</span>
+            </div>
+            <ArrowUpRight size={16} />
          </Link>
          <Link 
           to="/contact" 
@@ -156,6 +170,6 @@ export default function ProjectDetail() {
             <ArrowUpRight size={16} />
          </Link>
       </section>
-    </motion.div>
+    </PageTransition>
   );
 }

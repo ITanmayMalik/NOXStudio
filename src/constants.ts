@@ -79,9 +79,9 @@ export const PROJECTS = [
   {
     id: "stats-tracker",
     displayId: "03",
-    title: "Custom Sports Stats Tracker",
+    title: "Custom Sports Stats Tracker (Website/App)",
     location: "EDMONTON, AB",
-    category: "Website Development",
+    category: "Web & App Development",
     year: "2025",
     problem: "A local sports league wanted a way to track player stats and display them on their website. Off-the-shelf solutions were too generic and didn't fit their needs of tracking custom stats.",
     system: "we built a custom web app that allows them to input player stats after each game and automatically updates a public-facing leaderboard on their site. The design is clean and matches their exact needs, tracking EVERY LITTLE STAT.",
@@ -99,6 +99,53 @@ export const PROJECTS = [
       { label: "Tracking Accuracy", value: "100% (Custom Metrics Supported)" },
       { label: "Coaching Efficiency", value: "+70% (Easier to use mid game)" },
       { label: "Audience Engagement", value: "+45%" }
+    ]
+  },
+  {
+    id: "startup-marketing",
+    displayId: "04",
+    title: "Startup Marketing Engine",
+    location: "REMOTE / CANADA",
+    category: "Branding, Web & Hosting",
+    year: "2025",
+    problem: "A growth-stage startup needed a high-performance marketing site and a cohesive visual identity that could handle rapid scaling and clearly communicate complex technical features.",
+    system: "We executed a full branding overhaul and built a specialized marketing engine with a focus on load speeds, clear CTAs, and a robust hosting infrastructure designed for high-traffic spikes.",
+    result: "The launch resulted in a significant increase in lead conversion and reliable performance during their series funding announcement.",
+    image: "/marketingwebsite.png",
+    fullDescription: "When you're a startup moving this fast, your website and brand shouldn't be the things holding you back. We built this marketing site and redid their entire visual identity to be a genuine engine for growth - one that actually explains technical features without putting people to sleep. We prioritized a speed-first architecture to make sure it wouldn't crash when traffic spiked during their funding news. Beyond just the look, we moved them over to our managed hosting stack, which basically means they never have to worry about the site going down while they're focused on building their own product. Since the move, they've seen actual leads coming in through the site that actually understand what they're buying.",
+    process: [
+      { step: "01 / DISCOVERY", detail: "Getting into the weeds of the product roadmap to figure out how to talk about technical value properly." },
+      { step: "02 / ARCHITECTURE", detail: "Building a site structure that makes sense to people and guides them naturally toward a call to action." },
+      { step: "03 / DEPLOYMENT", detail: "Setting up the full infrastructure with global CDN delivery so the site is fast everywhere on earth." },
+      { step: "04 / OPTIMIZATION", detail: "Ongoing monitoring to make sure users are actually doing what we want them to do on the page." }
+    ],
+    stats: [
+      { label: "Conversion Rate", value: "+24%" },
+      { label: "Uptime", value: "99.9%" },
+      { label: "Load Speed", value: "<1s" }
+    ]
+  },
+  {
+    id: "cafe-upgrade",
+    displayId: "05",
+    title: "Local Cafe Transformation",
+    location: "CALGARY, AB",
+    category: "Branding, Web & Hosting",
+    year: "2025",
+    problem: "An established cafe had a dated, non-mobile-friendly site and a visual identity that didn't match the quality of their product, making it difficult for newcomers to find them or view the menu.",
+    system: "We completely refreshed their branding and redesigned the digital experience, focusing on a mobile-first menu and intentional photography, all backed by our managed hosting for zero downtime.",
+    result: "Increased foot traffic and a 40% rise in mobile menu views within the first month of launch.",
+    image: "/cafemenu.png",
+    fullDescription: "This one was all about helping a local spot feel as good online as it does when you walk through the doors. Their old site and branding were really falling behind, so we tightened up their whole look to match the high-quality coffee they're serving every day. We stripped away the clutter and put the focus exactly where it belongs: the food and the location. We worked with them on some honest photography that doesn't feel like stock images, and built a menu that's actually easy to read on a small screen. It's now hosted on our managed service, so it stays fast and reliable even when they get a weekend rush. It's been great to see more new faces showing up at the cafe because they finally found the menu properly online.",
+    process: [
+      { step: "01 / AUDIT", detail: "Figuring out exactly where people were getting stuck on the old site." },
+      { step: "02 / VISUAL RESET", detail: "Coming up with a look that matches the vibe and personality of the physical cafe." },
+      { step: "03 / MOBILE-FIRST BUILD", detail: "Developing a menu that's lightweight and actually works when you're browsing on the go." },
+      { step: "04 / HOSTING SETUP", detail: "Moving them over to our managed hosting so they never have to think about 'tech stuff' again." }
+    ],
+    stats: [
+      { label: "Mobile Menu Views", value: "+42%" },
+      { label: "Bounce Rate", value: "-35%" }
     ]
   }
 ];
