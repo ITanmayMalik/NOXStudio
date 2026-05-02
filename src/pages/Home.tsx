@@ -10,8 +10,9 @@ export default function Home() {
   return (
     <PageTransition className="max-w-[1440px] mx-auto border-x border-studio-line font-sans">
       <SEO 
-        title="Branding & Web Design Studio | Calgary, Alberta"
-        description="Premier Alberta branding and web design studio in Calgary. We build minimalist, high-impact visual systems and high-performance websites for businesses that value speed and precision."
+        title="Branding & Web Design Studio | NOX Studio"
+        description="NOX Studio (NOX.) is a global branding and web design studio headquartered in Calgary, Alberta. High-performance visual systems and websites for businesses worldwide."
+        canonical="https://www.noxstdio.com/"
       />
       {/* Hero Section */}
       <section className="min-h-[85vh] flex flex-col bg-pastel-blue/5">
@@ -111,6 +112,7 @@ export default function Home() {
                 alt="Studio Visual"
                 className="w-full h-full object-contain"
                 referrerPolicy="no-referrer"
+                loading="lazy"
               />
               <div className="absolute inset-0 studio-grid opacity-10 pointer-events-none" />
             </div>
@@ -206,7 +208,7 @@ export default function Home() {
         </div>
         <div className="flex items-center justify-center p-12 bg-pastel-green/5">
           <div className="max-w-sm text-center">
-            <h3 className="text-2xl font-display font-bold mb-8 italic">"We work with businesses of all sizes to build clear, honest visual systems that help them connect with their audience."</h3>
+            <h3 className="text-2xl font-display font-bold mb-8">"We work with businesses of all sizes to build clear, honest visual systems that help them connect with their audience."</h3>
             <div className="w-12 h-[1px] bg-studio-line mx-auto mb-8"></div>
             <p className="text-[10px] font-mono uppercase tracking-widest opacity-60 font-bold">Studio Ethics 01</p>
           </div>

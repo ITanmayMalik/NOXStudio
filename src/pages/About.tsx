@@ -32,8 +32,9 @@ export default function About() {
   return (
     <PageTransition className="max-w-[1440px] mx-auto border-x border-studio-line font-sans">
       <SEO 
-        title="The Studio | Design Philosophy & Capabilities" 
-        description="Learn about NOX Studio, an Alberta-based design studio helping businesses define their brand through strategic branding and high-performance web design in Calgary."
+        title="About NOX Studio | Global Branding & Design" 
+        description="Learn about NOX Studio (NOX.), a global design agency based in Calgary. We help businesses worldwide define their identity through strategic branding and web design."
+        canonical="https://www.noxstdio.com/about"
       />
       {/* Page Header */}
       <section className="block-container border-b border-studio-line pt-32 pb-32 bg-pastel-blue/5">
