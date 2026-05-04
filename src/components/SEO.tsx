@@ -7,6 +7,7 @@ interface SEOProps {
   canonical?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  keywords?: string;
 }
 
 export default function SEO({ 
@@ -14,18 +15,20 @@ export default function SEO({
   description, 
   canonical, 
   ogType = 'website',
-  ogImage = 'https://noxstdio.com/favicon.png' 
+  ogImage = 'https://www.noxstdio.com/noxstudiologo.png',
+  keywords
 }: SEOProps) {
   const siteName = 'NOX. Studio';
-  const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | High-Performance Design Calgary`;
-  const defaultDesc = 'Premier Alberta branding and web design studio. We build minimalist, high-impact visual systems for businesses that value speed and precision.';
+  const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | High-Performance Design`;
+  const defaultDesc = 'Global branding and web design studio headquartered in Calgary, Alberta. We build minimalist, high-impact visual systems and high-performance websites for businesses worldwide.';
+  const defaultKeywords = "NOX Studio, NOX projects, global branding studio, web design Alberta, Edmonton design, Calgary creative agency, minimalist website design, worldwide design services, NOX.";
 
   return (
     <Helmet>
       {/* Basic Meta Tags */}
       <title>{fullTitle}</title>
       <meta name="description" content={description || defaultDesc} />
-      <meta name="keywords" content="NOX Studio, NOX projects, global branding studio, web design Alberta, Edmonton design, Calgary creative agency, minimalist website design, worldwide design services, NOX." />
+      <meta name="keywords" content={keywords || defaultKeywords} />
       {canonical && <link rel="canonical" href={canonical} />}
 
       {/* Structured Data: LocalBusiness */}
@@ -61,10 +64,10 @@ export default function SEO({
           "@type": "WebSite",
           "name": "NOX Studio",
           "alternateName": "NOX.",
-          "url": "https://noxstdio.com/",
+          "url": "https://www.noxstdio.com/",
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://noxstdio.com/portfolio?q={search_term_string}",
+            "target": "https://www.noxstdio.com/portfolio?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         })}

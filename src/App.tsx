@@ -10,8 +10,8 @@ import { HelmetProvider } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
-import GridOverlay from './components/GridOverlay';
 import ScrollToTop from './components/ScrollToTop';
+import BackToTop from './components/BackToTop';
 
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
@@ -55,13 +55,13 @@ export default function App() {
       <Router>
         <ScrollToTop />
         <div className="relative min-h-screen selection:bg-black selection:text-white overflow-x-hidden">
-          <GridOverlay />
           <Navigation />
           
           <main className="relative z-10">
             <AnimatedRoutes />
           </main>
 
+          <BackToTop />
           <Footer />
         </div>
       </Router>

@@ -129,23 +129,207 @@ export const PROJECTS = [
     id: "cafe-upgrade",
     displayId: "05",
     title: "Local Cafe Transformation",
-    location: "CALGARY, AB",
+    location: "KELOWNA, BC",
     category: "Branding, Web & Hosting",
-    year: "2025",
-    problem: "An established cafe had a dated, non-mobile-friendly site and a visual identity that didn't match the quality of their product, making it difficult for newcomers to find them or view the menu.",
-    system: "We completely refreshed their branding and redesigned the digital experience, focusing on a mobile-first menu and intentional photography, all backed by our managed hosting for zero downtime.",
-    result: "Increased foot traffic and a 40% rise in mobile menu views within the first month of launch.",
-    image: "/cafemenu.png",
-    fullDescription: "This one was all about helping a local spot feel as good online as it does when you walk through the doors. Their old site and branding were really falling behind, so we tightened up their whole look to match the high-quality coffee they're serving every day. We stripped away the clutter and put the focus exactly where it belongs: the food and the location. We worked with them on some honest photography that doesn't feel like stock images, and built a menu that's actually easy to read on a small screen. It's now hosted on our managed service, so it stays fast and reliable even when they get a weekend rush. It's been great to see more new faces showing up at the cafe because they finally found the menu properly online.",
+    year: "2024",
+    problem: "An established cafe had a dated site and a look that didn't match their quality, making it hard for new customers to find them or see the menu.",
+    system: "We refreshed their look and rebuilt the site with a focus on a simple mobile menu and clean photography, all backed by our reliable hosting.",
+    result: "More customers in the shop and a big jump in people checking the menu online.",
+    image: "/localcafe.png",
+    fullDescription: "This was about helping a local spot look as good online as it feels in person. We tightened up their whole look to match the high-quality coffee they serve. We put the focus exactly where it belongs: the food and the location. We worked with them on honest photography and built a menu that's actually easy to read on a phone. It's now hosted on our managed service, so it stays fast and reliable. It's been great to see more new faces showing up at the cafe because they finally found the menu properly online.",
     process: [
-      { step: "01 / AUDIT", detail: "Figuring out exactly where people were getting stuck on the old site." },
-      { step: "02 / VISUAL RESET", detail: "Coming up with a look that matches the vibe and personality of the physical cafe." },
-      { step: "03 / MOBILE-FIRST BUILD", detail: "Developing a menu that's lightweight and actually works when you're browsing on the go." },
-      { step: "04 / HOSTING SETUP", detail: "Moving them over to our managed hosting so they never have to think about 'tech stuff' again." }
+      { step: "01 / REVIEW", detail: "Figuring out where people were getting stuck on the old site." },
+      { step: "02 / LOOK & FEEL", detail: "Coming up with a style that matches the personality of the shop." },
+      { step: "03 / MOBILE BUILD", detail: "Developing a menu that's light and easy to use on the go." },
+      { step: "04 / HOSTING", detail: "Moving them to our managed hosting so they never have to think about tech stuff again." }
     ],
     stats: [
-      { label: "Mobile Menu Views", value: "+42%" },
-      { label: "Bounce Rate", value: "-35%" }
+      { label: "Online Views", value: "+42%" },
+      { label: "New Customers", value: "+20%" }
+    ]
+  },
+  {
+    id: "photography-portfolio",
+    displayId: "06",
+    title: "Photography Portfolio",
+    location: "NEW YORK CITY, NY",
+    category: "Web & App Development",
+    year: "2025",
+    problem: "An independent photographer's work was being lost in a cluttered, slow site that didn't let the images breathe.",
+    system: "We built a clean, fast gallery and a companion mobile app focused entirely on their high-quality work and a simple booking process.",
+    result: "A professional digital home and mobile presence that showcases their craft and has led to better client inquiries.",
+    image: "/photographysite.png",
+    fullDescription: "When your work is visual, the website and app should stay out of the way. We took this photographer's archive and built a gallery and mobile experience that prioritizes speed and clarity. No fluff, no distracting animations: just the work. We implemented a simple navigation system so they can share specific sets with clients instantly from their phone. The site and app handle high-res images effortlessly without the usual lag, helping them land larger commercial contracts because the presentation finally matches the quality of the photography.",
+    process: [
+      { step: "01 / IMAGE REVIEW", detail: "Determining the best way to show high-res work without slowing down the site or app." },
+      { step: "02 / LAYOUT", detail: "Building a clean grid that looks perfect for both vertical and horizontal shots." },
+      { step: "03 / MOBILE EXPERIENCE", detail: "Making sure the portfolio feels light and fast on both the web and the dedicated app." },
+      { step: "04 / DEPLOYMENT", detail: "Launching on our high-performance setup for smooth browsing across all devices." }
+    ],
+    stats: [
+      { label: "Load Time", value: "<0.8s" },
+      { label: "Client Inquiries", value: "+25%" }
+    ]
+  },
+  {
+    id: "plumbing-service",
+    displayId: "07",
+    title: "Professional Service Platform",
+    location: "NASHVILLE, TN",
+    category: "Web & Hosting",
+    year: "2025",
+    problem: "A local service company was losing leads because their old site was hard to use and didn't look professional.",
+    system: "We streamlined their service pages and added a simple booking system, wrapped in a reliable and clean design.",
+    result: "A big jump in service requests and better visibility for people searching for help locally.",
+    image: "/plumbingsite.png",
+    fullDescription: "For trade services, the website is a tool for getting jobs. We rebuilt this site to be extremely functional for people in a hurry. When someone needs help fast, they don't want to read a blog; they want a phone number and a booking form. We moved the most important actions to the top and kept the design clean and professional to build trust. We also set up the SEO foundation so they show up exactly when local homeowners are looking for help. It’s now a reliable lead-generation machine that works as hard as they do.",
+    process: [
+      { step: "01 / FLOW", detail: "Mapping out the fastest route from landing on the page to booking a call." },
+      { step: "02 / UPDATED LOOK", detail: "Refreshing the visual style to feel modern and established." },
+      { step: "03 / LOCAL SEARCH", detail: "Improving local search signals to reach the surrounding area." },
+      { step: "04 / BOOKING", detail: "Setting up a simple funnel so inquiries go straight to their team." }
+    ],
+    stats: [
+      { label: "New Leads", value: "+50%" },
+      { label: "Mobile Users", value: "+38%" }
+    ]
+  },
+  {
+    id: "clothingsite-toronto",
+    displayId: "08",
+    title: "E-Commerce Platform & Mobile App",
+    location: "TORONTO, ON",
+    category: "Branding & Redesign",
+    year: "2025",
+    problem: "A fast-growing clothing brand needed a better storefront and mobile experience that could handle product drops without slowing down.",
+    system: "We redesigned the site and built a custom shopping app with a focus on clean imagery and a fast checkout process.",
+    result: "Flawless performance during high-traffic drops and a measurable improvement in sales across web and mobile.",
+    image: "/va-clothingsite.png",
+    fullDescription: "E-commerce is about making it easy to buy. For this apparel brand, we built a shopping experience and a dedicated mobile app that feels premium but stays incredibly lightweight. We focused on large product images and a layout that works perfectly for mobile shoppers on the go. We also made sure the site and app could handle the massive traffic spikes that happen during limited edition drops. No spinning icons, no 'server busy' messages. It’s a clean environment that lets the clothes do the talking while the apps handle the heavy lifting during their biggest sales days.",
+    process: [
+      { step: "01 / VISUAL ALIGN", detail: "Making the digital store and app match the brand's physical aesthetic." },
+      { step: "02 / SHOPPING UI", detail: "Designing a simple way for people to find and buy products on any device." },
+      { step: "03 / SCALE", detail: "Ensuring the site and app stay fast even when thousands of people visit at once." },
+      { step: "04 / LAUNCH", detail: "Going live with a new storefront and mobile app that tracks every customer touchpoint." }
+    ],
+    stats: [
+      { label: "Drop Success", value: "100% Uptime" },
+      { label: "Conversion Rate", value: "+40%" }
+    ]
+  },
+  {
+    id: "artisan-bakery",
+    displayId: "09",
+    title: "Artisan Bakery Store & Ordering App",
+    location: "PLANO, TX",
+    category: "Branding, Web, App & Hosting",
+    year: "2025",
+    problem: "A local bakery wanted to start taking online orders but had no digital presence, leading to missed sales during their busiest hours.",
+    system: "We built a simple online ordering system and a dedicated customer app, while refreshing their look to match their high-quality goods.",
+    result: "Successful expansion into online sales and app orders, reaching more customers and making the morning rush easier to manage.",
+    image: "/bakerysite.png",
+    fullDescription: "Helping a local bakery move online is about making their daily rush more manageable. We built an ordering platform and a dedicated mobile app that allows customers to pre-order their favorites, which effectively smoothed out their daily traffic. We refreshed their look to feel warm and 'small-batch' while keeping the actual website and app fast. It’s hosted and managed by us, so the owners can focus on baking instead of worrying about tech updates. The result is a modernized local business that’s now reaching people outside of just their immediate neighborhood through their own custom app.",
+    process: [
+       { step: "01 / STYLE AUDIT", detail: "Creating a visual style that feels authentic to the bakery." },
+       { step: "02 / ORDER SYSTEM", detail: "Setting up a simple, non-intrusive way for customers to pre-order via web or app." },
+       { step: "03 / SITE & APP BUILD", detail: "Developing light digital tools that put the seasonal menu front and center." },
+       { step: "04 / SUPPORT", detail: "Onboarding the team and launching on our managed hosting." }
+    ],
+    stats: [
+      { label: "Online Orders", value: "+45%" },
+      { label: "Online Traffic", value: "+30%" }
+    ]
+  },
+  {
+    id: "event-hosting",
+    displayId: "10",
+    title: "Event Hosting Platform",
+    location: "DALLAS, TX",
+    category: "Hosting",
+    year: "2025",
+    problem: "An event planning company needed a more professional digital presence and reliable hosting to manage bookings for high-end corporate events.",
+    system: "We redesigned their primary platform to be cleaner and more direct, then moved them to our performance-tuned hosting stack with 24/7 uptime.",
+    result: "Higher client trust and 24/7 uptime during peak booking seasons.",
+    image: "/eventplanning.png",
+    fullDescription: "For high-end event planning, your digital presence needs to reflect the quality of the events you host. We rebuilt this platform from the ground up, stripping away the clutter and focusing on what matters: the experience. We implemented a clean, simple booking flow and polished the visual identity to feel more established. By moving them to our managed hosting, we ensured the site stays fast and responsive when hundreds of clients are trying to book at once. It's now a professional tool that works as effectively as their team does in person with guaranteed 24/7 uptime.",
+    process: [
+      { step: "01 / RESET", detail: "Evaluating the old platform to see where potential clients were dropping off." },
+      { step: "02 / DESIGN", detail: "Creating a cleaner, more established look for the brand." },
+      { step: "03 / BUILD", detail: "Developing a fast, reliable site that handles high-traffic booking cycles." },
+      { step: "04 / HOSTING", detail: "Launching on our specialized hosting stack for maximum reliability and 24/7 uptime." }
+    ],
+    stats: [
+      { label: "Uptime", value: "24/7" },
+      { label: "Client Bookings", value: "+35%" }
+    ]
+  },
+  {
+    id: "vancouver-ice-cream",
+    displayId: "11",
+    title: "Ice Cream Shop Digital Experience",
+    location: "VANCOUVER, BC",
+    category: "Web, App & Hosting",
+    year: "2026",
+    problem: "A popular Vancouver creamery needed a refined digital presence and a custom ordering app to manage peak season volume without the wait times.",
+    system: "We developed a mobile-first ordering app and a visual-heavy website, fully managed and hosted for maximum reliability during high-traffic windows.",
+    result: "A smoother ordering process for customers and a measurable increase in pre-order revenue since the digital expansion.",
+    image: "/icecreamshop.png",
+    fullDescription: "In the ice cream business, presentation is everything. We built a digital experience that prioritizes visual storytelling and user speed. The platform allows customers to browse seasonal flavors and place pre-orders through a dedicated mobile app, which effectively reduced physical lines during the summer rush. We handled the entire technical stack, from the custom app build to the high-performance hosting, ensuring that the technology never gets in the way of a great scoop. It's a clean, modern extension of their physical shop that's ready to scale with them as they open new locations in 2026.",
+    process: [
+      { step: "01 / FLAVOR AUDIT", detail: "Translating a menu of over 50 rotating flavors into a logical, easy-to-browse digital catalog." },
+      { step: "02 / APP BUILD", detail: "Developing a lightweight custom ordering app focused on speed and high-res visual engagement." },
+      { step: "03 / UI DESIGN", detail: "Crafting a playful yet professional interface that matches the brand's local personality." },
+      { step: "04 / SCALE", detail: "Deploying on our managed hosting stack to handle massive traffic spikes on hot weekends." }
+    ],
+    stats: [
+      { label: "App Adoption", value: "+40%" },
+      { label: "Order Efficiency", value: "3x Faster" }
+    ]
+  },
+  {
+    id: "la-clothing-brand",
+    displayId: "12",
+    title: "LA Clothing Brand Identity",
+    location: "LOS ANGELES, CA",
+    category: "Branding & Web",
+    year: "2025",
+    problem: "A new label in the Los Angeles fashion scene needed a visual identity and storefront that felt more like a creative project than a generic shop.",
+    system: "We built a raw, high-impact brand identity and a minimalist web experience, supported by a targeted content strategy for organic growth.",
+    result: "The brand successfully launched with 20,000 targeted followers and achieved a total sell-out on their debut collection drop.",
+    image: "/venture.png",
+    fullDescription: "LA's apparel market is extremely saturated, so standing out requires more than just a good product—it requires a vibe that people want to be part of. We developed a visual language that's both raw and professional, avoiding the usual fashion cliches. We built a minimalist storefront that puts the focus entirely on the collection's texture and silhouette. Beyond the site, we helped execute a social media strategy that focused on authenticity and community, growing the brand's audience by 20,000 followers in the months leading up to the launch. It's a cohesive identity that gives the brand the credibility it needs to compete at a high level from day one.",
+    process: [
+      { step: "01 / IDENTITY", detail: "Defining the visual core and voice of the brand through a high-impact style guide." },
+      { step: "02 / WEB BUILD", detail: "Developing a custom storefront that prioritizes big imagery and a fast checkout flow." },
+      { step: "03 / GROWTH", detail: "Executing a strategic content roadmap that drove +20k organic followers pre-launch." },
+      { step: "04 / DROP SUPPPORT", detail: "Providing live technical support during the debut drop to ensure 100% conversion stability." }
+    ],
+    stats: [
+      { label: "Social Audience", value: "+20k" },
+      { label: "Sell-out Rate", value: "80%" }
+    ]
+  },
+  {
+    id: "catering-service-edmonton",
+    displayId: "13",
+    title: "Event Catering Platform",
+    location: "EDMONTON, AB",
+    category: "Web & Hosting",
+    year: "2025",
+    problem: "A local catering service was losing potential high-value clients because their inquiry process was slow and difficult to manage.",
+    system: "We designed and built a streamlined inquiry engine and menu builder to make the booking process effortless for both the client and the team.",
+    result: "A faster turnaround time for quotes and a significant increase in confirmed bookings for large corporate events.",
+    image: "/catering.png",
+    fullDescription: "For a catering business catering to corporate clients, professionalism and speed are everything. We rebuilt their digital presence to be a functional tool for event planners and office managers. We implemented a custom inquiry system that captures all the necessary details upfront, reducing the need for back-and-forth emails. The design is clean and highlights the quality of their food without being distracting. Since moving to our managed hosting, the site is fast, reliable, and handles inquiries instantly. It’s helped them move from being a local favorite to a trusted partner for some of Edmonton’s largest organizations.",
+    process: [
+      { step: "01 / AUDIT", detail: "Reviewing the old inquiry flow to identify where potential clients were dropping off." },
+      { step: "02 / UI/UX", detail: "Designing a clean, menu-focused interface that makes high-volume ordering clear." },
+      { step: "03 / DEV", detail: "Building a custom inquiry engine that automates the initial client intake process." },
+      { step: "04 / HOSTING", detail: "Deploying on our performance-tuned hosting stack for maximum reliability." }
+    ],
+    stats: [
+      { label: "Lead Quality", value: "+60%" },
+      { label: "Booking Conversion", value: "+30%" }
     ]
   }
 ];
