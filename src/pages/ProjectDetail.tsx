@@ -30,9 +30,11 @@ export default function ProjectDetail() {
     >
       <SEO 
         title={`${project.title} | NOX Projects`}
-        description={`${project.title} - A ${project.category} case study by NOX Studio in Alberta: ${project.problem.substring(0, 150)}...`}
+        description={`${project.title} - A ${project.category} case study by NOX Studio in ${project.location}: ${project.problem.substring(0, 150)}...`}
         canonical={`https://www.noxstdio.com/portfolio/${project.id}`}
         ogType="article"
+        ogImage={`https://www.noxstdio.com${project.image}`}
+        keywords={`${project.title}, ${project.category}, ${project.location}, NOX Studio, NOX Projects, design case study, agency projects`}
       />
       {/* Header / Intro Section */}
       <section className="block-container border-b border-studio-line py-20 md:py-32 bg-pastel-blue/5">
@@ -82,7 +84,6 @@ export default function ProjectDetail() {
               <span className="font-mono text-xs uppercase tracking-[0.5em] text-white/20">Case Study Visual Module</span>
           </div>
         )}
-        <div className="absolute inset-0 studio-grid opacity-10 pointer-events-none" />
         <div className="absolute bottom-8 left-8">
            <span className="text-[8px] font-mono text-white/40 uppercase tracking-widest">Fig 1.0 -- {project.title} Visual Assets</span>
         </div>

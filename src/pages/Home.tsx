@@ -1,12 +1,22 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROJECTS } from '../constants';
 import PageTransition from '../components/PageTransition';
 import SEO from '../components/SEO';
 
+const SLIDES = [
+  "/MonthlyUpdateMay.png",
+  "/MonthlyUpdateMayBlog.png"
+];
+
 export default function Home() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+
   return (
     <PageTransition className="max-w-[1440px] mx-auto border-x border-studio-line font-sans">
       <SEO 
@@ -106,15 +116,50 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="aspect-square w-full border-b md:border-b-0 border-studio-line flex items-center justify-center relative overflow-hidden bg-studio-bg">
-              <img 
-                src="/comingsoon.png" 
-                alt="Studio Visual"
-                className="w-full h-full object-contain"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 studio-grid opacity-10 pointer-events-none" />
+            <div className="aspect-square w-full border-b md:border-b-0 border-studio-line flex items-center justify-center relative overflow-hidden bg-studio-bg group">
+              <AnimatePresence mode="wait">
+                <motion.img 
+                  key={currentSlide}
+                  src={SLIDES[currentSlide]} 
+                  alt="Studio Visual"
+                  initial={{ x: 50, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  exit={{ x: -50, opacity: 0 }}
+                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  className="w-full h-full object-contain p-4"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "/noxstudiologo.png";
+                  }}
+                />
+              </AnimatePresence>
+              
+              {/* Manual Controls */}
+              <div className="absolute inset-x-0 bottom-4 flex items-center justify-center gap-4 z-20">
+                <button 
+                  onClick={prevSlide}
+                  className="p-2 bg-white/80 backdrop-blur-sm border border-studio-line hover:bg-black hover:text-white transition-all duration-300"
+                  aria-label="Previous slide"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <div className="flex gap-1.5">
+                  {SLIDES.map((_, i) => (
+                    <div 
+                      key={i} 
+                      className={`h-1 transition-all duration-300 ${currentSlide === i ? 'w-4 bg-black' : 'w-1 bg-black/20'}`}
+                    />
+                  ))}
+                </div>
+                <button 
+                  onClick={nextSlide}
+                  className="p-2 bg-white/80 backdrop-blur-sm border border-studio-line hover:bg-black hover:text-white transition-all duration-300"
+                  aria-label="Next slide"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -231,7 +276,6 @@ export default function Home() {
 
       {/* Mid-page CTA */}
       <section className="py-32 px-6 md:px-12 flex flex-col items-center text-center border-b border-studio-line bg-white relative overflow-hidden">
-        <div className="absolute inset-0 studio-grid opacity-[0.03] pointer-events-none" />
         <h2 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-tighter mb-12 relative z-10">Ready to scale?</h2>
         <Link to="/contact" className="btn-secondary px-12 italic">
           Get a Quote Proposal

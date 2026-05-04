@@ -23,8 +23,8 @@ export default function About() {
       link: "/services#graphic-design-ugc"
     },
     {
-      category: "Tech",
-      items: ["Figma", "Custom Code", "AI Workflows"],
+      category: "Hosting",
+      items: ["24/7 Uptime", "Direct Support", "Weekly Backups"],
       link: "/services#managed-hosting"
     }
   ];
@@ -46,7 +46,7 @@ export default function About() {
             that <span className="text-studio-line-dark italic font-bold">work</span>.
           </h2>
           <p className="text-xl md:text-2xl max-w-2xl leading-relaxed opacity-70 font-medium">
-             NOX Studio is a design studio based in Alberta. We help you figure out what your business actually stands for through strategic <Link to="/services" className="underline hover:opacity-100 transition-opacity mx-1">branding</Link> and high-performance <Link to="/services" className="underline hover:opacity-100 transition-opacity mx-1">web design</Link>.
+             NOX Studio is a design studio based in Canada, serving a global client base. We help you figure out what your business actually stands for through strategic <Link to="/services" className="underline hover:opacity-100 transition-opacity mx-1">branding</Link> and high-performance <Link to="/services" className="underline hover:opacity-100 transition-opacity mx-1">web design</Link>.
           </p>
         </div>
       </section>

@@ -172,7 +172,6 @@ export default function Contact() {
 
       {/* Map/Location Section Placeholder */}
       <section className="h-64 border-b border-studio-line flex items-center justify-center bg-pastel-blue/10 overflow-hidden relative">
-        <div className="absolute inset-0 studio-grid opacity-10"></div>
         <div className="relative text-center">
           <MapPin size={32} className="mx-auto mb-4 opacity-20" />
           <p className="text-[10px] font-mono uppercase tracking-widest font-bold">Based in Calgary, AB / Serving Global Markets</p>

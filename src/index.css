@@ -21,6 +21,7 @@
   --color-pastel-blue-muted: #E0F2FE;
   --color-pastel-green-muted: #DCFCE7;
   --color-pastel-purple-muted: #F3E8FF;
+  --color-pastel-amber-muted: #FEF3C7;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -40,14 +41,6 @@
 }
 
 @layer components {
-  .studio-grid {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, #DCDCDC 1px, transparent 1px),
-      linear-gradient(to bottom, #DCDCDC 1px, transparent 1px);
-    opacity: 0.2;
-  }
-
   .menu-link {
     @apply relative py-2 overflow-hidden block;
   }

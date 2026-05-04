@@ -9,23 +9,28 @@ import SEO from '../components/SEO';
 export default function Portfolio() {
   const [filter, setFilter] = React.useState('All');
   
-  const categories = ['All', 'Branding', 'Web', 'Application'];
+  const categories = ['All', 'Branding', 'Web', 'Application', 'Hosting'];
   
   const filteredProjects = filter === 'All' 
     ? PROJECTS 
     : PROJECTS.filter(p => {
         const cat = p.category.toLowerCase();
-        if (filter === 'Web') return cat.includes('web');
-        if (filter === 'Application') return cat.includes('app');
-        return p.category === filter;
+        const filterLower = filter.toLowerCase();
+        
+        if (filterLower === 'web') return cat.includes('web') || cat.includes('redesign');
+        if (filterLower === 'application') return cat.includes('app');
+        if (filterLower === 'branding') return cat.includes('branding');
+        
+        return cat.includes(filterLower);
       });
 
   return (
     <PageTransition className="max-w-[1440px] mx-auto border-x border-studio-line font-sans">
       <SEO 
         title="Portfolio of Design Projects | NOX Studio"
-        description="View selected NOX Projects. High-impact case studies in branding, web development, and visual systems for Alberta-based startups and businesses."
+        description="View selected NOX Projects. High-impact case studies in branding, web development, and visual systems for startups and businesses across North America."
         canonical="https://www.noxstdio.com/portfolio"
+        keywords="nox studio, nox projects, design portfolio, branding case studies, web development, application design, vancouver design, edmonton design, la clothing brand, startup projects"
       />
       {/* Intro Section */}
       <section className="block-container border-b border-studio-line pt-32 pb-24 bg-pastel-amber/5">
@@ -71,7 +76,6 @@ export default function Portfolio() {
           >
             {/* Visual Pane */}
             <div className="md:col-span-7 block-container bg-black/5 border-b md:border-b-0 md:border-r border-studio-line flex items-center justify-center relative overflow-hidden group">
-               <div className="absolute inset-0 studio-grid opacity-10 pointer-events-none" />
                <motion.div 
                  whileHover={{ scale: 1.02 }}
                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -94,6 +98,7 @@ export default function Portfolio() {
                    <span className="text-[10px] font-mono opacity-40 font-bold uppercase tracking-widest">ID: {project.displayId} // {project.year}</span>
                    <span className={`px-3 py-1 text-[9px] font-mono font-bold uppercase tracking-widest ${
                      project.category === 'Branding' ? 'bg-pastel-blue-muted' :
+                     project.category === 'Hosting' ? 'bg-pastel-amber-muted' :
                      project.category.includes('Website') ? 'bg-pastel-green-muted' : 'bg-pastel-purple-muted'
                    }`}>
                      {project.category}
