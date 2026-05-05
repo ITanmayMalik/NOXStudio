@@ -84,8 +84,8 @@ export default function Portfolio() {
                  <img 
                    src={project.image} 
                    alt={project.title}
-                   width={1120}
-                   height={700}
+                   width={600}
+                   height={375}
                    className="w-full h-full object-contain"
                    referrerPolicy="no-referrer"
                    loading="lazy"

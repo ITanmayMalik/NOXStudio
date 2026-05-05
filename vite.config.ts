@@ -16,7 +16,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'vendor-ui': ['framer-motion', 'lucide-react', 'motion'],
+          'vendor-ui': ['lucide-react', 'motion'],
           'vendor-react': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
         },
       },

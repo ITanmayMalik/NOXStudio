@@ -1,4 +1,5 @@
 import express from "express";
+import compression from "compression";
 import { createServer as createViteServer } from "vite";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -9,6 +10,9 @@ const __dirname = path.dirname(__filename);
 async function startServer() {
   const app = express();
   const PORT = 3000;
+
+  // Gzip compression for all responses
+  app.use(compression());
 
   // Development mode: use Vite middleware
   if (process.env.NODE_ENV !== "production") {
@@ -21,16 +25,18 @@ async function startServer() {
     // Production mode: Serve static files with efficient cache headers
     const distPath = path.join(process.cwd(), 'dist');
     
-    // Cache static assets (JS, CSS, Images) for 1 year
+    // Cache static assets (JS, CSS, Images, Fonts) for 1 year
     app.use(express.static(distPath, {
-      maxAge: '1y',
+      maxAge: '31536000s', // 1 year in seconds
       immutable: true,
-      index: false, // Don't serve index.html directly from root to avoid caching it incorrectly
+      index: false,
       setHeaders: (res, filePath) => {
         if (filePath.endsWith('.html')) {
-          // Don't cache HTML files
           res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        } else if (filePath.match(/\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2)$/)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
         }
+        res.setHeader('X-Content-Type-Options', 'nosniff');
       }
     }));
 
@@ -38,7 +44,8 @@ async function startServer() {
     app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'), {
         headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate'
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'X-Content-Type-Options': 'nosniff'
         }
       });
     });

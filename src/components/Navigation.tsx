@@ -33,7 +33,7 @@ export default function Navigation() {
   return (
     <nav className="sticky top-0 z-50 bg-studio-bg border-b border-studio-line h-24 flex items-center">
       <div className="max-w-[1440px] mx-auto w-full flex items-center justify-between px-6 md:px-10">
-        <Link to="/" className="flex items-center group">
+        <Link to="/" className="flex items-center group w-[70px] md:w-[90px] h-[70px] md:h-[90px] relative" aria-label="Home">
           <motion.img 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -44,7 +44,7 @@ export default function Navigation() {
             width={90}
             height={90}
             fetchPriority="high"
-            className="h-[70px] md:h-[90px] w-auto object-contain flex-shrink-0"
+            className="w-full h-full object-contain flex-shrink-0"
             referrerPolicy="no-referrer"
           />
         </Link>

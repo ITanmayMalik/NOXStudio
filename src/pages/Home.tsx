@@ -118,7 +118,7 @@ export default function Home() {
 
             <div className="aspect-square w-full border-b md:border-b-0 border-studio-line flex items-center justify-center relative overflow-hidden bg-studio-bg group">
               <AnimatePresence mode="wait">
-                <motion.img 
+                  <motion.img 
                   key={currentSlide}
                   src={SLIDES[currentSlide]} 
                   alt="Studio Visual"
@@ -126,8 +126,8 @@ export default function Home() {
                   animate={{ x: 0, opacity: 1 }}
                   exit={{ x: -50, opacity: 0 }}
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  width={800}
-                  height={800}
+                  width={600}
+                  height={600}
                   fetchPriority={currentSlide === 0 ? "high" : "auto"}
                   className="w-full h-full object-contain p-4"
                   referrerPolicy="no-referrer"
