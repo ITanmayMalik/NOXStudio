@@ -74,11 +74,11 @@ export default function Services() {
       {/* Intro */}
       <section className="block-container border-b border-studio-line pt-32 pb-24 bg-pastel-amber/10">
         <div className="max-w-4xl">
-          <h1 className="text-xs font-mono uppercase tracking-[0.4em] opacity-60 mb-12 font-bold">Capabilities</h1>
+          <h1 className="text-xs font-mono uppercase tracking-[0.4em] opacity-80 mb-12 font-bold">Capabilities</h1>
           <h2 className="text-5xl md:text-8xl font-display font-bold leading-[1] tracking-tight uppercase mb-8">
             Our <span className="text-studio-line-dark italic font-bold">services</span>
           </h2>
-          <p className="text-xl md:text-2xl max-w-2xl leading-relaxed opacity-70 font-medium mb-12">
+          <p className="text-xl md:text-2xl max-w-2xl leading-relaxed opacity-90 font-medium mb-12">
             We build brand identities and websites that work. We work with and around your budget to provide high-end results without the agency overhead.
           </p>
           <Link to="/contact" className="btn-secondary italic">
@@ -106,8 +106,8 @@ export default function Services() {
             <div className="md:col-span-7 block-container border-b md:border-b-0 md:border-r border-studio-line relative overflow-hidden">
               <div className={`absolute inset-0 ${service.bg.replace('/20', '')} opacity-0 group-hover:opacity-10 transition-opacity`}></div>
               <h3 className="text-4xl md:text-5xl font-display font-bold uppercase tracking-tight mb-8 relative z-10">{service.title}</h3>
-              <p className="text-sm font-mono uppercase tracking-widest opacity-60 mb-8 font-bold italic relative z-10">Outcome: {service.outcome}</p>
-              <p className="text-sm md:text-base opacity-70 group-hover:opacity-90 leading-relaxed font-medium mb-12 relative z-10">{service.description}</p>
+              <p className="text-sm font-mono uppercase tracking-widest opacity-80 mb-8 font-bold italic relative z-10">Outcome: {service.outcome}</p>
+              <p className="text-sm md:text-base opacity-80 group-hover:opacity-90 leading-relaxed font-medium mb-12 relative z-10">{service.description}</p>
               
               <Link to="/contact" className="btn-primary py-3 px-6 text-[10px] inline-flex items-center gap-2 group relative z-10 border-current">
                 Inquire <ArrowUpRight size={12} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -116,7 +116,7 @@ export default function Services() {
             
             <div className="md:col-span-5 flex flex-col divide-y divide-studio-line/40">
               <div className="p-8 md:p-12">
-                <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-50 mb-8 font-bold text-current">Standard Deliverables</h4>
+                <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-80 mb-8 font-bold text-current">Standard Deliverables</h4>
                 <ul className="grid grid-cols-1 gap-4">
                   {service.deliverables.map((item, idx) => (
                     <li key={idx} className="flex items-center gap-3 text-xs font-bold uppercase tracking-wide">
@@ -129,11 +129,11 @@ export default function Services() {
               
               <div className="grid grid-cols-2 divide-x divide-studio-line/40">
                 <div className="p-8 md:p-12">
-                  <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-50 mb-4 font-bold text-current">Timeline</h4>
+                  <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-80 mb-4 font-bold text-current">Timeline</h4>
                   <p className="text-sm font-bold uppercase">{service.timeline}</p>
                 </div>
                 <div className="p-8 md:p-12">
-                  <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-50 mb-4 font-bold text-current">Rates</h4>
+                  <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-80 mb-4 font-bold text-current">Rates</h4>
                   <p className="text-sm font-bold uppercase font-mono">{service.anchor}</p>
                 </div>
               </div>
@@ -144,7 +144,7 @@ export default function Services() {
 
       <section className="block-container py-32 flex flex-col items-center text-center bg-pastel-rose/5 border-b border-studio-line">
         <h2 className="text-3xl md:text-5xl font-display font-bold uppercase mb-12 tracking-tighter font-bold">Don't see what you need?</h2>
-        <p className="text-lg opacity-60 mb-12 max-w-xl font-medium">We handle custom projects that require unique technical or creative solutions. Reach out for a bespoke consultation.</p>
+        <p className="text-lg opacity-80 mb-12 max-w-xl font-medium">We handle custom projects that require unique technical or creative solutions. Reach out for a bespoke consultation.</p>
         <Link to="/contact" className="btn-secondary italic px-12">
           Request Custom Estimate
         </Link>

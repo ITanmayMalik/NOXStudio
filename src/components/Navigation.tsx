@@ -34,17 +34,14 @@ export default function Navigation() {
     <nav className="sticky top-0 z-50 bg-studio-bg border-b border-studio-line h-24 flex items-center">
       <div className="max-w-[1440px] mx-auto w-full flex items-center justify-between px-6 md:px-10">
         <Link to="/" className="flex items-center group w-[70px] md:w-[90px] h-[70px] md:h-[90px] relative" aria-label="Home">
-          <motion.img 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            whileHover={{ scale: 1.5 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          <img 
             src="/noxstudiologo.png" 
             alt="NOX. STUDIO Logo" 
             width={90}
             height={90}
             fetchPriority="high"
-            className="w-full h-full object-contain flex-shrink-0"
+            style={{ width: '90px', height: '90px', objectFit: 'contain' }}
+            className="flex-shrink-0 transition-transform duration-500 group-hover:scale-110"
             referrerPolicy="no-referrer"
           />
         </Link>
@@ -58,7 +55,7 @@ export default function Navigation() {
                 key={link.path}
                 to={link.path}
                 className={`relative text-[10px] font-bold tracking-[0.2em] uppercase transition-all font-sans hover:opacity-100 ${
-                  isActive ? 'opacity-100' : 'opacity-50'
+                  isActive ? 'opacity-100' : 'opacity-80'
                 }`}
               >
                 {link.name}
@@ -114,7 +111,7 @@ export default function Navigation() {
                     <Link
                       to={link.path}
                       className={`text-4xl font-bold tracking-tighter transition-all ${
-                        isActive ? 'opacity-100 pl-4 border-l-4 border-studio-text' : 'opacity-40 hover:opacity-100'
+                        isActive ? 'opacity-100 pl-4 border-l-4 border-studio-text' : 'opacity-80 hover:opacity-100'
                       }`}
                     >
                       {link.name}
@@ -125,7 +122,7 @@ export default function Navigation() {
             </div>
 
             <div className="space-y-4 pt-12 border-t border-studio-line">
-              <p className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-40">Contact Studio</p>
+              <p className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-80">Contact Studio</p>
               <p className="text-sm font-medium">info@noxstdio.com</p>
             </div>
           </motion.div>
