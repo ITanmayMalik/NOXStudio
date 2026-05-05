@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
@@ -41,6 +41,9 @@ export default function Navigation() {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             src="/noxstudiologo.png" 
             alt="NOX. STUDIO Logo" 
+            width={90}
+            height={90}
+            fetchPriority="high"
             className="h-[70px] md:h-[90px] w-auto object-contain flex-shrink-0"
             referrerPolicy="no-referrer"
           />

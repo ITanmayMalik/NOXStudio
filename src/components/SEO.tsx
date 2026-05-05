@@ -25,6 +25,10 @@ export default function SEO({
 
   return (
     <Helmet>
+      {/* Performance Prefetch */}
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      
       {/* Basic Meta Tags */}
       <title>{fullTitle}</title>
       <meta name="description" content={description || defaultDesc} />

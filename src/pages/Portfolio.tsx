@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROJECTS } from '../constants';
@@ -84,6 +84,8 @@ export default function Portfolio() {
                  <img 
                    src={project.image} 
                    alt={project.title}
+                   width={1120}
+                   height={700}
                    className="w-full h-full object-contain"
                    referrerPolicy="no-referrer"
                    loading="lazy"

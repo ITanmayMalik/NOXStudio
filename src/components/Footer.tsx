@@ -19,7 +19,7 @@ export default function Footer() {
             </Link>
           </div>
           <div className="mt-8">
-             <img src="/noxstudiologo.png" alt="NOX Studio" className="h-20 w-auto invert opacity-100" />
+             <img src="/noxstudiologo.png" alt="NOX Studio" width={160} height={80} className="h-20 w-auto invert opacity-100" />
           </div>
         </div>
 
