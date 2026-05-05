@@ -14,7 +14,7 @@ import ScrollToTop from './components/ScrollToTop';
 import BackToTop from './components/BackToTop';
 
 // Lazy load pages for better performance
-const Home = lazy(() => import('./pages/Home'));
+import Home from './pages/Home';
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
@@ -32,20 +32,27 @@ function AnimatedRoutes() {
   const location = useLocation();
   
   return (
-    <AnimatePresence mode="wait">
-      <motion.div key={location.pathname} className="w-full">
-        <Suspense fallback={<PageLoader />}>
-          <Routes location={location}>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/portfolio/:id" element={<ProjectDetail />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </Suspense>
-      </motion.div>
-    </AnimatePresence>
+    <Routes location={location}>
+      <Route path="/" element={<Home />} />
+      <Route 
+        path="*" 
+        element={
+          <AnimatePresence mode="wait">
+            <div key={location.pathname} className="w-full">
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
+                  <Route path="/about" element={<About />} />
+                  <Route path="/services" element={<Services />} />
+                  <Route path="/portfolio" element={<Portfolio />} />
+                  <Route path="/portfolio/:id" element={<ProjectDetail />} />
+                  <Route path="/contact" element={<Contact />} />
+                </Routes>
+              </Suspense>
+            </div>
+          </AnimatePresence>
+        } 
+      />
+    </Routes>
   );
 }
 
@@ -54,15 +61,15 @@ export default function App() {
     <HelmetProvider>
       <Router>
         <ScrollToTop />
-        <div className="relative min-h-screen selection:bg-black selection:text-white overflow-x-hidden">
+        <div className="relative min-h-screen selection:bg-black selection:text-white overflow-x-hidden flex flex-col">
           <Navigation />
           
-          <main className="relative z-10">
+          <main className="relative z-10 flex-grow">
             <AnimatedRoutes />
           </main>
 
-          <BackToTop />
           <Footer />
+          <BackToTop />
         </div>
       </Router>
     </HelmetProvider>

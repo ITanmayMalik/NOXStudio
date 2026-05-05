@@ -35,12 +35,12 @@ export default function Portfolio() {
       {/* Intro Section */}
       <section className="block-container border-b border-studio-line pt-32 pb-24 bg-pastel-amber/5">
         <div className="max-w-4xl">
-          <h1 className="text-xs font-mono uppercase tracking-[0.4em] opacity-60 mb-12 font-bold">Selected Work</h1>
+          <h1 className="text-xs font-mono uppercase tracking-[0.4em] opacity-80 mb-12 font-bold">Selected Work</h1>
           <h2 className="text-5xl md:text-8xl font-display font-bold leading-[1] tracking-tight uppercase mb-8">
             Case studies <br />
             <span className="text-studio-line-dark italic font-bold">in</span> competence.
           </h2>
-          <p className="text-xl md:text-2xl max-w-2xl leading-relaxed opacity-70 font-medium">
+          <p className="text-xl md:text-2xl max-w-2xl leading-relaxed opacity-90 font-medium">
             We don't just build projects; we help your business build a clear, honest brand. Explore our <Link to="/services" className="underline hover:opacity-100 transition-opacity">full service range</Link> to see how we can help your business grow.
           </p>
         </div>
@@ -55,7 +55,7 @@ export default function Portfolio() {
             className={`text-[10px] font-mono uppercase tracking-widest font-bold transition-all ${
               filter === cat 
                 ? 'text-studio-text opacity-100 border-b border-studio-text pb-1' 
-                : 'opacity-40 hover:opacity-100'
+                : 'opacity-80 hover:opacity-100'
             }`}
           >
             {cat}
@@ -97,7 +97,7 @@ export default function Portfolio() {
             <div className="md:col-span-5 flex flex-col divide-y divide-studio-line">
               <div className="block-container bg-studio-bg flex flex-col justify-center">
                 <div className="flex justify-between items-start mb-12">
-                   <span className="text-[10px] font-mono opacity-40 font-bold uppercase tracking-widest">ID: {project.displayId} // {project.year}</span>
+                   <span className="text-[10px] font-mono opacity-80 font-bold uppercase tracking-widest">ID: {project.displayId} // {project.year}</span>
                    <span className={`px-3 py-1 text-[9px] font-mono font-bold uppercase tracking-widest ${
                      project.category === 'Branding' ? 'bg-pastel-blue-muted' :
                      project.category === 'Hosting' ? 'bg-pastel-amber-muted' :
@@ -109,7 +109,7 @@ export default function Portfolio() {
                 <h3 className="text-3xl md:text-4xl font-display font-bold uppercase tracking-tighter mb-8 leading-none">
                   {project.title}
                 </h3>
-                <p className="text-sm font-medium opacity-60 leading-relaxed mb-12">{project.problem}</p>
+                <p className="text-sm font-medium opacity-80 leading-relaxed mb-12">{project.problem}</p>
                 <Link to={`/portfolio/${project.id}`} className="btn-secondary group flex items-center justify-between w-full">
                   Deep Dive Analysis <ArrowUpRight size={14} />
                 </Link>
@@ -118,7 +118,7 @@ export default function Portfolio() {
               <div className="grid grid-cols-2 divide-x divide-studio-line bg-pastel-amber/5">
                 {project.stats.slice(0, 2).map((stat, i) => (
                   <div key={i} className="p-8">
-                    <p className="text-[9px] font-mono uppercase tracking-widest opacity-50 mb-2 font-bold">{stat.label}</p>
+                    <p className="text-[9px] font-mono uppercase tracking-widest opacity-80 mb-2 font-bold">{stat.label}</p>
                     <p className="text-2xl font-display font-bold">{stat.value}</p>
                   </div>
                 ))}
