@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, Clock, MapPin, Tag } from 'lucide-react';
 import { PROJECTS } from '../constants';
 import PageTransition from '../components/PageTransition';
@@ -72,9 +72,11 @@ export default function ProjectDetail() {
           <img 
             src={project.image} 
             alt={project.title}
+            width={1600}
+            height={900}
+            fetchPriority="high"
             className="w-full h-full object-contain"
             referrerPolicy="no-referrer"
-            loading="lazy"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = 'none';
             }}

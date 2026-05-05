@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { LayoutGrid, Layers, Box, ArrowUpRight } from 'lucide-react';
 import { useLocation, Link } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROJECTS } from '../constants';
@@ -126,9 +126,11 @@ export default function Home() {
                   animate={{ x: 0, opacity: 1 }}
                   exit={{ x: -50, opacity: 0 }}
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  width={800}
+                  height={800}
+                  fetchPriority={currentSlide === 0 ? "high" : "auto"}
                   className="w-full h-full object-contain p-4"
                   referrerPolicy="no-referrer"
-                  loading="lazy"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = "/noxstudiologo.png";
                   }}
