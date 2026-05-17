@@ -67,6 +67,7 @@ export default function Footer() {
             <li><Link to="/services" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Services</Link></li>
             <li><Link to="/portfolio" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Portfolio</Link></li>
             <li><Link to="/contact" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Contact</Link></li>
+            <li><a href="/llms.txt" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">LLM / Markdown Mirror</a></li>
           </ul>
         </div>
 
@@ -86,6 +87,9 @@ export default function Footer() {
               <h3 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-80 mb-4 font-bold">Studio Statement</h3>
               <p className="text-sm max-w-sm leading-relaxed font-medium">
                 Helping businesses everywhere build consistency through clean, intentional design. We operate locally out of Alberta, and deliver uncompromising work that competes globally.
+              </p>
+              <p className="text-[10px] max-w-sm leading-relaxed font-bold opacity-50 mt-4 uppercase">
+                NOX Studio & NOX Afterhours are trade names of NOX Projects.
               </p>
            </div>
            <div className="mt-6 flex justify-between items-end">

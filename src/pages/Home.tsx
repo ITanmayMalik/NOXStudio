@@ -239,7 +239,7 @@ export default function Home() {
             "NOX Studio delivered exactly what we needed. They didn't just build a site, they built a system that matches our workflow perfectly."
           </p>
           <div className="space-y-2">
-            <p className="text-sm font-bold uppercase tracking-widest">Lukas Weber</p>
+            <p className="text-sm font-bold uppercase tracking-widest">Luke Marks</p>
             <p className="text-[10px] font-mono uppercase opacity-80 font-bold">Founder -- Tech Startup</p>
           </div>
         </div>
