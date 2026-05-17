@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# NOX Studio
 
-# Run and deploy your AI Studio app
+This is the codebase for NOX Studio (a trade name of NOX Projects) - a premier Alberta branding and web design studio.
 
-This contains everything you need to run your app locally.
+## Project Structure
 
-View your app in AI Studio: https://ai.studio/apps/0a82d63b-caa9-4333-af60-0f9b73493094
+- `src/`: React frontend code using Vite, Tailwind CSS, and Framer Motion.
+- `public/`: Static assets, optimizing images and providing LLM-readable markdown files.
+- `server.ts`: Express backend handling routing, Vite middleware in development, and static file serving in production.
+- `dist/`: Build output directory.
 
-## Run Locally
+## Development
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev
+```
 
+## Production Build
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm run build
+npm start
+```
+
+## Entities
+
+- **NOX Projects:** Parent Company
+- **NOX Studio:** Primary Trade (Branding & Web Design)
+- **NOX Afterhours:** Secondary Trade (Experimental Design)
