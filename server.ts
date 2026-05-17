@@ -1,5 +1,7 @@
 import express from "express";
 import compression from "compression";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import { createServer as createViteServer } from "vite";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -11,7 +13,39 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  // Set headers before static files
+  // Trust the reverse proxy (crucial for accurate IP rate limiting on cloud platforms)
+  app.set('trust proxy', 1);
+
+  // 1. Security Headers (Helmet)
+  app.use(helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+        fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+        imgSrc: ["'self'", "data:", "blob:", "https:"],
+        connectSrc: ["'self'", "https:", "wss:"],
+        // Allow AI Studio framing if needed, plus local
+        frameAncestors: ["'self'", "https://aistudio.google.com", "https://*.google.com"], 
+      },
+    },
+    // Allow resource loading from different origins if needed
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+    crossOriginEmbedderPolicy: false,
+  }));
+
+  // 2. DOS / Rate Limiting
+  const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 500, // Limit each IP to 500 requests per window
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: "Too many requests from this IP, please try again later"
+  });
+  app.use(limiter);
+
+  // 3. Set custom headers before static files
   app.use((req, res, next) => {
     const url = req.url.split('?')[0];
     if (url.match(/\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2)$/i)) {
@@ -35,7 +69,7 @@ async function startServer() {
     // Production mode: Serve static files with efficient cache headers
     const distPath = path.join(process.cwd(), 'dist');
     
-    // Set headers for all requests
+    // Set caching rules for production
     app.use((req, res, next) => {
       const url = req.url.split('?')[0];
       const isStatic = url.match(/\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2)$/i);
@@ -47,10 +81,6 @@ async function startServer() {
         res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
         res.setHeader('Pragma', 'no-cache');
       }
-      
-      res.setHeader('X-Content-Type-Options', 'nosniff');
-      res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-      res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
       next();
     });
 
@@ -66,7 +96,6 @@ async function startServer() {
       res.sendFile(path.join(distPath, 'index.html'), {
         headers: {
           'Cache-Control': 'no-cache, no-store, must-revalidate',
-          'X-Content-Type-Options': 'nosniff'
         }
       });
     });
