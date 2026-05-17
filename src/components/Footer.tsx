@@ -67,7 +67,6 @@ export default function Footer() {
             <li><Link to="/services" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Services</Link></li>
             <li><Link to="/portfolio" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Portfolio</Link></li>
             <li><Link to="/contact" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Contact</Link></li>
-            <li><a href="/llms.txt" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">LLM / Markdown Mirror</a></li>
           </ul>
         </div>
 
@@ -88,12 +87,12 @@ export default function Footer() {
               <p className="text-sm max-w-sm leading-relaxed font-medium">
                 Helping businesses everywhere build consistency through clean, intentional design. We operate locally out of Alberta, and deliver uncompromising work that competes globally.
               </p>
-              <p className="text-[10px] max-w-sm leading-relaxed font-bold opacity-50 mt-4 uppercase">
-                NOX Studio & NOX Afterhours are trade names of NOX Projects.
-              </p>
            </div>
-           <div className="mt-6 flex justify-between items-end">
-              <span className="text-[10px] font-mono opacity-70 tracking-widest">© {currentYear} NOX. STUDIO</span>
+           <div className="mt-6 flex justify-between items-end gap-4">
+              <div className="flex flex-col gap-1">
+                <span className="text-[10px] font-mono opacity-70 tracking-widest">© {currentYear} NOX. STUDIO</span>
+                <span className="text-[9px] font-mono opacity-40 uppercase tracking-widest">NOX Studio by THE NOX PROJECTS</span>
+              </div>
               <div className="w-[140px] text-right inline-block">
                 <span className="text-[10px] font-mono opacity-70 uppercase tracking-tighter">Engineered in Alberta</span>
               </div>
