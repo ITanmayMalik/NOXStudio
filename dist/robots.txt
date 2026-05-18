@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /private
+Disallow: /backend
+
+# Sitemaps
+Sitemap: https://www.noxstdio.com/sitemap.xml
+
+# Crawl-delay for smaller bots
+User-agent: PetalBot
+Crawl-delay: 10
+User-agent: AhrefsBot
+Crawl-delay: 10
+User-agent: SemrushBot
+Crawl-delay: 10
