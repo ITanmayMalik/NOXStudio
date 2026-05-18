@@ -119,7 +119,7 @@ export default function Contact() {
                 <select name="category" className="w-full bg-transparent outline-none text-sm font-bold uppercase">
                   <option>Branding</option>
                   <option>Website Engineering</option>
-                  <option>Content / UGC</option>
+                  <option>Content</option>
                   <option>Managed Hosting</option>
                   <option>Other / Custom</option>
                 </select>

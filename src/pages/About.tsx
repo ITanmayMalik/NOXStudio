@@ -19,8 +19,8 @@ export default function About() {
     },
     {
       category: "Social",
-      items: ["UGC Engines", "Paid Ad Design", "Content Ops"],
-      link: "/services#graphic-design-ugc"
+      items: ["Brand Graphics", "Paid Ad Design", "Content Ops"],
+      link: "/services#graphic-design"
     },
     {
       category: "Hosting",

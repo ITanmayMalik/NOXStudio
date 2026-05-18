@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { LayoutGrid, Layers, Box, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useLocation, Link } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 import SEO from '../components/SEO';
@@ -13,7 +13,7 @@ const SERVICES_DETAILED = [
     description: "We help you figure out what your business actually stands for. It's more than just a logo - it's about creating a language that tells your story clearly. View our latest branding work in our portfolio.",
     deliverables: ["Primary & Secondary Logos", "Type System & Color Palette", "Visual Direction", "Brand Guidelines", "Social Media Kits"],
     timeline: "1-2 Weeks",
-    anchor: "Flexible / Projects vary",
+    anchor: "Average: $5,000 (One-time project)",
     bg: "bg-pastel-blue/20"
   },
   {
@@ -21,19 +21,26 @@ const SERVICES_DETAILED = [
     title: "Website Developing",
     outcome: "Websites that actually work and convert.",
     description: "We build websites that are fast, easy to use, and designed to help you connect with your customers. Check out our portfolio for some examples of high-performance builds.",
-    deliverables: ["Custom UI/UX Design", "Responsive Development", "CMS Integration", "SEO Foundation", "Performance Optimization"],
+    deliverables: ["Custom UI/UX Design", "Responsive Development", "SEO Foundation", "Performance Optimization"],
     timeline: "1-2 Weeks",
-    anchor: "Flexible / Projects vary",
+    anchor: "Average: $6,500 (Custom build)",
     bg: "bg-pastel-green/20"
   },
   {
-    id: "graphic-design-ugc",
-    title: "Graphic Design / UGC",
+    id: "graphic-design",
+    title: "Graphic Design",
     outcome: "Content that people actually want to look at.",
-    description: "Whether it's for your feed or a physical flyer, we create content that resonates. We also help manage user-generated content to build community trust.",
-    deliverables: ["Social Content Suite", "Print Design", "UGC Strategy", "Monthly Content Calendar", "Video Editing"],
+    description: "Whether it's for your feed or a physical flyer, we create content that resonates. We help scale your business visually across platforms with consistent and purposeful designs.",
+    deliverables: [
+      "Custom Social Posts & Feed Layouts",
+      "High-End Product Graphics & Visual Assets",
+      "Core Logo Design & Brand Assets",
+      "Content Direction & Concept Ideation",
+      "Posting Strategy (What, when, and how to post)",
+      "Monthly Asset Calendar"
+    ],
     timeline: "Active Support",
-    anchor: "Monthly / Flexible",
+    anchor: "Average: $2,000 / month (Recurring)",
     bg: "bg-pastel-purple/20"
   },
   {
@@ -41,9 +48,9 @@ const SERVICES_DETAILED = [
     title: "Managed Hosting",
     outcome: "Infrastructure that stays live and fast.",
     description: "We don't just build it; we make sure it stays live. We handle the technical heavy lifting of hosting so you can focus on running your business locally.",
-    deliverables: ["Ultra-fast Hosting", "Security Monitoring", "Weekly Backups", "Speed Audits", "Direct Support"],
+    deliverables: ["Fast Hosting", "Security Monitoring", "Weekly Backups", "Speed Audits", "Direct Support"],
     timeline: "Ongoing",
-    anchor: "Simple Monthly Rate",
+    anchor: "Average: $99 / month (Recurring)",
     bg: "bg-pastel-rose/20"
   }
 ];
@@ -81,6 +88,21 @@ export default function Services() {
           <p className="text-xl md:text-2xl max-w-2xl leading-relaxed opacity-90 font-medium mb-12">
             We build brand identities and websites that work. We work with and around your budget to provide high-end results without the agency overhead.
           </p>
+          
+          {/* Flexible Pricing Emphasis Block */}
+          <div className="bg-white/80 border border-studio-line p-8 md:p-10 mb-12 rounded-sm max-w-3xl backdrop-blur-sm">
+            <h3 className="text-lg font-mono uppercase tracking-widest font-bold mb-4 text-studio-line-dark">
+              // Rates & Budget Flexibility
+            </h3>
+            <p className="text-base md:text-lg font-bold leading-relaxed mb-4 text-black">
+              Budget shouldn't stand in the way of great design. We love working with startups and businesses of all sizes. Our quality is non-negotiable, but our deliverables are flexible.
+            </p>
+            <p className="text-sm opacity-80 leading-relaxed font-medium">
+              <span className="font-bold uppercase tracking-wider text-xs block mb-1">Example Scope Customization:</span>
+              If you only need a high-impact logo right now instead of the full branding kit, we’re always happy to customize a scope that works for you. All standard listed rates are fully negotiable based on your project goals.
+            </p>
+          </div>
+
           <Link to="/contact" className="btn-secondary italic">
             Request a Custom Quote
           </Link>
@@ -133,8 +155,8 @@ export default function Services() {
                   <p className="text-sm font-bold uppercase">{service.timeline}</p>
                 </div>
                 <div className="p-8 md:p-12">
-                  <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-80 mb-4 font-bold text-current">Rates</h4>
-                  <p className="text-sm font-bold uppercase font-mono">{service.anchor}</p>
+                  <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-80 mb-4 font-bold text-current">Rates (Negotiable)</h4>
+                  <p className="text-xs font-bold uppercase font-mono leading-relaxed">{service.anchor}</p>
                 </div>
               </div>
             </div>
@@ -143,7 +165,7 @@ export default function Services() {
       </div>
 
       <section className="block-container py-32 flex flex-col items-center text-center bg-pastel-rose/5 border-b border-studio-line">
-        <h2 className="text-3xl md:text-5xl font-display font-bold uppercase mb-12 tracking-tighter font-bold">Don't see what you need?</h2>
+        <h2 className="text-3xl md:text-5xl font-display font-bold uppercase mb-12 tracking-tighter">Don't see what you need?</h2>
         <p className="text-lg opacity-80 mb-12 max-w-xl font-medium">We handle custom projects that require unique technical or creative solutions. Reach out for a bespoke consultation.</p>
         <Link to="/contact" className="btn-secondary italic px-12">
           Request Custom Estimate

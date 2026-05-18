@@ -76,7 +76,7 @@ export default function Footer() {
           <ul className="space-y-3">
             <li className="text-xs font-bold uppercase tracking-widest opacity-80">Branding</li>
             <li className="text-xs font-bold uppercase tracking-widest opacity-80">Website Developing</li>
-            <li className="text-xs font-bold uppercase tracking-widest opacity-80">Graphic Design / UGC</li>
+            <li className="text-xs font-bold uppercase tracking-widest opacity-80">Graphic Design</li>
             <li className="text-xs font-bold uppercase tracking-widest opacity-80">Managed Hosting</li>
           </ul>
         </div>
