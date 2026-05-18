@@ -28,9 +28,9 @@ We distill your business into a clear visual system. Deliverables include primar
 **Outcome:** Websites that actually work and convert.
 We build custom UI/UX, responsive layouts, and CMS integrations focused on speed and SEO. No messy template builds—just fast, robust systems that look immaculate and convert leads efficiently. Turnaround is typically 1-2 weeks.
 
-### 03. Graphic Design / UGC
+### 03. Graphic Design
 **Outcome:** Content that people actually want to look at.
-We offer monthly creative retainers covering social content, print design, and UGC (User-Generated Content) strategies to keep your brand active and sharp.
+We offer monthly creative retainers covering social content, print design, and Content strategies to keep your brand active and sharp.
 
 ### 04. Managed Hosting
 **Outcome:** Infrastructure that stays live and fast.

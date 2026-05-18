@@ -64,7 +64,7 @@ export default function Home() {
                 <ul className="space-y-1 font-mono text-[10px] uppercase opacity-90 font-bold">
                   <li>01 Branding</li>
                   <li>02 Website Developing</li>
-                  <li>03 Graphic Design / UGC</li>
+                  <li>03 Graphic Design</li>
                   <li>04 Managed Hosting</li>
                 </ul>
               </div>
@@ -154,7 +154,7 @@ export default function Home() {
             },
             { 
               id: "03", 
-              title: "Content / UGC", 
+              title: "Content Strategy", 
               desc: "Strategic social assets and design that drives actual conversions.",
               color: "bg-pastel-purple"
             },

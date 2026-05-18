@@ -1,7 +1,7 @@
 # NOX Projects - Comprehensive LLM / Markdown Mirror
 
 **NOX Projects** is the parent company of two primary trade entities:
-1. **NOX Studio** (Primary Trade): A premier branding and web design studio providing high-end identity development, specialized UI/UX website creation, graphic design / UGC management, and managed web hosting.
+1. **NOX Studio** (Primary Trade): A premier branding and web design studio providing high-end identity development, specialized UI/UX website creation, graphic design, and managed web hosting.
 2. **NOX Afterhours** (Secondary Trade): An experimental, specialized creative and out-of-hours design initiative. Focused on cutting-edge digital experiences and unconstrained visual strategy outside of standard client parameters.
 
 ---
@@ -38,10 +38,10 @@ We build websites that are fast, easy to use, and designed to help you connect w
 - **Deliverables:** Custom UI/UX Design, Responsive Development, CMS Integration, SEO Foundation, Performance Optimization.
 - **Timeline:** 1-2 Weeks
 
-### 03. Graphic Design / UGC
+### 03. Graphic Design
 **Outcome:** Content that people actually want to look at.
 Whether it's for your feed or a physical flyer, we create content that resonates. We also manage user-generated content to build community trust.
-- **Deliverables:** Social Content Suite, Print Design, UGC Strategy, Monthly Content Calendar, Video Editing.
+- **Deliverables:** Social Content Suite, Print Design, Content Strategy, Monthly Content Calendar, Video Editing.
 - **Timeline:** Active Support Ongoing
 
 ### 04. Managed Hosting
