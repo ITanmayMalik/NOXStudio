@@ -1,1 +1,0 @@
-import{j as a,m as o}from"./index-Cinb-it8.js";const r=({children:i,className:t=""})=>a.jsx(o.div,{initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},transition:{duration:.4,ease:"linear"},className:t,children:i});export{r as P};
