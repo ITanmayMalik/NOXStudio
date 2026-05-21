@@ -90,8 +90,7 @@ export default function Footer() {
            </div>
            <div className="mt-6 flex justify-between items-end gap-4">
               <div className="flex flex-col gap-1">
-                <span className="text-[10px] font-mono opacity-70 tracking-widest">© {currentYear} NOX. STUDIO</span>
-                <span className="text-[9px] font-mono opacity-40 uppercase tracking-widest">NOX Studio by THE NOX PROJECTS</span>
+                <span className="text-[10px] font-mono opacity-70 uppercase tracking-widest">NOX. Studio by The NOX Projects © {currentYear}</span>
               </div>
               <div className="w-[140px] text-right inline-block">
                 <span className="text-[10px] font-mono opacity-70 uppercase tracking-tighter">Engineered in Alberta</span>
