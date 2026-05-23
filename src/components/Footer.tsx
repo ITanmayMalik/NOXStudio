@@ -81,20 +81,26 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="col-span-2 block-container border-white/10 py-6 flex flex-col justify-between">
+        <div className="block-container border-r border-white/10 py-6">
+          <h3 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-80 mb-4 font-bold">Legal</h3>
+          <ul className="space-y-3">
+            <li><Link to="/terms" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Terms of Service</Link></li>
+            <li><Link to="/privacy" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Privacy Policy</Link></li>
+            <li><Link to="/acceptable-use" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Acceptable Use</Link></li>
+            <li><Link to="/cookie-notice" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Cookie Notice</Link></li>
+          </ul>
+        </div>
+
+        <div className="block-container border-white/10 py-6 flex flex-col justify-between">
            <div>
               <h3 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-80 mb-4 font-bold">Studio Statement</h3>
-              <p className="text-sm max-w-sm leading-relaxed font-medium">
-                Helping businesses everywhere build consistency through clean, intentional design. We operate locally out of Alberta, and deliver uncompromising work that competes globally.
+              <p className="text-xs leading-relaxed font-medium">
+                Helping businesses build consistency through clean, purposeful design. Operating locally out of Alberta, delivering uncompromising work competing globally.
               </p>
            </div>
-           <div className="mt-6 flex justify-between items-end gap-4">
-              <div className="flex flex-col gap-1">
-                <span className="text-[10px] font-mono opacity-70 uppercase tracking-widest">NOX. Studio by The NOX Projects © {currentYear}</span>
-              </div>
-              <div className="w-[140px] text-right inline-block">
-                <span className="text-[10px] font-mono opacity-70 uppercase tracking-tighter">Engineered in Alberta</span>
-              </div>
+           <div className="mt-6 flex flex-col gap-2">
+              <span className="text-[10px] font-mono opacity-70 uppercase tracking-widest">NOX. Studio by The NOX Projects © {currentYear}</span>
+              <span className="text-[10px] font-mono opacity-70 uppercase tracking-tighter">Engineered in Alberta</span>
            </div>
         </div>
       </div>

@@ -20,6 +20,10 @@ const Services = lazy(() => import('./pages/Services'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Terms = lazy(() => import('./pages/Terms'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const AcceptableUse = lazy(() => import('./pages/AcceptableUse'));
+const CookieNotice = lazy(() => import('./pages/CookieNotice'));
 
 // Loading fallback
 const PageLoader = () => (
@@ -46,6 +50,10 @@ function AnimatedRoutes() {
                   <Route path="/portfolio" element={<Portfolio />} />
                   <Route path="/portfolio/:id" element={<ProjectDetail />} />
                   <Route path="/contact" element={<Contact />} />
+                  <Route path="/terms" element={<Terms />} />
+                  <Route path="/privacy" element={<Privacy />} />
+                  <Route path="/acceptable-use" element={<AcceptableUse />} />
+                  <Route path="/cookie-notice" element={<CookieNotice />} />
                 </Routes>
               </Suspense>
             </div>
