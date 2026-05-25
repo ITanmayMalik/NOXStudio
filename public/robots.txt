@@ -4,6 +4,31 @@ Disallow: /admin
 Disallow: /private
 Disallow: /backend
 
+# AI Crawlers & LLM Agents
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /private
+Disallow: /backend
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /private
+Disallow: /backend
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /private
+Disallow: /backend
+
 # Sitemaps
 Sitemap: https://www.noxstdio.com/sitemap.xml
 

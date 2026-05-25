@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { name: 'About', path: '/about' },
   { name: 'Services', path: '/services' },
   { name: 'Portfolio', path: '/portfolio' },
+  { name: 'After Hours', path: 'https://www.noxafterhours.com', external: true },
   { name: 'Contact', path: '/contact' },
 ];
 
@@ -50,6 +51,20 @@ export default function Navigation() {
         <div className="hidden md:flex items-center gap-10">
           {NAV_LINKS.filter(l => l.path !== '/contact').map((link) => {
             const isActive = location.pathname === link.path;
+            if (link.external) {
+              return (
+                <a
+                  key={link.path}
+                  href={link.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative text-[10px] font-bold tracking-[0.2em] uppercase transition-all font-sans opacity-80 hover:opacity-100 flex items-center gap-0.5"
+                >
+                  {link.name}
+                  <span className="text-[9px] translate-y-[-1px]">↗</span>
+                </a>
+              );
+            }
             return (
               <Link
                 key={link.path}
@@ -101,6 +116,26 @@ export default function Navigation() {
             <div className="flex flex-col gap-12">
               {NAV_LINKS.map((link, i) => {
                 const isActive = location.pathname === link.path;
+                if (link.external) {
+                  return (
+                    <motion.div
+                      key={link.path}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                    >
+                      <a
+                        href={link.path}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-4xl font-bold tracking-tighter transition-all opacity-80 hover:opacity-100 flex items-center gap-2"
+                      >
+                        {link.name}
+                        <span className="text-2xl opacity-60">↗</span>
+                      </a>
+                    </motion.div>
+                  );
+                }
                 return (
                   <motion.div
                     key={link.path}

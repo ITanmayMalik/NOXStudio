@@ -48,8 +48,8 @@ export default function Footer() {
           </div>
 
           <div>
-             <h3 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-80 mb-3 font-bold">Connect</h3>
-             <div className="flex gap-6">
+             <h3 className="text-[10px] font-mono uppercase tracking-[0.3em] opacity-80 mb-4 font-bold">Connect</h3>
+             <div className="flex flex-wrap items-center gap-6">
                 <a href="https://www.instagram.com/noxstdio/" className="opacity-80 hover:opacity-100 transition-opacity" aria-label="Visit our Instagram"><Instagram size={18} /></a>
                 <a href="http://linkedin.com/company/noxstdio/" className="opacity-80 hover:opacity-100 transition-opacity" aria-label="Visit our LinkedIn"><Linkedin size={18} /></a>
              </div>
@@ -66,6 +66,16 @@ export default function Footer() {
             <li><Link to="/about" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">About</Link></li>
             <li><Link to="/services" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Services</Link></li>
             <li><Link to="/portfolio" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Portfolio</Link></li>
+            <li>
+              <a 
+                href="https://www.noxafterhours.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-xs font-bold uppercase tracking-widest text-[#FFFBEB] hover:text-white transition-colors duration-300 hover:underline underline-offset-4 inline-flex items-center gap-1"
+              >
+                After Hours <span className="text-[10px] opacity-70">↗</span>
+              </a>
+            </li>
             <li><Link to="/contact" className="text-xs font-bold uppercase tracking-widest hover:underline underline-offset-4">Contact</Link></li>
           </ul>
         </div>
