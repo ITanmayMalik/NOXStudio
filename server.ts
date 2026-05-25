@@ -5,6 +5,7 @@ import rateLimit from "express-rate-limit";
 import { createServer as createViteServer } from "vite";
 import path from "path";
 import { fileURLToPath } from "url";
+import fs from "fs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,6 +45,39 @@ async function startServer() {
     message: "Too many requests from this IP, please try again later"
   });
   app.use(limiter);
+
+  // 3. Content Negotiation and Markdown Routing for AI bots / LLMs
+  app.use((req, res, next) => {
+    const acceptHeader = req.headers.accept || "";
+    const isMarkdownAccept = acceptHeader.toLowerCase().includes("text/markdown");
+    const url = req.url.split('?')[0].toLowerCase();
+    
+    if (isMarkdownAccept || url.endsWith('.md')) {
+      const getMarkdownPath = (filename: string) => {
+        const distPath = path.join(process.cwd(), 'dist', filename);
+        const publicPath = path.join(process.cwd(), 'public', filename);
+        if (fs.existsSync(distPath)) {
+          return distPath;
+        }
+        return publicPath;
+      };
+
+      if (url === '/' || url === '/index.html' || url.includes('/index.md') || url.includes('/llms.txt')) {
+        res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+        return res.sendFile(getMarkdownPath('llms.txt'));
+      }
+      
+      if (url.startsWith('/portfolio') || url.includes('/llms-full.txt')) {
+        res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+        return res.sendFile(getMarkdownPath('llms-full.txt'));
+      }
+
+      // Default fallback markdown
+      res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+      return res.sendFile(getMarkdownPath('llms.txt'));
+    }
+    next();
+  });
 
   // 3. Set custom headers before static files
   app.use((req, res, next) => {

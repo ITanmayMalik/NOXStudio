@@ -31,11 +31,11 @@ export default function SEO({
       <meta name="keywords" content={keywords || defaultKeywords} />
       {canonical && <link rel="canonical" href={canonical} />}
 
-      {/* Structured Data: LocalBusiness */}
+      {/* Structured Data: LocalBusiness / ProfessionalService */}
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "ProfessionalService",
+          "@type": ["ProfessionalService", "LocalBusiness"],
           "name": "NOX Studio",
           "alternateName": ["NOX.", "NOX projects"],
           "image": "https://www.noxstdio.com/noxstudiologo.png",
@@ -53,7 +53,29 @@ export default function SEO({
             { "@type": "City", "name": "Calgary" },
             { "@type": "City", "name": "Edmonton" }
           ],
+          "knowsAbout": ["Web Development", "Branding", "UI/UX Design", "Graphic Design", "Web Design", "Managed Hosting"],
+          "founder": {
+            "@type": "Person",
+            "name": "Tanmay Malik"
+          },
           "priceRange": "$$"
+        })}
+      </script>
+
+      {/* Structured Data: Organization */}
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "The NOX Projects",
+          "url": "https://www.noxstdio.com",
+          "logo": "https://www.noxstdio.com/noxstudiologo.png",
+          "founder": {
+            "@type": "Person",
+            "name": "Tanmay Malik",
+            "jobTitle": "Founder & Lead Developer"
+          },
+          "knowsAbout": ["Web Development", "UI/UX Design", "Visual Architecture", "Branding"]
         })}
       </script>
 

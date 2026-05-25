@@ -63,14 +63,22 @@ export default function About() {
           </p>
         </div>
         <div className="block-container flex flex-col justify-center bg-pastel-rose/5">
-          <div className="space-y-12">
-            <div>
-              <h4 className="text-xl font-display font-bold uppercase mb-4 font-bold">Precision First</h4>
+          <div className="space-y-12 py-6">
+            <div className="space-y-3">
+              <h4 className="text-xl font-display font-bold uppercase tracking-tight">Precision First</h4>
               <p className="text-sm opacity-80 leading-relaxed font-medium">We skip the design fluff and get straight to building visual systems that actually work.</p>
             </div>
-            <div>
-              <h4 className="text-xl font-display font-bold uppercase mb-4 font-bold">Focus</h4>
+            <div className="space-y-3">
+              <h4 className="text-xl font-display font-bold uppercase tracking-tight">Focus</h4>
               <p className="text-sm opacity-80 leading-relaxed font-medium">We focus on what matters to your brand and cut out the rest, ensuring clarity across every touchpoint.</p>
+            </div>
+            <div className="space-y-3">
+              <h4 className="text-xl font-display font-bold uppercase tracking-tight">
+                After Hours
+              </h4>
+              <p className="text-sm opacity-80 leading-relaxed font-medium">
+                The streetwear brand of The NOX Projects. Explore our custom garments and exclusive drops at <a href="https://www.noxafterhours.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-studio-line-dark font-bold transition-all">noxafterhours.com ↗</a>.
+              </p>
             </div>
           </div>
         </div>
