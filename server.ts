@@ -67,6 +67,15 @@ async function startServer() {
     next();
   });
 
+  // Scripted previews have opaque origins. Only expose their static assets.
+  app.use('/samples', (req, res, next) => {
+    if (/^\/[a-z]+\/[a-z0-9-]+\.(woff2|webp|svg|css|js)$/.test(req.path)) {
+      res.set('Cross-Origin-Resource-Policy', 'cross-origin');
+      if (req.path.endsWith('.woff2')) res.set('Access-Control-Allow-Origin', '*');
+    }
+    next();
+  });
+
   // 2. DOS / Rate Limiting
   const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes

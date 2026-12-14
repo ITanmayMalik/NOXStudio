@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Miroir · Toronto • The fleece edit</title>
+    <link rel="stylesheet" href="miroir.css" />
+    <script defer src="miroir.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <nav><a href="#shop">Shop</a><a href="#size">Sizing</a></nav>
+      <img class="logo" src="logo.svg" alt="Miroir" /><button id="open">Bag (0)</button>
+    </header>
+    <main>
+      <section class="edit">
+        <h1>The fleece edit</h1>
+        <p>Pullovers and hoodies in warm neutrals.<br />Designed to wear together or on their own.</p>
+      </section>
+      <section id="shop" aria-label="Shop fleece">
+        <div class="filters">
+          <button aria-pressed="true">All pieces</button><button aria-pressed="false">Hoodies</button
+          ><button aria-pressed="false">Crewnecks</button><span role="status">4 styles</span>
+        </div>
+        <div class="grid">
+          <article data-group="1">
+            <img src="oat.webp" alt="Ivory Cloud hoodie on a model" />
+            <h2>Cloud hoodie</h2>
+            <p>Ivory</p>
+            <div>
+              <select aria-label="Cloud hoodie size">
+                <option>XS</option>
+                <option>S</option>
+                <option selected>M</option>
+                <option>L</option>
+                <option>XL</option></select
+              ><button aria-label="Add Cloud hoodie to bag">+ Add</button>
+            </div>
+          </article>
+          <article data-group="2">
+            <img src="ink.webp" alt="Noir Rib crew on a model" />
+            <h2>Rib crew</h2>
+            <p>Noir</p>
+            <div>
+              <select aria-label="Rib crew size">
+                <option>XS</option>
+                <option>S</option>
+                <option selected>M</option>
+                <option>L</option>
+                <option>XL</option></select
+              ><button aria-label="Add Rib crew to bag">+ Add</button>
+            </div>
+          </article>
+          <article data-group="1">
+            <img src="stone.webp" alt="Stone Box hoodie on a model" />
+            <h2>Box hoodie</h2>
+            <p>Stone</p>
+            <div>
+              <select aria-label="Box hoodie size">
+                <option>XS</option>
+                <option>S</option>
+                <option selected>M</option>
+                <option>L</option>
+                <option>XL</option></select
+              ><button aria-label="Add Box hoodie to bag">+ Add</button>
+            </div>
+          </article>
+          <article data-group="2">
+            <img src="sand.webp" alt="Dune Relaxed crew on a model" />
+            <h2>Relaxed crew</h2>
+            <p>Dune</p>
+            <div>
+              <select aria-label="Relaxed crew size">
+                <option>XS</option>
+                <option>S</option>
+                <option selected>M</option>
+                <option>L</option>
+                <option>XL</option></select
+              ><button aria-label="Add Relaxed crew to bag">+ Add</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="size">
+        <img src="hood.webp" alt="Detail of the stone hood" />
+        <div>
+          <h2>Fit notes</h2>
+          <p>
+            The box hoodie stops at the waistband. The relaxed crew falls over the hip. If you’re between
+            sizes, go up for more space through the shoulder.
+          </p>
+        </div>
+        <img src="crew.webp" alt="Full length view of the crewneck" />
+      </section>
+    </main>
+    <footer>Miroir / Toronto <a href="#shop">Back to the edit</a></footer>
+    <dialog aria-labelledby="bag">
+      <button id="close">Close ×</button>
+      <h2 id="bag">Your bag</h2>
+      <p id="empty">Your bag is empty.</p>
+      <ul aria-live="polite"></ul>
+      <button id="back">Keep browsing</button>
+    </dialog>
+  </body>
+</html>

@@ -1,6 +1,16 @@
 import { useState } from 'react';
 
 export const clientSites: Record<string, { name: string; folder: string }> = {
+  'brand-identity': { name: 'Driftline', folder: 'drift' },
+  'website-redesign': { name: 'Nodal IT', folder: 'nodal' },
+  'startup-marketing': { name: 'Outset', folder: 'outset' },
+  'photography-portfolio': { name: 'Ridge Index', folder: 'ridge' },
+  'clothingsite-toronto': { name: 'Miroir', folder: 'miroir' },
+  'artisan-bakery': { name: 'Proof & Grain', folder: 'proof' },
+  'event-hosting': { name: 'The Vesper', folder: 'vesper' },
+  'vancouver-ice-cream': { name: 'Sundae Club', folder: 'sundae' },
+  'la-clothing-brand': { name: 'Relay Dept.', folder: 'relay' },
+  'catering-service-edmonton': { name: 'Gatherwell', folder: 'gather' },
   'cafe-upgrade': { name: 'Stillwater Coffee House', folder: 'stillwater' },
   'plumbing-service': { name: 'Bendwell Plumbing', folder: 'bendwell' },
 };
@@ -13,7 +23,7 @@ export function ClientFrame({ id, standalone = false }: { id: string; standalone
       className={standalone ? 'full-sample' : 'live-sample'}
       title={site.name + ' interactive homepage'}
       src={'/samples/' + site.folder + '/index.html'}
-      sandbox="allow-same-origin"
+      sandbox="allow-scripts"
       referrerPolicy="no-referrer"
     />
   );
