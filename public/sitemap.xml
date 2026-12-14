@@ -103,6 +103,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.noxstdio.com/portfolio/nox-archive</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/the-nox-projects</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.noxstdio.com/contact</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>

@@ -1,56 +1,91 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import SEO from '../components/SEO';
-import { Intro, WorkCard } from '../components/Layout';
-import { PROJECTS } from '../constants';
+import { ProjectNote, ProjectScreen } from '../components/ProjectScreen';
+import { FEATURED_COUNT, PROJECTS } from '../constants';
 
+const filters = ['All', 'Branding', 'Web', 'Apps', 'Hosting', 'My projects'];
 export default function Portfolio() {
   const [filter, choose] = useState('All');
   const projects = PROJECTS.filter(
-    (p) => filter === 'All' || p.category.includes(filter === 'Application' ? 'App' : filter),
+    (p) =>
+      filter === 'All' ||
+      (filter === 'My projects' ? !!p.site : p.category.includes(filter === 'Apps' ? 'App' : filter)),
   );
+  const limit = filter === 'All' ? FEATURED_COUNT : projects.length;
+  const rest = projects.slice(limit);
   return (
     <>
-      <link
-        rel="preload"
-        as="image"
-        type="image/avif"
-        media="(max-width:480px)"
-        href={'/work/' + PROJECTS[0].id + '-600.avif'}
-        fetchPriority="high"
-      />
       <SEO
         title="Design Portfolio | Alberta Branding, Web & Apps"
-        description="Explore the studio’s work in brand identity, websites, custom apps and managed hosting, from Alberta cafés to clothing labels."
+        description="Browse my design portfolio, from an Edmonton water polo tracker to a Kelowna café. See the brief, the work and the desktop and phone screens."
       />
-      <Intro label="Selected projects" title="Design portfolio">
-        <p>
-          Explore our design portfolio by service, or open a project to see the brief and what we built.
-        </p>
-      </Intro>
-      <section aria-label="Projects" className="paper">
-        <div className="wrap block gallery">
-          <div className="filters" role="group" aria-label="Filter projects">
-            {['All', 'Branding', 'Web', 'Application', 'Hosting'].map((name) => (
-              <button
-                key={name}
-                className="mono"
-                aria-pressed={name === filter}
-                onClick={() => choose(name)}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-          <h2 className="sr" aria-live="polite">
-            {projects.length} projects
-          </h2>
-          <div className={filter === 'All' ? 'collection all-work' : 'collection'}>
-            {projects.map((item, i) => (
-              <WorkCard key={item.id} item={item} eager={i === 0} />
-            ))}
-          </div>
+      <div className="wrap portfolio">
+        <div className="portfolio-heading">
+          <h1 className="pattern">Design portfolio</h1>
+          <ProjectNote />
         </div>
-      </section>
+        <div className="filters" role="group" aria-label="Filter projects">
+          {filters.map((name) => (
+            <button
+              key={name}
+              className="mono"
+              aria-pressed={name === filter}
+              onClick={() => choose(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <p className="sr" role="status">
+          {projects.length} projects
+        </p>
+        <section aria-label={filter === 'All' ? 'Featured case studies' : filter}>
+          {projects.slice(0, limit).map((p, i) => (
+            <article className="case-preview" key={p.id}>
+              <ProjectScreen project={p} eager={i === 0} />
+              <div className="case-summary">
+                <p className="mono">
+                  <span>{p.displayId}</span> {p.client}
+                </p>
+                <h2>{p.title}</h2>
+                <p>{p.work}</p>
+                {p.result && (
+                  <p className="outcome">
+                    <span className="mono">Result</span>
+                    {p.result}
+                  </p>
+                )}
+                <Link
+                  to={'/portfolio/' + p.id}
+                  className="read-study"
+                  aria-label={'Read case study — ' + p.title}
+                >
+                  <span className="text-link">
+                    Read case study <ArrowUpRight size={18} />
+                  </span>
+                </Link>
+              </div>
+            </article>
+          ))}
+        </section>
+      </div>
+      {!!rest.length && (
+        <section className="paper">
+          <div className="wrap block more-work">
+            <h2 className="section-head">More work</h2>
+            {rest.map((p) => (
+              <Link className="row" key={p.id} to={'/portfolio/' + p.id}>
+                <span className="mono">{p.displayId}</span>
+                <h3>{p.title}</h3>
+                <p>{p.category}</p>
+                <ArrowUpRight />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }

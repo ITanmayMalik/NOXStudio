@@ -14,11 +14,12 @@ export const family = [
   ['NOX Archive', 'https://noxarchive.ca'],
 ];
 export default function Footer() {
-  const contact = useLocation().pathname === '/contact';
+  const { pathname } = useLocation();
+  const showInvite = pathname !== '/contact' && !pathname.startsWith('/portfolio/');
   return (
     <footer>
       <div className="wrap">
-        {!contact && (
+        {showInvite && (
           <div className="foot-intro">
             <h2>
               Tell us what you’re building<span>.</span>
