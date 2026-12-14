@@ -31,7 +31,6 @@ export function Headline({
   const Tag = level === 1 ? 'h1' : 'h2';
   return (
     <Tag className={className ?? (level === 1 ? 'crop page-heading' : undefined)} data-headline="">
-      {level === 1 && <span className="headline-pattern" aria-hidden="true" />}
       {children.split('\n').map((line, i) => (
         <Fragment key={i}>
           {i > 0 && (

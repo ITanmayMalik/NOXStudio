@@ -14,6 +14,7 @@
   --ink: #111111;
   --night: #1c1c1f;
   --sand: #e9e3d6;
+  --sand-background: var(--sand) url('/pattern-crop-sand.svg') center top / clamp(416px, 48vw, 640px) auto repeat;
   --paper: #f5f3ef;
   --line: #d9d6cf;
   --ember: #ff5a36;
@@ -30,7 +31,7 @@
     Arial,
     sans-serif;
   color: var(--ink);
-  background: var(--sand);
+  background: var(--sand-background);
 }
 * {
   box-sizing: border-box;
@@ -193,7 +194,7 @@ figcaption button {
 header {
   border-bottom: 1px solid var(--ink);
   z-index: 4;
-  background: var(--sand);
+  background: var(--sand-background);
 }
 .bar,
 .main-nav,
@@ -249,7 +250,6 @@ footer a:not(.btn):hover {
 .page-heading {
   width: fit-content;
   max-width: 100%;
-  isolation: isolate;
 }
 .eyebrow {
   margin-bottom: 28px;
@@ -818,7 +818,7 @@ footer {
     left: 0;
     width: 100%;
     padding: 12px 5.5%;
-    background: var(--sand);
+    background: var(--sand-background);
     border-block: 1px solid;
     z-index: 3;
   }
@@ -1646,14 +1646,6 @@ header.compact .bar > * {
 }
 .headline-word {
   display: inline-block;
-}
-.headline-pattern {
-  position: absolute;
-  inset: -14px;
-  z-index: -1;
-  pointer-events: none;
-  /* The original Sand tile already uses 7% Ink. */
-  background: url('/pattern-crop-sand.svg') center / clamp(416px, 48vw, 640px) auto repeat;
 }
 
 /* The two halves of the old page uncover the live page at headline height.
