@@ -1,17 +1,18 @@
 # NOX Studio
 
-I design brands and build websites for small businesses and startups in Alberta and around the world. I work from Calgary and Edmonton, Canada.
+I design brands and build websites, web apps and custom software for small businesses and startups in Alberta and around the world. I work from Calgary and Edmonton, Canada.
 
 NOX Studio’s parent company is [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is a workspace app.
 
 ## Services
 
-01. Branding includes logo files, typography, colour, guidelines and social assets.
+01. I can deliver a full brand kit with logos, typography, colours, brand guidelines and social assets, or quote for individual pieces.
 02. Websites include custom design, responsive development, content management and search optimisation.
-03. Graphic design covers print, product graphics, presentations and social content.
-04. Managed hosting includes security monitoring, weekly backups, performance checks and support.
+03. I build web apps and custom business software. I can add or rebuild features in existing tools.
+04. Graphic design covers print, product graphics, presentations and social content.
+05. Managed hosting includes security monitoring, weekly backups, performance checks and support.
 
-I start with a brief, confirm the plan with you and test the design. After launch, I hand over the files.
+All prices are negotiable. I’ll confirm the scope, price and timeline before I start. After launch, I hand over the files.
 
 ## Projects
 
@@ -24,7 +25,6 @@ I changed client names and rebuilt the client landing pages for this portfolio. 
 - [The NOX Projects](https://www.noxstdio.com/portfolio/the-nox-projects). I built the parent website with separate introductions and links to NOX Studio, NOX Archive and NOX Afterhours.
 - [LA clothing label](https://www.noxstdio.com/portfolio/la-clothing-brand). I built the shop around photographs of the fabric and fit. I also designed the identity and planned the launch posts.
 - [Catering enquiries](https://www.noxstdio.com/portfolio/catering-service-edmonton). I built a menu planner and enquiry form and moved the website to managed hosting.
-- [Technology website](https://www.noxstdio.com/portfolio/website-redesign). I grouped services by customer need and built a responsive site with a chatbot for common questions.
 - [Bakery ordering app](https://www.noxstdio.com/portfolio/artisan-bakery). I refreshed the identity and built a site and app for preorders. I set up hosting and trained the bakery team.
 - [Clothing store & app](https://www.noxstdio.com/portfolio/clothingsite-toronto). I rebuilt the store and made a shopping app with large product photos and a shorter checkout.
 - [Apparel identity](https://www.noxstdio.com/portfolio/brand-identity). I designed the logo, chose the colours and wrote guidelines for social posts.

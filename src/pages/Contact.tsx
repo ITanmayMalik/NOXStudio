@@ -1,7 +1,7 @@
-import { issue, limits, type Field } from '../quote';
+import { categories, issue, limits, type Field } from '../quote';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { services } from './Services';
+import { services } from '../serviceCatalog';
 import SEO from '../components/SEO';
 
 export default function Contact() {
@@ -61,14 +61,15 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Request a Design Quote"
-        description="Request a quote for branding, web design, graphic design or hosting. Use the form or email info@noxstdio.com. I’ll reply within 72 hours."
+        title="Request a Design or Development Quote"
+        description="Request a quote for a brand kit, website, web app, custom software, graphic design or hosting. Use the form or email info@noxstdio.com. I’ll reply within 72 hours."
       />
       <section className="wrap contact">
         <div>
           <h1 className="crop page-heading">Get a quote</h1>
           <p className="lead">
-            Tell me what you need and when. Include a budget if you have one. I’ll reply within 72 hours.
+            Tell me what you need and when. My prices are negotiable, so share your budget if you have
+            one. I’ll reply within 72 hours.
           </p>
           <a href="mailto:info@noxstdio.com" className="email">
             info@noxstdio.com
@@ -120,10 +121,9 @@ export default function Contact() {
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
               >
-                {services.map((s) => (
-                  <option key={s.id}>{s.name}</option>
+                {categories.map((name) => (
+                  <option key={name}>{name}</option>
                 ))}
-                <option>Other / Custom</option>
               </select>
               <label htmlFor="message">Project details</label>
               <textarea {...field('message')} rows={4} />

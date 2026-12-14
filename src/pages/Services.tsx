@@ -2,64 +2,11 @@ import { questions } from '../faq';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { Intro } from '../components/Layout';
+import { services } from '../serviceCatalog';
 
-export const services = [
-  {
-    id: 'branding',
-    name: 'Branding',
-    summary: 'I design your logo and show your team how to use the colours and type.',
-    items: [
-      'Primary and secondary logos',
-      'Typography and colour palette',
-      'Art direction and brand guidelines',
-      'Social media kit',
-    ],
-    time: '1–2 weeks',
-    rate: '$5,000 per project',
-  },
-  {
-    id: 'website-developing',
-    name: 'Websites',
-    summary: 'I build fast websites your team can update.',
-    items: [
-      'Page structure and interface design',
-      'Responsive development',
-      'Content management',
-      'Search and performance optimisation',
-    ],
-    time: '1–2 weeks',
-    rate: '$6,500 per build',
-  },
-  {
-    id: 'graphic-design',
-    name: 'Graphic design',
-    summary: 'I use your brand guidelines to design print pieces, presentations and social posts.',
-    items: [
-      'Social posts and feed layouts',
-      'Product graphics, print and brand assets',
-      'Creative direction and posting strategy',
-      'Monthly content calendar',
-    ],
-    time: 'Ongoing support',
-    rate: '$2,000 per month',
-  },
-  {
-    id: 'managed-hosting',
-    name: 'Managed hosting',
-    summary: 'I host your site. If you need help, you can contact me directly.',
-    items: [
-      'Website hosting',
-      'Security monitoring',
-      'Weekly backups and speed checks',
-      'Direct support',
-    ],
-    time: 'Ongoing',
-    rate: '$99 per month',
-  },
-];
 export function ServiceIndex() {
   return (
-    <section className="wrap block">
+    <section className="wrap block service-index">
       <div className="section-head">
         <h2>Services</h2>
         <Link to="/services" className="text-link">
@@ -83,8 +30,11 @@ export function Process() {
         <h2>How I work</h2>
         <div className="steps">
           {[
-            ['The brief', 'Tell me who your customers are and what they need to do.'],
-            ['Scope', 'I’ll check the message and priorities with you.'],
+            ['The brief', 'Tell me who will use the work and what they need to do.'],
+            [
+              'Scope',
+              'I’ll confirm what’s included, the price and the timeline with you before I start.',
+            ],
             [
               'Design',
               'I test the design where people will see it, on a phone or a shop sign, for example.',
@@ -106,11 +56,14 @@ export default function Services() {
   return (
     <>
       <SEO
-        title="Design Services in Edmonton & Calgary"
-        description="Explore branding, website development, graphic design and managed hosting from NOX Studio. See what’s included, typical timelines and average rates."
+        title="Design & Software Development in Edmonton & Calgary"
+        description="I design brand kits and graphics, build websites and custom web apps, and offer managed hosting. See average rates and ask for a quote that fits your budget."
       />
-      <Intro title="Design services">
-        <p>These are average rates. Before I start, I’ll confirm what’s included and what it costs.</p>
+      <Intro title="Services">
+        <p>
+          Budget shouldn’t stand in the way of great design. My prices are fully negotiable. I can adjust
+          what’s included to fit your budget without compromising on quality.
+        </p>
       </Intro>
       <div className="paper">
         {services.map((s, i) => (
@@ -126,8 +79,8 @@ export default function Services() {
               ))}
             </ul>
             <div>
-              <p className="mono">Average rate</p>
-              <strong>{s.rate}</strong>
+              <p className="mono">{s.rate ? 'Average rate' : 'Pricing'}</p>
+              <strong>{s.rate ?? 'Custom quote'}</strong>
               <p>{s.time}</p>
               <Link
                 className="text-link"

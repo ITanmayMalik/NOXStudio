@@ -4,12 +4,12 @@ export const questions = [
     'I work from Edmonton and Calgary with small businesses and startups in Alberta and beyond.',
   ],
   [
-    'What comes with a brand identity?',
-    'I send you the logo files and a guide to your colours and type. I can also prepare files for social media.',
+    'What’s in a full brand kit?',
+    'You get primary and secondary logos, a colour palette, typography and social media assets. The brand guidelines show your team which logo to use, how much space to leave around it and how to use the colours and type together.',
   ],
   [
-    'Can I start with just a logo?',
-    'Yes. Tell me where you’ll use it so I can quote for the versions you need.',
+    'Can I order part of a brand kit?',
+    'Yes. If you already have a logo and only need brand guidelines, I’ll quote for the guide alone. You can also start with just a logo.',
   ],
   [
     'Can you redesign an existing website?',
@@ -18,6 +18,10 @@ export const questions = [
   [
     'Can my team edit the website?',
     'Yes, if the site includes content management. I can show your team how to make changes.',
+  ],
+  [
+    'Can you rebuild a feature from another app?',
+    'Yes. For example, if your team likes how one app tracks orders but needs different approval steps, I can build that feature around your process.',
   ],
   [
     'How long does a project take?',
@@ -33,7 +37,7 @@ export const questions = [
   ],
   [
     'How much will my project cost?',
-    'The rates above are averages. I’ll base your quote on the work you need.',
+    'The rates above are averages. All prices are negotiable. Tell me what you need most and what you can spend, and I’ll explain what I can include.',
   ],
   [
     'How do I request a quote?',

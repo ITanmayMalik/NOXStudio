@@ -1,10 +1,6 @@
-export const categories = [
-  'Branding',
-  'Websites',
-  'Graphic design',
-  'Managed hosting',
-  'Other / Custom',
-];
+import { services } from './serviceCatalog.ts';
+
+export const categories = [...services.map((s) => s.name), 'Other / Custom'];
 export const limits = { name: 100, email: 254, message: 3000 };
 export type Field = keyof typeof limits;
 
