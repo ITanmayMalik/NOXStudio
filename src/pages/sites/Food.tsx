@@ -1,3 +1,4 @@
+import { Cone } from './Cone';
 import { useState } from 'react';
 import Print from '../Print';
 import { Site, Save, Counter } from './Shared';
@@ -55,104 +56,94 @@ const menus = {
 };
 type Kind = keyof typeof menus;
 
-function Cone({ colour }: { colour: string }) {
-  return (
-    <svg viewBox="0 0 260 385" aria-hidden="true">
-      <path d="M34 164h192L130 372Z" fill="#edae4c" stroke="currentColor" strokeWidth="7" />
-      {Array.from({ length: 6 }, (_, i) => (
-        <g key={i} stroke="currentColor" strokeWidth="4">
-          <path
-            d={'M' + (54 + i * 11) + ' ' + (201 + i * 24) + ' l' + (90 - i * 13) + ' -' + (34 - i * 4)}
-          />
-          <path
-            d={'M' + (205 - i * 11) + ' ' + (201 + i * 24) + ' l-' + (90 - i * 13) + ' -' + (34 - i * 4)}
-          />
-        </g>
-      ))}
-      <path
-        d="M27 129C18 -12 231 -35 235 126C262 157 245 198 217 187Q189 182 188 237Q163 265 158 222Q163 166 126 185Q94 201 85 180Q53 204 28 181Q1 165 27 129Z"
-        fill={colour}
-        stroke="currentColor"
-        strokeWidth="7"
-      />
-      <path d="M56 109Q59 56 119 44" fill="none" stroke="#fff7dd" strokeWidth="11" />
-      {Array.from({ length: 9 }, (_, i) => (
-        <path
-          key={i}
-          d={'M' + (72 + ((i * 37) % 123)) + ' ' + (65 + ((i * 49) % 89)) + 'l12 ' + (i % 2 ? 10 : -10)}
-          stroke="currentColor"
-          strokeWidth="5"
-        />
-      ))}
-    </svg>
-  );
-}
-
-function FoodHero({ kind }: { kind: Kind }) {
+function FoodHero({ kind, choose }: { kind: Kind; choose: (v: string) => void }) {
   if (kind === 'coffee')
     return (
-      <div className="cafe-cover">
-        <div>
+      <header className="cafe-cover">
+        <div className="counter-title">
+          <span className="folio">Kelowna · British Columbia</span>
           <h1>
             Meet me
-            <br />
-            for <em>coffee.</em>
+            <br /> for <em>coffee.</em>
           </h1>
+          <a className="under" href="#menu">
+            See the café menu ↓
+          </a>
+        </div>
+        <Print kind="coffee" />
+        <aside>
           <p>
             Espresso and fresh pastry in Kelowna. Pick something for the walk or stay for another cup.
           </p>
-          <a className="action" href="#menu">
-            See the café menu
-          </a>
-        </div>
-        <figure>
-          <Print kind="coffee" />
-          <figcaption>Kelowna · British Columbia</figcaption>
-        </figure>
-      </div>
+          <div>
+            {menus.coffee.rows
+              .filter((_, i) => i === 1 || i === 3)
+              .map(([cat, name, desc]) => (
+                <a key={name} href="#menu" onClick={() => choose(cat)}>
+                  <em>{name}</em>
+                  <span>{desc}</span>
+                </a>
+              ))}
+          </div>
+        </aside>
+      </header>
     );
   if (kind === 'scoop')
     return (
-      <div className="scoop-cover">
+      <header className="scoop-cover">
         <h1>
-          Good days
-          <br />
-          come in <em>scoops.</em>
+          Good days come in <em>scoops.</em>
         </h1>
-        <div className="cones">
-          {['#ffadc6', '#9c85ef', '#b7df90'].map((c) => (
-            <Cone key={c} colour={c} />
+        <div className="flavour-pick">
+          {[
+            ['Fruit', 'Blackberry ripple', '#b79af8'],
+            ['Classics', 'Maple walnut', '#f8c376'],
+            ['Seasonal', 'Lavender', '#ff9fbb'],
+          ].map(([cat, name, c]) => (
+            <a
+              key={cat}
+              href="#menu"
+              aria-label={name + ', browse ' + cat.toLowerCase() + ' flavours'}
+              onClick={() => choose(cat)}
+            >
+              <Cone colour={c} />
+              <strong>{name}</strong>
+            </a>
           ))}
         </div>
-        <div>
+        <div className="scoop-bar">
           <p>Vancouver ice cream, from maple walnut to blackberry ripple.</p>
-          <a className="action" href="#menu">
+          <a className="action" href="#menu" onClick={() => choose('All')}>
             Pick a flavour
           </a>
         </div>
-      </div>
+      </header>
     );
   return (
-    <div className="loaf-cover">
-      <figure>
-        <Print kind="loaf" />
-      </figure>
+    <header className="loaf-cover">
+      <div className="bread-heading">
+        <h1>Bread for the table.</h1>
+        <span className="folio">Plano, Texas / Bakery</span>
+      </div>
       <div>
-        <span className="folio">Plano, Texas &nbsp; / &nbsp; Bakery</span>
-        <h1>
-          Bread for
-          <br />
-          the table.
-        </h1>
+        <Print kind="loaf" />
         <p>Choose a loaf before the morning rush. Add a few rolls for dinner.</p>
-        <a href="#menu" className="action">
+        <a href="#menu" className="action" onClick={() => choose('All')}>
           Build a pickup list
         </a>
       </div>
-    </div>
+      <aside>
+        <h2>From the oven</h2>
+        {menus.loaf.rows.map(([cat, name]) => (
+          <a key={name} href="#menu" onClick={() => choose(cat)}>
+            {name}
+            <span aria-hidden="true">↘</span>
+          </a>
+        ))}
+      </aside>
+    </header>
   );
 }
-
 export default function Food({ id, kind }: { id: string; kind: Kind }) {
   const data = menus[kind];
   const [filter, setFilter] = useState('All');
@@ -177,7 +168,7 @@ export default function Food({ id, kind }: { id: string; kind: Kind }) {
         ['basket', data.basket + ' (' + total + ')'],
       ]}
     >
-      <FoodHero kind={kind} />
+      <FoodHero kind={kind} choose={setFilter} />
       <section className="menu-board band" id="menu">
         <div>
           <h2>

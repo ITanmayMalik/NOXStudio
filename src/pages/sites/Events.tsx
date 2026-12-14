@@ -37,20 +37,23 @@ export function Catering({ id }: { id: string }) {
         ['plan', 'Plan a lunch'],
       ]}
     >
-      <div className="table-cover">
-        <div>
+      <header className="table-cover">
+        <div className="table-slip">
           <h1>
-            Lunch for
-            <br />
-            <em>the office.</em>
+            Lunch for <em>the office.</em>
           </h1>
           <p>Edmonton catering for a working lunch, a board meeting or a quiet break in a busy day.</p>
-          <a className="action" href="#menus">
-            Put together a menu
-          </a>
         </div>
         <Print kind="table" />
-      </div>
+        <div className="index-menu">
+          <span className="folio">Choose a menu</span>
+          {(Object.keys(dishes) as (keyof typeof dishes)[]).map((name) => (
+            <a key={name} href="#menus" onClick={() => change(name)}>
+              {name} ↗
+            </a>
+          ))}
+        </div>
+      </header>
       <section className="band boards" id="menus">
         <div>
           <h2>The menu</h2>
@@ -146,20 +149,22 @@ export function Events({ id }: { id: string }) {
         ['plan', 'Start planning'],
       ]}
     >
-      <div className="event-cover">
+      <header className="event-cover">
+        <Print kind="arch" />
         <div>
+          <p className="folio">Dallas, Texas</p>
           <h1>
             People in
             <br />
             <em>the same room.</em>
           </h1>
           <p>Corporate event planning in Dallas.</p>
-          <a href="#formats" className="action">
-            Explore gatherings
+          <a className="under" href="#formats">
+            Explore gatherings ↓
           </a>
         </div>
         <Print kind="arch" />
-      </div>
+      </header>
       <section className="band" id="formats">
         <div>
           <h2>The occasion</h2>

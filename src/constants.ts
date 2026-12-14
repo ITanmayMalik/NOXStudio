@@ -25,7 +25,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'The café’s menu and location were difficult to find on a phone.',
       work: 'I refreshed the identity and photographed the food and coffee. I also built the mobile menu and set up hosting.',
       functionality: 'The mobile menu shows what’s available and how to get to the café.',
-      alt: 'Coffee and pastries menu with a two-colour print of a coffee cup',
+      alt: 'Kelowna café menu with a two-colour coffee cup illustration',
     },
     {
       id: 'nox-archive',
@@ -84,7 +84,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'The shop needed to reflect the look of the label’s first collection.',
       work: 'I built the shop around photographs of the fabric and fit. I also designed the identity and planned the launch posts.',
       functionality: 'The launch posts, shop and checkout use the same art direction.',
-      alt: 'Activewear store with track lanes in green and black',
+      alt: 'A sprinter in lime crossing the track for Active / LA',
     },
     {
       id: 'catering-service-edmonton',
@@ -97,7 +97,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
         'An Edmonton caterer needed more information from event planners before the team could quote a job.',
       work: 'I built a menu planner and enquiry form and moved the website to managed hosting.',
       functionality: 'Planners can send menu choices and event details together for a quote.',
-      alt: 'Office lunch planner and an illustrated place setting',
+      alt: 'Office lunch menus with a plate of vegetables and hummus',
     },
     {
       id: 'website-redesign',
@@ -134,7 +134,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
         'A Toronto label needed a storefront that could handle the rush around a collection release.',
       work: 'I rebuilt the store and made a shopping app with large product photos and a shorter checkout.',
       functionality: 'On a phone, shoppers can go from a collection photo to the product and checkout.',
-      alt: 'A crewneck on a plum textile pattern in the Toronto store',
+      alt: 'A crewneck and studio tee in the Toronto lookbook',
     },
     {
       id: 'brand-identity',
@@ -147,7 +147,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       work: 'I designed the logo, chose the colours and wrote guidelines for social posts.',
       functionality:
         'The guidelines show the team how to use the identity in posts leading up to a launch.',
-      alt: 'Three illustrated hoodies in moss, chalk and coal',
+      alt: 'Collection / FL hoodie with a choice of moss, chalk or coal',
     },
     {
       id: 'plumbing-service',
@@ -159,7 +159,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'People looking for a plumber in a hurry had to search the old site for contact details.',
       work: 'I put the phone number and booking form first, rewrote the service pages and set up hosting.',
       functionality: 'Homeowners can check services and call or book from one screen.',
-      alt: 'Booking preparation guide and blue pipe bends',
+      alt: 'Pipe wrench and job selector for Nashville Plumbing',
     },
     {
       id: 'event-hosting',
@@ -184,7 +184,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
         'A Canadian startup needed to explain a technical product to people seeing it for the first time.',
       work: 'I refreshed the identity, explained the product on the site and moved it to managed hosting before the funding announcement.',
       functionality: 'Each product feature points customers to the next step.',
-      alt: 'Marketing service guide and an intersecting set of violet rings',
+      alt: 'Growth Studio launch planner with overlapping rings on violet',
     },
   ] satisfies Project[]
 ).map((project, index) => ({ ...project, displayId: String(index + 1).padStart(2, '0') }));

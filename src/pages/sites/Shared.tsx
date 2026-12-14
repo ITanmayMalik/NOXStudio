@@ -1,3 +1,4 @@
+import { Mark } from './Marks';
 import { useId, useState, type ReactNode, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -29,6 +30,7 @@ export function Site({
       <div className={'client ' + kind} id="start">
         <nav aria-label={brand}>
           <a className="mast" href="#start">
+            <Mark kind={kind} />
             {brand}
           </a>
           <div>
@@ -42,6 +44,7 @@ export function Site({
         {children}
         <div className="site-base">
           <a href="#start" className="mast">
+            <Mark kind={kind} />
             {brand}
           </a>
           <span>{city}</span>

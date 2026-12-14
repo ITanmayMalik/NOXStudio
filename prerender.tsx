@@ -1,3 +1,4 @@
+import ProjectDetail from './src/pages/ProjectDetail';
 import Landing from './src/pages/Landing';
 import { PROJECTS } from './src/constants';
 import Terms from './src/pages/Terms';
@@ -21,7 +22,7 @@ const previews = PROJECTS.filter((p) => !p.site).map((p) => '/portfolio/' + p.id
 for (const path of [...routes, ...previews, '/404']) {
   const html = renderToString(
     <StaticRouter location={path}>
-      <App deferredPages={{ Terms, Privacy, AcceptableUse, CookieNotice, Landing }} />
+      <App deferredPages={{ Terms, Privacy, AcceptableUse, CookieNotice, Landing, ProjectDetail }} />
     </StaticRouter>,
   );
 
