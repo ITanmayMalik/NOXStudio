@@ -1654,7 +1654,6 @@ header.compact .bar > * {
   pointer-events: none;
   /* The original Sand tile already uses 7% Ink. */
   background: url('/pattern-crop-sand.svg') center / clamp(416px, 48vw, 640px) auto repeat;
-  opacity: 0.42;
 }
 
 /* The two halves of the old page uncover the live page at headline height.
