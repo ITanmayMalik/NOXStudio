@@ -3,6 +3,7 @@ import { ClientFrame, clientSites } from '../components/ClientFrame';
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { PROJECTS } from '../constants';
+import { projectStories } from '../projectStories';
 import { Missing } from '../components/Layout';
 import { ProjectScreen } from '../components/ProjectScreen';
 
@@ -14,34 +15,36 @@ export default function ProjectDetail() {
   const next = PROJECTS[(index + 1) % PROJECTS.length];
   const base = '/work/' + project.id;
   const embedded = Boolean(clientSites[project.id]);
+  const details = projectStories[project.id];
   const story = (
     <div className="story">
       <div>
         <span className="mono">01</span>
         <h2>Problem</h2>
-        <p>{project.problem}</p>
+        <p>{details.problem}</p>
       </div>
       <div>
         <span className="mono">02</span>
         <h2>What I did</h2>
-        <p>{project.work}</p>
+        <p>{details.work}</p>
       </div>
       <div>
         <span className="mono">03</span>
-        <h2>{project.functionality ? 'What it does' : 'Live project'}</h2>
-        {project.functionality ? (
-          <p>{project.functionality}</p>
-        ) : (
-          <a className="text-link" href={'https://' + project.site}>
-            Visit {project.site}
-          </a>
-        )}
+        <h2>What it does</h2>
+        <div className="story-copy">
+          <p>{details.functionality}</p>
+          {project.site && (
+            <a className="text-link" href={'https://' + project.site}>
+              Visit {project.site}
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );
   return (
     <>
-      <SEO title={project.title + ' Case Study'} description={project.problem + ' ' + project.work} />
+      <SEO title={project.title + ' Case Study'} description={project.work} />
       <article>
         <div className="wrap case">
           <div className="case-nav">

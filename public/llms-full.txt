@@ -17,7 +17,7 @@ All prices are negotiable. I’ll confirm the scope, price and timeline before I
 
 ## Projects
 
-I changed client names and rebuilt the client landing pages for this portfolio. NOX Archive and The NOX Projects are my own work.
+I host every site in this portfolio. I changed client names and rebuilt the client landing pages for this portfolio. NOX Archive and The NOX Projects are my own work.
 
 - [Café identity & site](https://www.noxstdio.com/portfolio/cafe-upgrade). I refreshed the identity and photographed the food and coffee. I also built the mobile menu and set up hosting.
 - [NOX Archive](https://www.noxstdio.com/portfolio/nox-archive). I built NOX Archive around a shared project view, with documents, tasks and team chat in the same workspace.
