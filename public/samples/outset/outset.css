@@ -1,0 +1,269 @@
+@font-face {
+  font-family: Display;
+  src: url(space-grotesk.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Text;
+  src: url(instrument-serif.woff2) format('woff2');
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+figure,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font:
+    normal 1em/1 Display,
+    sans-serif;
+}
+img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+a {
+  color: inherit;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  font:
+    16px/1.45 Text,
+    sans-serif;
+}
+body {
+  color: #251330;
+  background: #fffcf1;
+  font-size: clamp(22px, 2.4vw, 44px);
+  line-height: 1.09;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2vw 4vw;
+  background: #d4c0ff;
+  font: clamp(14px, 1.3vw, 22px) Display;
+}
+.logo {
+  width: clamp(110px, 15vw, 240px);
+}
+nav {
+  display: flex;
+  gap: 3vw;
+  align-items: center;
+}
+nav a:last-child {
+  background: #251330;
+  color: white;
+  border-radius: 40px;
+  padding: 14px 22px;
+  text-decoration: none;
+}
+nav a:last-child:hover {
+  background: #be331c;
+}
+.mast {
+  padding: 4vw;
+  background: #d4c0ff;
+  border-bottom: 2px solid;
+}
+h1 {
+  font-size: 12.3vw;
+  line-height: 0.87;
+  letter-spacing: -0.09em;
+}
+em {
+  font: italic 1.17em/0.8 Text;
+  color: #af250c;
+  letter-spacing: -0.05em;
+}
+.mast p {
+  margin: 3vw 0 0 auto;
+  max-width: 26ch;
+}
+#examples {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  padding: 5vw 4vw;
+  gap: 2vw;
+}
+aside {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font: clamp(17px, 1.6vw, 32px) Display;
+}
+aside i {
+  font: 1.3em Text;
+}
+details {
+  border-top: 2px solid;
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  font: 4vw/1 Display;
+  letter-spacing: -0.06em;
+  padding: 1vw 0;
+}
+summary:after {
+  content: '+';
+  margin-left: auto;
+}
+details[open] summary:after {
+  content: '−';
+}
+summary img {
+  width: 24%;
+  height: 9vw;
+  border-radius: 60px;
+}
+details p {
+  margin: 0 0 3vw 28%;
+}
+#plan {
+  background: #ff734e;
+  padding: 6vw 4vw;
+}
+h2 {
+  font-size: 6vw;
+  letter-spacing: -0.06em;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 2vw 0;
+}
+input {
+  font: 18px Display;
+  padding: 14px;
+  border: 2px solid;
+  background: #fffaf1;
+}
+.team {
+  display: flex;
+  align-items: center;
+  gap: 5vw;
+  padding: 6vw 4vw;
+}
+.team img {
+  width: 42%;
+}
+.team p {
+  margin-top: 20px;
+}
+@media (max-width: 660px) {
+  header,
+  footer {
+    padding: 20px 4vw;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  nav a:last-child {
+    padding: 12px;
+  }
+  .mast {
+    padding: 12vw 4vw 8vw;
+  }
+  .mast p {
+    margin-top: 8vw;
+  }
+  #examples {
+    display: block;
+  }
+  aside {
+    position: static;
+    margin-bottom: 18px;
+  }
+  aside br {
+    display: none;
+  }
+  aside i {
+    margin-left: 10px;
+  }
+  summary {
+    font-size: 6vw;
+    padding: 14px 0;
+  }
+  summary img {
+    height: 16vw;
+  }
+  .team {
+    display: block;
+    padding: 10vw 4vw;
+  }
+  .team img {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 10vw;
+  }
+  label {
+    margin: 20px 0;
+  }
+  footer a {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  nav a:first-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

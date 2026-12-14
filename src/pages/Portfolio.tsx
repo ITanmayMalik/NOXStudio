@@ -1,21 +1,15 @@
-import { clientSites } from '../components/ClientFrame';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { ProjectNote, ProjectScreen } from '../components/ProjectScreen';
 import { FEATURED_COUNT, PROJECTS } from '../constants';
 
-function Website({ id, site, title }: { id: string; site?: string; title: string }) {
-  if (clientSites[id]) return null;
-  return (
-    <a
-      className="text-link open-site"
-      aria-label={(site ? 'View website for ' : 'Interactive preview for ') + title}
-      href={site ? 'https://' + site : '/portfolio/' + id + '/preview'}
-    >
-      {site ? 'View website' : 'Interactive preview'}
+function Website({ site, title }: { site?: string; title: string }) {
+  return site ? (
+    <a className="text-link open-site" aria-label={'View website for ' + title} href={'https://' + site}>
+      View website
     </a>
-  );
+  ) : null;
 }
 const filters = ['All', 'Branding', 'Web', 'Apps', 'Hosting', 'My projects'];
 export default function Portfolio() {
@@ -88,26 +82,20 @@ export default function Portfolio() {
         <section className="paper">
           <div className="wrap block more-work">
             <h2 className="section-head">More work</h2>
-            {rest.map((p) => (
-              <div key={p.id} className="row">
-                <Link className="case-title" to={'/portfolio/' + p.id}>
-                  <span className="mono">{p.displayId}</span>
-                  <h3>{p.title}</h3>
-                </Link>
-                <p>{p.category}</p>
-                {clientSites[p.id] ? (
-                  <Link
-                    className="pilot-thumbnail"
-                    to={`/portfolio/${p.id}`}
-                    aria-label={`Read case study for ${p.title}`}
-                  >
+            <div className="project-grid">
+              {rest.map((p) => (
+                <article key={p.id}>
+                  <Link to={'/portfolio/' + p.id}>
                     <ProjectScreen project={p} />
+                    <p className="mono">
+                      {p.displayId} / {p.category}
+                    </p>
+                    <h3>{p.title}</h3>
                   </Link>
-                ) : (
                   <Website {...p} />
-                )}
-              </div>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}

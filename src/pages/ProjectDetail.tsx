@@ -1,5 +1,4 @@
 import { ClientFrame, clientSites } from '../components/ClientFrame';
-import Exhibit from './Exhibit';
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { PROJECTS } from '../constants';
@@ -12,7 +11,6 @@ export default function ProjectDetail() {
   if (index === -1) return <Missing />;
   const project = PROJECTS[index];
   const next = PROJECTS[(index + 1) % PROJECTS.length];
-  const basePreview = '/portfolio/' + project.id + '/preview';
   const base = '/work/' + project.id;
   const embedded = Boolean(clientSites[project.id]);
   const story = (
@@ -67,26 +65,6 @@ export default function ProjectDetail() {
             <ClientFrame key={project.id} id={project.id} />
           ) : (
             <>
-              {!project.site && (
-                <>
-                  <div className="case-source">
-                    <p className="project-note">
-                      I changed the client’s name and recreated the visuals and website for this
-                      portfolio.
-                    </p>
-                    <a className="text-link" href={basePreview}>
-                      Interactive preview
-                    </a>
-                  </div>
-                  <Exhibit key={project.id} id={project.id} />
-                </>
-              )}
-              {!project.site && story}
-              {!project.site && (
-                <h2 className="mono preview-label">
-                  {project.id === 'brand-identity' ? 'Storefront preview' : 'Recreated homepage'}
-                </h2>
-              )}
               <div className="screens">
                 <a href={base + '-1600.webp'} aria-label="Desktop / Full size">
                   <ProjectScreen project={project} eager detail />
@@ -115,7 +93,7 @@ export default function ProjectDetail() {
         </div>
         <section className="paper">
           <div className="wrap block">
-            {(embedded || project.site) && story}
+            {story}
             <Link className="btn quote" to="/contact">
               Request a quote
             </Link>

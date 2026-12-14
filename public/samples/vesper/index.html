@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>The Vesper · Private events in Dallas</title>
+    <link rel="stylesheet" href="vesper.css" />
+    <script defer src="vesper.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <nav>
+        <a href="#rooms">The rooms</a><img class="logo" src="logo.svg" alt="The Vesper" /><a
+          href="#dates"
+          >Calendar</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="arrival">
+        <img src="dinner.webp" alt="A candlelit dinner table dressed for an evening event" />
+        <div>
+          <p>Dallas, Texas</p>
+          <h1>An evening<br /><i>at the</i> Vesper</h1>
+          <a href="#rooms">Explore the venue</a>
+        </div>
+        <img src="hall.webp" alt="Overhead view of a banquet hall" />
+      </section>
+      <section id="rooms">
+        <img src="salon.webp" alt="Chandelier above a private meeting table" />
+        <div>
+          <p>01 / Private gatherings</p>
+          <h2>The Salon</h2>
+          Start with an afternoon board meeting. Leave the place cards in position and let the same table
+          carry the conversation into dinner.
+        </div>
+      </section>
+      <section class="ballroom">
+        <img src="table.webp" alt="Glassware arranged on a dressed banquet table" />
+        <div>
+          <p>02 / Receptions</p>
+          <h2>The Hall</h2>
+          Begin with drinks at the edge of the room. Seat guests at long tables with a clear line of
+          sight to the lectern for speeches.
+        </div>
+      </section>
+      <section id="dates">
+        <div>
+          <p>Event calendar</p>
+          <h2>Plan a date</h2>
+          Mark a possible date for your event. This calendar is for planning only and does not show
+          availability.
+        </div>
+        <div class="calendar">
+          <div>
+            <button aria-label="Previous month">‹</button>
+            <h3 aria-live="polite"></h3>
+            <button aria-label="Next month">›</button>
+          </div>
+          <div id="days"></div>
+          <output>Choose a day</output>
+        </div>
+      </section>
+    </main>
+    <footer>The Vesper · Dallas <a href="#top">Return to entrance</a></footer>
+  </body>
+</html>
