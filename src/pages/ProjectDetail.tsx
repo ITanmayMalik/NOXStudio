@@ -63,7 +63,7 @@ export default function ProjectDetail() {
                 This is real client work. I changed the name and rebuilt the page for this portfolio.
               </p>
               <a className="text-link" href={'/portfolio/' + project.id + '/preview'}>
-                Open the redesign
+                View website
               </a>
             </div>
           )}

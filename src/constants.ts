@@ -48,7 +48,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'A Vancouver ice cream shop wanted to take preorders even as the flavours changed.',
       work: 'I built a photo menu and a mobile ordering app, then set up the website and hosting.',
       result: 'Customers can check which flavours are available and order ahead on their phone.',
-      alt: 'Vancouver flavour guide with a striped ice cream cone illustration',
+      alt: 'Vancouver ice cream shop with three illustrated cones',
     },
     {
       id: 'photography-portfolio',
@@ -61,7 +61,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       work: 'I organised the photographs into sets. I built a gallery with a booking form and a companion app.',
       result:
         'The photographer can send a specific set from a phone. Clients can browse it and request a booking.',
-      alt: 'Mountain studies with a monochrome print of a ridge',
+      alt: 'Mountain studies gallery with an illustrated ridge at sunset',
     },
     {
       id: 'the-nox-projects',
@@ -85,7 +85,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       work: 'I built the shop around photographs of the fabric and fit. I also designed the identity and planned the launch posts.',
       result:
         'The same art direction carries through from the first social post to the shop and checkout.',
-      alt: 'Activewear fit guide with track lanes in green and black',
+      alt: 'Activewear store with track lanes in green and black',
     },
     {
       id: 'catering-service-edmonton',
@@ -111,7 +111,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'A Calgary technology company’s services were hard to find on a phone.',
       work: 'I grouped services by customer need and built a responsive site with a chatbot for common questions.',
       result: 'Visitors can compare services, ask a question and book a consultation from the site.',
-      alt: 'Technology service comparison with a stack of blue layers',
+      alt: 'Calgary IT services with a blue illustration of stacked layers',
     },
     {
       id: 'artisan-bakery',
@@ -123,7 +123,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'A bakery in Plano took orders in person, even during the morning rush.',
       work: 'I refreshed the identity and built a site and app for preorders. I set up hosting and trained the bakery team.',
       result: 'Customers can choose their baked goods and place an order before they arrive.',
-      alt: 'Bread list with a golden loaf on a dark background',
+      alt: 'A golden loaf beside a link to the bakery pickup list',
     },
     {
       id: 'clothingsite-toronto',
@@ -137,7 +137,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       work: 'I rebuilt the store and made a shopping app with large product photos and a shorter checkout.',
       result:
         'Shoppers can move from a collection photograph to the product and checkout on their phone.',
-      alt: 'Clothing fit guide beside a plum textile print',
+      alt: 'A crewneck on a plum textile pattern in the Toronto store',
     },
     {
       id: 'brand-identity',
@@ -149,7 +149,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'A Florida clothing label needed a recognisable identity for its first releases.',
       work: 'I designed the logo, chose the colours and wrote guidelines for social posts.',
       result: 'The team can carry the same look from a collection announcement through to launch day.',
-      alt: 'Hoodie illustration and details of the first collection',
+      alt: 'Three illustrated hoodies in moss, chalk and coal',
     },
     {
       id: 'plumbing-service',

@@ -1447,3 +1447,43 @@ footer {
     margin: 0;
   }
 }
+
+.case-links {
+  display: flex;
+  gap: 4px 22px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.open-site {
+  z-index: 2;
+  justify-self: end;
+}
+.more-work .case-title {
+  display: contents;
+}
+.more-work .case-title:focus-visible h3 {
+  outline: 3px solid;
+  outline-offset: 5px;
+}
+.more-work .row {
+  grid-template-columns: 1fr 6fr 3fr 2fr;
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  .more-work .row {
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+  }
+  .more-work .open-site {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .more-work .row p {
+    grid-column: 2;
+  }
+}
+@media (max-width: 760px) {
+  .case-links {
+    gap: 0 16px;
+  }
+}
