@@ -74,7 +74,7 @@ body {
 body {
   background: #f2f1ed;
   color: #172326;
-  font-size: 13px;
+  font-size: 16px;
   padding: 0 1.6vw;
 }
 header,
@@ -104,7 +104,6 @@ a:hover {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
   gap: 1.6vw;
   height: 78svh;
 }

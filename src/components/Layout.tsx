@@ -1,3 +1,4 @@
+import { Headline } from './Motion';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from './SEO';
@@ -6,7 +7,7 @@ export function Intro({ title, children }: { title: string; children?: ReactNode
   return (
     <section className="wrap intro">
       <div>
-        <h1 className="crop page-heading">{title}</h1>
+        <Headline>{title}</Headline>
       </div>
       {children}
     </section>

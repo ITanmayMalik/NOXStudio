@@ -74,7 +74,7 @@ body {
 body {
   background: #0d0e0e;
   color: #fff;
-  font-size: clamp(14px, 1.2vw, 24px);
+  font-size: clamp(16px, 1.2vw, 24px);
 }
 header,
 nav,
@@ -111,23 +111,14 @@ a:hover {
 }
 .ticker div {
   width: max-content;
-  animation: run 9s linear infinite;
-}
-.ticker button {
-  position: absolute;
-  inset: 0 0 0 auto;
-  background: #0d0e0e;
-  color: #dcff40;
-  font: 14px Text;
-  padding: 0 18px;
-  border: 1px solid;
-}
-.ticker.paused div {
-  animation-play-state: paused;
+  animation: run 480ms ease-out;
 }
 @keyframes run {
+  from {
+    transform: translateX(-48px);
+  }
   to {
-    transform: translateX(-14.285714%);
+    transform: translateX(0);
   }
 }
 #release {
@@ -167,6 +158,7 @@ h1 span,
   background: #0d0e0e;
   padding: 1.3vw 2vw;
   width: max-content;
+  min-width: 32vw;
   text-transform: uppercase;
 }
 time {
@@ -229,11 +221,11 @@ main > img {
     padding: 14px 4vw;
   }
   nav {
-    font-size: 12px;
-    gap: 14px;
+    font-size: 13px;
+    gap: 12px;
   }
   .logo {
-    width: 36vw;
+    width: 34vw;
   }
   .ticker {
     line-height: 2.2;
@@ -255,15 +247,10 @@ main > img {
     padding: 6vw;
   }
   h1 {
-    font-size: 17vw;
+    font-size: 16vw;
     margin: 4vw 0;
   }
-  h1 br {
-    display: none;
-  }
-  h1 {
-    word-spacing: 0.06em;
-  }
+
   .time {
     padding: 14px 5vw;
     width: 100%;
@@ -292,11 +279,7 @@ main > img {
     margin-bottom: 22px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ticker button {
-    display: none;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -305,4 +288,8 @@ main > img {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.time small {
+  font-size: 13px;
 }

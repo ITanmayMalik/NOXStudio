@@ -1,3 +1,4 @@
+import { Headline } from '../components/Motion';
 import { questions } from '../faq';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -8,7 +9,7 @@ export function ServiceIndex() {
   return (
     <section className="wrap block service-index">
       <div className="section-head">
-        <h2>Services</h2>
+        <Headline level={2}>Services</Headline>
         <Link to="/services" className="text-link">
           Details &amp; rates
         </Link>
@@ -27,7 +28,7 @@ export function Process() {
   return (
     <section className="paper">
       <div className="wrap block process" id="process" tabIndex={-1}>
-        <h2>How I work</h2>
+        <Headline level={2}>How I work</Headline>
         <div className="steps">
           {[
             ['The brief', 'Tell me who will use the work and what they need to do.'],
@@ -70,7 +71,7 @@ export default function Services() {
           <section key={s.id} className="wrap service" id={s.id} tabIndex={-1}>
             <div>
               <span className="mono">0{i + 1}</span>
-              <h2>{s.name}</h2>
+              <Headline level={2}>{s.name}</Headline>
               <p>{s.summary}</p>
             </div>
             <ul>
@@ -96,7 +97,7 @@ export default function Services() {
 
       <Process />
       <section className="wrap block faq" id="questions">
-        <h2>Questions about quotes and services</h2>
+        <Headline level={2}>Questions about quotes and services</Headline>
         {questions.map(([question, answer]) => (
           <details key={question}>
             <summary>{question}</summary>

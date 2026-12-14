@@ -1,0 +1,29 @@
+/* Shared by the studio and the isolated portfolio documents. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #111111 #e9e3d6;
+}
+@supports selector(::-webkit-scrollbar) {
+  /* Let WebKit paint square corners instead of the native rounded thumb. */
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: #e9e3d6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #111111;
+    border-radius: 0;
+  }
+}
+
+/* Keep reserved SVG proportions at the responsive logo width. */
+img[src='logo.svg'] {
+  height: auto;
+}

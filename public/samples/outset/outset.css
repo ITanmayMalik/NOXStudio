@@ -85,7 +85,7 @@ footer {
   gap: 12px;
   padding: 2vw 4vw;
   background: #d4c0ff;
-  font: clamp(14px, 1.3vw, 22px) Display;
+  font: clamp(16px, 1.3vw, 22px) Display;
 }
 .logo {
   width: clamp(110px, 15vw, 240px);
@@ -117,7 +117,7 @@ h1 {
 }
 em {
   font: italic 1.17em/0.8 Text;
-  color: #af250c;
+  color: #111111;
   letter-spacing: -0.05em;
 }
 .mast p {
@@ -204,7 +204,7 @@ input {
     padding: 20px 4vw;
   }
   nav a {
-    font-size: 13px;
+    font-size: 16px;
   }
   nav a:last-child {
     padding: 12px;

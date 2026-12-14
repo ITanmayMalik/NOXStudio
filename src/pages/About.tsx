@@ -1,3 +1,4 @@
+import { Headline } from '../components/Motion';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { Showcase } from '../components/Showcase';
@@ -13,10 +14,7 @@ export default function About() {
       />
       <section className="wrap hero">
         <div className="hero-text">
-          <h1 className="crop page-heading">
-            About the <br />
-            studio<span aria-hidden="true">.</span>
-          </h1>
+          <Headline>{'About the\nstudio.'}</Headline>
           <p className="lead">
             From Edmonton and Calgary, I work directly with business owners and startups in Alberta and
             around the world.
@@ -30,7 +28,7 @@ export default function About() {
       </section>
       <section className="paper">
         <div className="wrap block family">
-          <h2>Companies and projects</h2>
+          <Headline level={2}>Companies and projects</Headline>
           {family.map(([name, url], i) => (
             <a className="row" href={url} key={name}>
               <span className="mono">0{i + 1}</span>
@@ -50,7 +48,7 @@ export default function About() {
       </section>
       <section className="wrap outline">
         <div>
-          <h2>Studio services</h2>
+          <Headline level={2}>Studio services</Headline>
           <Link to="/services" className="text-link">
             Rates and timelines
           </Link>

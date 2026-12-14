@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { animate } from 'motion/mini';
+import { Headline, useReducedMotion } from '../components/Motion';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { ProjectNote, ProjectScreen } from '../components/ProjectScreen';
@@ -14,6 +16,47 @@ function Website({ site, title }: { site?: string; title: string }) {
 const filters = ['All', 'Branding', 'Web', 'Apps', 'Hosting', 'My projects'];
 export default function Portfolio() {
   const [filter, choose] = useState('All');
+  const list = useRef<HTMLElement>(null);
+  const before = useRef(new Map<string, number>());
+  const reduced = useReducedMotion();
+  function filterProjects(name: string) {
+    if (name === filter) return;
+    if (!reduced) {
+      for (const card of list.current!.querySelectorAll<HTMLElement>('article')) {
+        before.current.set(card.id, card.getBoundingClientRect().top);
+      }
+    }
+    choose(name);
+  }
+  useLayoutEffect(() => {
+    const positions = before.current;
+    if (!positions.size || reduced) {
+      positions.clear();
+      return;
+    }
+    const animations = [...list.current!.querySelectorAll<HTMLElement>('article')].flatMap((card) => {
+      const bounds = card.getBoundingClientRect();
+      if (bounds.top > window.innerHeight || bounds.bottom < 0) return [];
+      const old = positions.get(card.id);
+      // Limit travel when the first match was several screens away.
+      const dy = old == null ? 24 : Math.max(-72, Math.min(72, old - bounds.top));
+      const animation = animate(
+        card,
+        {
+          transform: ['translateY(' + dy + 'px)', 'translateY(0)'],
+          clipPath: ['inset(0 0 12%)', 'inset(0 0 0%)'],
+        },
+        { duration: 0.24, ease: 'easeOut' },
+      );
+      animation.then(() => {
+        card.style.removeProperty('clip-path');
+        card.style.removeProperty('transform');
+      });
+      return [animation];
+    });
+    positions.clear();
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [filter, reduced]);
   const projects = PROJECTS.filter(
     (p) =>
       filter === 'All' ||
@@ -29,7 +72,7 @@ export default function Portfolio() {
       />
       <div className="wrap portfolio">
         <div className="portfolio-heading">
-          <h1 className="crop page-heading">Design portfolio</h1>
+          <Headline>Design portfolio</Headline>
           <ProjectNote />
         </div>
         <div className="filters" role="group" aria-label="Filter projects">
@@ -38,7 +81,7 @@ export default function Portfolio() {
               key={name}
               className="mono"
               aria-pressed={name === filter}
-              onClick={() => choose(name)}
+              onClick={() => filterProjects(name)}
             >
               {name}
             </button>
@@ -47,9 +90,9 @@ export default function Portfolio() {
         <p className="sr" role="status">
           {projects.length} projects
         </p>
-        <section aria-label={filter === 'All' ? 'Featured case studies' : filter}>
+        <section ref={list} aria-label={filter === 'All' ? 'Featured case studies' : filter}>
           {projects.slice(0, limit).map((p, i) => (
-            <article className={p.site ? 'case-preview own' : 'case-preview'} key={p.id}>
+            <article id={p.id} className={p.site ? 'case-preview own' : 'case-preview'} key={p.id}>
               <ProjectScreen project={p} eager={i === 0} />
               <div className="case-summary">
                 <p className="mono">

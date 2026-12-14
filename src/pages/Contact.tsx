@@ -1,3 +1,4 @@
+import { Headline } from '../components/Motion';
 import { categories, issue, limits, type Field } from '../quote';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -66,7 +67,7 @@ export default function Contact() {
       />
       <section className="wrap contact">
         <div>
-          <h1 className="crop page-heading">Get a quote</h1>
+          <Headline>Get a quote</Headline>
           <p className="lead">
             Tell me what you need and when. My prices are negotiable, so share your budget if you have
             one. I’ll reply within 72 hours.

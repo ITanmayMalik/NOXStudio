@@ -1,3 +1,4 @@
+import { PageEffects } from './components/Motion';
 import { useEffect, useRef, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
@@ -59,6 +60,7 @@ export default function App({
             <Route path="/cookie-notice" element={<CookieNotice />} />
             <Route path="*" element={<Missing />} />
           </Routes>
+          {!preview && <PageEffects />}
         </Suspense>
       </main>
       {!preview && <Footer />}

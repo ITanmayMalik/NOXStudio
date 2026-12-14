@@ -13,14 +13,19 @@ export function ProjectScreen({
   project,
   eager = false,
   detail = false,
+  slide,
 }: {
   project: Project;
   eager?: boolean;
   detail?: boolean;
+  slide?: boolean;
 }) {
   const base = '/work/' + project.id;
   return (
-    <picture className="crop">
+    <picture
+      className={slide === undefined ? 'crop' : slide ? 'current' : undefined}
+      aria-hidden={slide === false ? true : undefined}
+    >
       <source media="(max-width: 480px)" type="image/avif" srcSet={base + '-600.avif'} />
       <source media="(max-width: 960px)" type="image/avif" srcSet={base + '-800.avif'} />
       <img

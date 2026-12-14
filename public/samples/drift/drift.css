@@ -74,7 +74,7 @@ body {
 body {
   background: #f6f5eb;
   color: #171817;
-  font-size: 14px;
+  font-size: 16px;
 }
 header,
 footer,
@@ -126,11 +126,12 @@ a:hover {
 }
 h1 {
   color: #fffef4;
-  font-size: min(19.6vw, 39svh);
+  background: #171817;
+  padding: 0.05em 0.08em;
+  width: fit-content;
+  font-size: min(14vw, 29svh);
   letter-spacing: -0.04em;
   line-height: 1.08;
-  -webkit-text-stroke: 0.23vw #171817;
-  paint-order: stroke fill;
 }
 .opening a {
   display: inline-block;
@@ -184,8 +185,8 @@ summary {
     align-items: end;
   }
   nav a {
-    font-size: 12px;
-    padding: 12px;
+    font-size: 16px;
+    padding: 10px;
   }
   .opening div {
     bottom: 7vw;
@@ -194,9 +195,9 @@ summary {
     object-position: 37% center;
   }
   h1 {
-    font-size: 31vw;
+    font-size: min(22vw, 26svh);
     line-height: 1.05;
-    max-width: 95vw;
+    max-width: 94vw;
   }
   .spread {
     grid-template-columns: 1fr;
