@@ -10,7 +10,7 @@ export default function Terms() {
         description="Terms of Service for The NOX Projects dba NOX Studio. Legally binding conditions of service, payment, hosting, and intellectual property."
       />
       <Intro label="// Legal Agreements" title="Terms of Service">
-        <p className="mono">Last Updated: May 23, 2026 | Governing Jurisdiction: Alberta, Canada</p>
+        <p className="mono">Last Updated: December 14, 2026 | Governing Jurisdiction: Alberta, Canada</p>
       </Intro>
       <div className="paper">
         <nav className="wrap policies mono" aria-label="Legal documents">
@@ -23,7 +23,14 @@ export default function Terms() {
         <div className="wrap legal">
           {/* Core Content */}
           <div>
-            {/* Section 1 */}
+            <div>
+              <h2>Requesting a quote</h2>
+              <p>
+                Submitting the form sends your request to NOX Studio. It does not place an order, start a
+                contract or authorise a charge. The prices on the services page are averages. We confirm
+                scope and fees with you separately.
+              </p>
+            </div>
             <div>
               <h2>01. Relationship & Binding Nature</h2>
               <p>
@@ -66,10 +73,10 @@ export default function Terms() {
               <p>
                 <strong>Late Charge Provisions:</strong> Outstanding balances remaining unpaid after 15
                 calendar days are deemed past due. Standard interest penalties accrue at a rate of{' '}
-                <strong>2.0% per month, compounded monthly</strong> (which constitutes an annual interest
-                rate of <strong>24.0% per annum</strong>) calculated from the original due date of the
-                invoice until paid in full. We reserve the absolute right to freeze ongoing design works,
-                visual support, and hosting servers if balances cross past due boundaries.
+                <strong>2.0% per month, compounded monthly</strong> (a nominal annual interest rate of{' '}
+                <strong>24.0% per annum</strong>) calculated from the original due date of the invoice
+                until paid in full. We reserve the absolute right to freeze ongoing design works, visual
+                support, and hosting servers if balances cross past due boundaries.
               </p>
             </div>
 
@@ -105,9 +112,8 @@ export default function Terms() {
             <div>
               <h2>05. Managed Hosting & Server Constraints</h2>
               <p>
-                NOX. Studio offers managed hosting configurations as an direct convenience to our
-                clients. Our services utilize third-party server nodes and cloud infrastructure
-                providers.
+                NOX. Studio offers managed hosting configurations as a direct convenience to our clients.
+                Our services utilize third-party server nodes and cloud infrastructure providers.
               </p>
               <p>
                 Since digital systems remain subject to interruptions,{' '}

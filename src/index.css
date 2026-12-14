@@ -1073,3 +1073,10 @@ footer {
     grid-column: span 8;
   }
 }
+
+.notice {
+  margin-top: 20px;
+}
+.notice a {
+  text-decoration: underline;
+}

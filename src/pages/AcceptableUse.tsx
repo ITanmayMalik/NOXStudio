@@ -10,7 +10,7 @@ export default function AcceptableUse() {
         description="Acceptable Use Policy for system infrastructures hosted under The NOX Projects dba NOX Studio. Absolute zero-tolerance parameters for abuse, spam, and malware."
       />
       <Intro label="// System Standards" title="Acceptable Use Policy">
-        <p className="mono">Last Updated: May 23, 2026 | Technical Operations | Calgary, Alberta</p>
+        <p className="mono">Last Updated: December 14, 2026 | Technical Operations | Calgary, Alberta</p>
       </Intro>
       <div className="paper">
         <nav className="wrap policies mono" aria-label="Legal documents">
@@ -112,8 +112,8 @@ export default function AcceptableUse() {
             <div>
               <h2>05. Vulnerability Scanning</h2>
               <p>
-                We periodically perform automated system diagnostic reviews and file integrity scans to
-                detect vulnerabilities and improve server security.
+                Arrange any security testing with us in advance so it stays within the agreed scope of
+                your hosting service.
               </p>
             </div>
           </div>
@@ -136,8 +136,8 @@ export default function AcceptableUse() {
             <div>
               <h3>// Network Safety</h3>
               <p>
-                Standard firewall setups are active on our servers. Port sweeping, vulnerability
-                scanning, or packet flood attacks from hosted containers will activate IP blocking.
+                Contact us if you notice unexpected traffic or problems with a hosted site. Do not send
+                passwords or customer records by email.
               </p>
             </div>
           </div>

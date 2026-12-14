@@ -9,7 +9,8 @@
     "preview": "node server.ts --production",
     "start": "node server.ts --production",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "node --test quotes.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.1",
@@ -20,6 +21,7 @@
     "express-rate-limit": "^8.5.2",
     "helmet": "^8.1.0",
     "lucide-react": "^0.546.0",
+    "nodemailer": "^10.6.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.14.2",
@@ -28,10 +30,14 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^22.14.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "tsx": "^4.21.0",
+    "tsx": "^4.23.16",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
+  },
+  "overrides": {
+    "qs": "6.16.3"
   }
 }
