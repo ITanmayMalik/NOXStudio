@@ -1,6 +1,6 @@
 # NOX Studio
 
-I design brands and build websites, web apps and custom software for small businesses and startups in Alberta and around the world. I work from Calgary and Edmonton, Canada.
+I design brands and build websites, mobile apps, web apps and custom software for small businesses and startups in Alberta and around the world. I work from Calgary and Edmonton, Canada.
 
 NOX Studio’s parent company is [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is a workspace app.
 
@@ -8,9 +8,10 @@ NOX Studio’s parent company is [The NOX Projects](https://thenoxprojects.com).
 
 01. I can deliver a full brand kit with logos, typography, colours, brand guidelines and social assets, or quote for individual pieces.
 02. Websites include custom design, responsive development, content management and search optimisation.
-03. I build web apps and custom business software. I can add or rebuild features in existing tools.
-04. Graphic design covers print, product graphics, presentations and social content.
-05. Managed hosting includes security monitoring, weekly backups, performance checks and support.
+03. I build mobile apps for iOS and Android that you can publish on the Apple App Store and Google Play.
+04. I build web apps and custom business software. I can add or rebuild features in existing tools.
+05. Graphic design covers print, product graphics, presentations and social content.
+06. Managed hosting includes security monitoring, weekly backups, performance checks and support.
 
 All prices are negotiable. I’ll confirm the scope, price and timeline before I start. After launch, I hand over the files.
 
