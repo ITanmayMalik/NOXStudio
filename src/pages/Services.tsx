@@ -1,3 +1,4 @@
+import { questions } from '../faq';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -110,13 +111,13 @@ export default function Services() {
   return (
     <>
       <SEO
-        title="Design, Web & Hosting Services"
+        title="Design Services in Edmonton & Calgary"
         description="Explore branding, website development, graphic design and managed hosting from NOX Studio. See what’s included, typical timelines and average rates."
       />
-      <Intro label="Services" title="What we do">
+      <Intro label="Edmonton / Calgary" title="Design services">
         <p>
-          Start with a logo or bring us the whole project. These rates are averages. We’ll agree on the
-          scope and price with you before work begins.
+          Our design services cover branding, web development and graphics. We also manage hosting. These
+          rates are averages. We’ll agree on the scope and price with you before work begins.
         </p>
       </Intro>
       <div className="paper">
@@ -147,7 +148,31 @@ export default function Services() {
           </section>
         ))}
       </div>
+
       <Process />
+      <section className="wrap block faq" id="questions">
+        <h2>Common questions</h2>
+        {questions.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: questions.map(([name, text]) => ({
+                '@type': 'Question',
+                name,
+                acceptedAnswer: { '@type': 'Answer', text },
+              })),
+            }).replaceAll('<', '\\u003c'),
+          }}
+        />
+      </section>
     </>
   );
 }

@@ -46,7 +46,7 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Branding & Web Design in Alberta"
+        title="Alberta Branding & Web Design"
         description="NOX Studio designs brand identities and builds fast websites for small businesses and startups in Alberta and beyond. Based in Calgary and Edmonton."
       />
       <section className="wrap hero">
@@ -55,15 +55,13 @@ export default function Home() {
             <i /> Taking new projects
           </p>
           <h1 className="pattern">
-            Alberta
-            <br />
-            branding &amp;
-            <br />
+            Alberta <br />
+            branding &amp; <br />
             web design<span aria-hidden="true">.</span>
           </h1>
           <p className="lead">
-            We design brands and build websites for small businesses and startups in Edmonton and
-            Calgary.
+            Our Alberta branding and web design studio works with small businesses and startups in
+            Edmonton and Calgary.
           </p>
           <div className="actions">
             <Link to="/portfolio" className="text-link">

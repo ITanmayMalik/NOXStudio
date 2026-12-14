@@ -37,6 +37,7 @@ export function WorkCard({ item, eager = false }: { item: (typeof PROJECTS)[numb
   return (
     <Link className="work-card" to={'/portfolio/' + item.id}>
       <picture className="thumb">
+        <source media="(max-width: 480px)" type="image/avif" srcSet={'/work/' + item.id + '-600.avif'} />
         <source type="image/avif" srcSet={'/work/' + item.id + '-800.avif'} />
         <img
           src={'/work/' + item.id + '-800.webp'}

@@ -11,3 +11,7 @@ Our parent company is [The NOX Projects](https://thenoxprojects.com). [NOX After
 - [Work](https://www.noxstdio.com/portfolio) — project briefs, designs and outcomes.
 - [Get a quote](https://www.noxstdio.com/contact) — email info@noxstdio.com. We reply within 72 hours.
 - [Detailed studio and project information](https://www.noxstdio.com/llms-full.txt)
+
+## Service questions
+
+[Common questions](https://www.noxstdio.com/services#questions) about scope, timelines, hosting and quotes.
