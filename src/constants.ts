@@ -23,9 +23,9 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       category: 'Branding, Web & Hosting',
       year: '2024',
       problem: 'The café’s menu and location were difficult to find on a phone.',
-      work: 'I refreshed the identity, photographed the food and coffee, built a mobile menu and set up hosting.',
+      work: 'I refreshed the identity and photographed the food and coffee. I also built the mobile menu and set up hosting.',
       result: 'Visitors can see what’s on the menu and find their way to the café before they set out.',
-      alt: 'Coffee and pastry photographs beside the menu link',
+      alt: 'Coffee and pastries menu with a two-colour print of a coffee cup',
     },
     {
       id: 'nox-archive',
@@ -45,10 +45,10 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       location: 'VANCOUVER, BC',
       category: 'Web, App & Hosting',
       year: '2026',
-      problem: 'A Vancouver creamery needed a way to take advance orders as the seasonal menu changed.',
+      problem: 'A Vancouver ice cream shop wanted to take preorders even as the flavours changed.',
       work: 'I built a photo menu and a mobile ordering app, then set up the website and hosting.',
       result: 'Customers can check which flavours are available and order ahead on their phone.',
-      alt: 'Seasonal ice cream flavours with photographs and order buttons',
+      alt: 'Vancouver flavour guide with a striped ice cream cone illustration',
     },
     {
       id: 'photography-portfolio',
@@ -57,12 +57,11 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       location: 'NEW YORK CITY, NY',
       category: 'Web & App Development',
       year: '2025',
-      problem:
-        'A photographer needed a way to show large images without making clients wait for a crowded gallery to load.',
-      work: 'I organised the archive into sets and built a gallery, a booking form and a companion app.',
+      problem: 'Clients needed to see large photographs without waiting for the entire gallery to load.',
+      work: 'I organised the photographs into sets. I built a gallery with a booking form and a companion app.',
       result:
         'The photographer can send a specific set from a phone. Clients can browse it and request a booking.',
-      alt: 'A monochrome mountain landscape and a link to the gallery',
+      alt: 'Mountain studies with a monochrome print of a ridge',
     },
     {
       id: 'the-nox-projects',
@@ -82,11 +81,11 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       location: 'LOS ANGELES, CA',
       category: 'Branding & Web',
       year: '2025',
-      problem: 'A new label wanted its first collection to set the tone for the shop.',
-      work: 'I designed the identity, planned the launch posts and built a shop around photographs of the fabric and fit.',
+      problem: 'The shop needed to reflect the look of the label’s first collection.',
+      work: 'I built the shop around photographs of the fabric and fit. I also designed the identity and planned the launch posts.',
       result:
         'The same art direction carries through from the first social post to the shop and checkout.',
-      alt: 'A monochrome activewear campaign and a link to the collection',
+      alt: 'Activewear fit guide with track lanes in green and black',
     },
     {
       id: 'catering-service-edmonton',
@@ -100,7 +99,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       work: 'I built a menu planner and enquiry form and moved the website to managed hosting.',
       result:
         'Planners can send their menu choices with the event details so the team can prepare a quote.',
-      alt: 'A table setting beside a link to plan a catering menu',
+      alt: 'Office lunch planner and an illustrated place setting',
     },
     {
       id: 'website-redesign',
@@ -112,7 +111,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'A Calgary technology company’s services were hard to find on a phone.',
       work: 'I grouped services by customer need and built a responsive site with a chatbot for common questions.',
       result: 'Visitors can compare services, ask a question and book a consultation from the site.',
-      alt: 'IT services arranged by category beside a chat panel',
+      alt: 'Technology service comparison with a stack of blue layers',
     },
     {
       id: 'artisan-bakery',
@@ -122,9 +121,9 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       category: 'Branding, Web, App & Hosting',
       year: '2025',
       problem: 'A bakery in Plano took orders in person, even during the morning rush.',
-      work: 'I refreshed the identity, built a site and app for advance orders, set up hosting and trained the team.',
+      work: 'I refreshed the identity and built a site and app for preorders. I set up hosting and trained the bakery team.',
       result: 'Customers can choose their baked goods and place an order before they arrive.',
-      alt: 'A close-up of seeded bread behind the bakery menu link',
+      alt: 'Bread list with a golden loaf on a dark background',
     },
     {
       id: 'clothingsite-toronto',
@@ -138,7 +137,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       work: 'I rebuilt the store and made a shopping app with large product photos and a shorter checkout.',
       result:
         'Shoppers can move from a collection photograph to the product and checkout on their phone.',
-      alt: 'A campaign photograph above the shopping link',
+      alt: 'Clothing fit guide beside a plum textile print',
     },
     {
       id: 'brand-identity',
@@ -150,7 +149,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'A Florida clothing label needed a recognisable identity for its first releases.',
       work: 'I designed the logo, chose the colours and wrote guidelines for social posts.',
       result: 'The team can carry the same look from a collection announcement through to launch day.',
-      alt: 'A close-up of the hoodie behind the collection title',
+      alt: 'Hoodie illustration and details of the first collection',
     },
     {
       id: 'plumbing-service',
@@ -162,7 +161,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'People looking for a plumber in a hurry had to search the old site for contact details.',
       work: 'I put the phone number and booking form first, rewrote the service pages and set up hosting.',
       result: 'Homeowners can check which services are available and call or book from the same screen.',
-      alt: 'A tap beside a blue service booking button',
+      alt: 'Booking preparation guide and blue pipe bends',
     },
     {
       id: 'event-hosting',
@@ -174,7 +173,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'An event planner needed a reliable way to take corporate bookings during busy periods.',
       work: 'I simplified the booking form, refreshed the identity and moved the site to managed hosting.',
       result: 'Visitors can review past events and start a booking from the same site.',
-      alt: 'The booking link over a photograph of a table setting',
+      alt: 'Corporate event booking guide and burgundy arches',
     },
     {
       id: 'startup-marketing',
@@ -187,7 +186,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
         'A Canadian startup needed to explain a technical product to people seeing it for the first time.',
       work: 'I refreshed the identity, explained the product on the site and moved it to managed hosting before the funding announcement.',
       result: 'The new pages pair each feature with a clear next step for a prospective customer.',
-      alt: 'Four marketing services with links to their details',
+      alt: 'Marketing service guide and an intersecting set of violet rings',
     },
   ] satisfies Project[]
 ).map((project, index) => ({ ...project, displayId: String(index + 1).padStart(2, '0') }));

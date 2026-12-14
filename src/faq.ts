@@ -1,11 +1,11 @@
 export const questions = [
   [
     'Where does NOX Studio work?',
-    'We work with small businesses and startups in Edmonton and Calgary, across Alberta and beyond.',
+    'We work from Edmonton and Calgary with small businesses and startups in Alberta and beyond.',
   ],
   [
     'What comes with a brand identity?',
-    'You get logo files, colours, type choices and guidelines showing your team how to use them together. We can also prepare social media assets.',
+    'Your team gets logo files and a guide to using the colours and type. We can also prepare files for social media.',
   ],
   [
     'Can I start with just a logo?',
@@ -13,11 +13,11 @@ export const questions = [
   ],
   [
     'Can you redesign an existing website?',
-    'Yes. Tell us which pages customers use most, what works today and what you want to change.',
+    'Yes. Send the current site and tell us which pages your customers use most.',
   ],
   [
     'Can my team edit the website?',
-    'We can include content management in the build and show your team how to update the site at handover.',
+    'Yes, if the build includes content management. We can show your team how to make edits at handover.',
   ],
   [
     'How long does a project take?',
@@ -33,10 +33,10 @@ export const questions = [
   ],
   [
     'How much will my project cost?',
-    'The service rates above are averages. Your quote depends on what you need, from a single asset to a full identity and website.',
+    'Use the averages above as a guide. We quote for the work you need.',
   ],
   [
     'How do I request a quote?',
-    'Use the contact form or email info@noxstdio.com. Include your project, timing and budget if you know them. We’ll reply within 72 hours.',
+    'Use the contact form or email info@noxstdio.com. Tell us what you need and include any deadline or budget. We’ll reply within 72 hours.',
   ],
 ];

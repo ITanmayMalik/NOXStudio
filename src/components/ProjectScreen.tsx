@@ -3,7 +3,7 @@ import type { Project } from '../constants';
 export function ProjectNote() {
   return (
     <p className="project-note">
-      This is real work I did. I changed client names and recreated the client screens.
+      These are real projects. I changed client names and rebuilt the client pages for this portfolio.
     </p>
   );
 }

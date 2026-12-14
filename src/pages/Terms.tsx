@@ -9,8 +9,8 @@ export default function Terms() {
         title="Terms of Service"
         description="Terms of Service for The NOX Projects dba NOX Studio. Legally binding conditions of service, payment, hosting, and intellectual property."
       />
-      <Intro label="// Legal Agreements" title="Terms of Service">
-        <p className="mono">Last Updated: December 14, 2026 | Governing Jurisdiction: Alberta, Canada</p>
+      <Intro title="Terms of Service">
+        <p className="mono">Last updated December 14, 2026 · Jurisdiction of Alberta, Canada</p>
       </Intro>
       <div className="paper">
         <nav className="wrap policies mono" aria-label="Legal documents">
@@ -32,23 +32,23 @@ export default function Terms() {
               </p>
             </div>
             <div>
-              <h2>01. Relationship & Binding Nature</h2>
+              <h2>01. Who the agreement binds</h2>
               <p>
-                These Terms of Service (the "Terms") constitute a legally binding agreement between
-                you—the client, corporate entity, or sole proprietor (the "Client")—and the registered
-                legal entity <strong>The NOX Projects dba NOX. Studio</strong> (collectively referred to
-                as "NOX. Studio", "the Parent Entity", "we", "us", or "our").
+                These Terms of Service (the "Terms") constitute a legally binding agreement between you
+                (the client, corporate entity, or sole proprietor, referred to as the "Client") and the
+                registered legal entity <strong>The NOX Projects dba NOX. Studio</strong> (collectively
+                referred to as "NOX. Studio", "the Parent Entity", "we", "us", or "our").
               </p>
               <p>
-                By engaging us to deliver services—specifically including but not limited to{' '}
-                <strong>Branding, Website Development, Graphic Design, and Managed Hosting</strong>—you
+                By engaging us to deliver services (including but not limited to{' '}
+                <strong>Branding, Website Development, Graphic Design, and Managed Hosting</strong>), you
                 express full and final agreement with these terms of operation.
               </p>
             </div>
 
             {/* Section 2 */}
             <div>
-              <h2>02. Jurisdictional Authority & Venue</h2>
+              <h2>02. Governing law and venue</h2>
               <p>
                 These Terms and your operational and commercial relationship with us shall be governed
                 exclusively by, and executed in accordance with, the laws of the{' '}
@@ -64,25 +64,25 @@ export default function Terms() {
 
             {/* Section 3 */}
             <div>
-              <h2>03. Payment Terms & Late Invoicing Liabilities</h2>
+              <h2>03. Payment and late fees</h2>
               <p>
-                Under standard operating agreements, all corporate and retail invoices of NOX. Studio
-                operate strictly on <strong>Net 15 terms</strong> from the date of issuance unless
-                explicitly written otherwise in your project's custom scope agreement.
+                Our standard terms for all corporate and retail invoices are{' '}
+                <strong>Net 15 terms</strong> from the invoice date, unless your project’s written scope
+                agreement states otherwise.
               </p>
               <p>
                 <strong>Late Charge Provisions:</strong> Outstanding balances remaining unpaid after 15
                 calendar days are deemed past due. Standard interest penalties accrue at a rate of{' '}
                 <strong>2.0% per month, compounded monthly</strong> (a nominal annual interest rate of{' '}
                 <strong>24.0% per annum</strong>) calculated from the original due date of the invoice
-                until paid in full. We reserve the absolute right to freeze ongoing design works, visual
-                support, and hosting servers if balances cross past due boundaries.
+                until paid in full. We reserve the right to suspend design work, visual support and
+                hosting servers when a balance is past due.
               </p>
             </div>
 
             {/* Section 4 */}
             <div>
-              <h2>04. Intellectual Property & Transfer Threshold (IP Protection)</h2>
+              <h2>04. Ownership and transfer of rights</h2>
               <p>
                 All designs, conceptual layouts, typography configurations, primary logos, application
                 mockups, and client-facing frontend website code created by NOX. Studio remain the{' '}
@@ -110,10 +110,10 @@ export default function Terms() {
 
             {/* Section 5 */}
             <div>
-              <h2>05. Managed Hosting & Server Constraints</h2>
+              <h2>05. Managed hosting and backups</h2>
               <p>
-                NOX. Studio offers managed hosting configurations as a direct convenience to our clients.
-                Our services utilize third-party server nodes and cloud infrastructure providers.
+                NOX. Studio offers managed hosting to clients. Our services use third-party servers and
+                cloud infrastructure providers.
               </p>
               <p>
                 Since digital systems remain subject to interruptions,{' '}
@@ -126,7 +126,7 @@ export default function Terms() {
 
             {/* Section 6 */}
             <div>
-              <h2>06. Safe Limitation of Liability</h2>
+              <h2>06. Limits on liability</h2>
               <p>
                 In no event shall the sole proprietorship <strong>The NOX Projects</strong>, its founder,
                 contractors, or team members be liable to the Client or third-parties for any indirect,
@@ -138,7 +138,7 @@ export default function Terms() {
                 tort.
               </p>
               <div>
-                <span>// Liability Cap Clause</span>
+                <span>Liability cap</span>
                 <p>
                   The total aggregate liability of The NOX Projects to the Client for any claims related
                   to website engineering, branding, design, or managed hosting services is strictly
@@ -152,7 +152,7 @@ export default function Terms() {
           {/* Sidebar Info */}
           <div>
             <div>
-              <h3>// Contact Office</h3>
+              <h3>Written notices</h3>
               <p>
                 Legal documents, service notifications, and official communications must be directed in
                 writing to:
@@ -165,10 +165,10 @@ export default function Terms() {
             </div>
 
             <div>
-              <h3>// Scopes & Changes</h3>
+              <h3>Changes to scope</h3>
               <p>
-                Custom adjustments to project deliverables or structural terms must be formalized in a
-                signed, written statement by an authorized representative of The NOX Projects.
+                An authorized representative of The NOX Projects must sign a written statement for any
+                changes to project deliverables or structural terms.
               </p>
             </div>
           </div>
@@ -177,8 +177,7 @@ export default function Terms() {
         {/* Footer Callout */}
         <section className="wrap legal-end mono">
           <p>
-            IF YOU HAVE ANY QUESTIONS REGARDING THESE TERMS, DIRECT COMMUNICATIONS TO{' '}
-            <a href="mailto:info@noxstdio.com">INFO@NOXSTDIO.COM</a>
+            Email questions about these terms to <a href="mailto:info@noxstdio.com">info@noxstdio.com</a>
           </p>
         </section>
       </div>

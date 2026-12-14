@@ -2,7 +2,7 @@
 
 NOX Studio designs identities and builds websites for small businesses and startups in Alberta and around the world. Our studio works from Calgary and Edmonton, Canada.
 
-Our parent company is [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is at noxarchive.ca.
+Our parent company is [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is a workspace app.
 
 ## Services
 
@@ -15,22 +15,22 @@ We start with discovery, agree on a strategy, design and test the work, then lau
 
 ## Projects
 
-These are real projects. Client names have been changed and client screens recreated. NOX Archive and The NOX Projects are my own work.
+I changed client names and rebuilt the client landing pages for this portfolio. NOX Archive and The NOX Projects are my own work.
 
-- [Café identity & site](https://www.noxstdio.com/portfolio/cafe-upgrade) — I refreshed the identity, photographed the food and coffee, built a mobile menu and set up hosting.
-- [NOX Archive](https://www.noxstdio.com/portfolio/nox-archive) — I built NOX Archive around a shared project view, with documents, tasks and team chat in the same workspace.
-- [Ice cream preorders](https://www.noxstdio.com/portfolio/vancouver-ice-cream) — I built a photo menu and a mobile ordering app, then set up the website and hosting.
-- [Photography portfolio](https://www.noxstdio.com/portfolio/photography-portfolio) — I organised the archive into sets and built a gallery, a booking form and a companion app.
-- [The NOX Projects](https://www.noxstdio.com/portfolio/the-nox-projects) — I built the parent website with separate introductions and links to NOX Studio, NOX Archive and NOX Afterhours.
-- [LA clothing label](https://www.noxstdio.com/portfolio/la-clothing-brand) — I designed the identity, planned the launch posts and built a shop around photographs of the fabric and fit.
-- [Catering enquiries](https://www.noxstdio.com/portfolio/catering-service-edmonton) — I built a menu planner and enquiry form and moved the website to managed hosting.
-- [Technology website](https://www.noxstdio.com/portfolio/website-redesign) — I grouped services by customer need and built a responsive site with a chatbot for common questions.
-- [Bakery ordering app](https://www.noxstdio.com/portfolio/artisan-bakery) — I refreshed the identity, built a site and app for advance orders, set up hosting and trained the team.
-- [Clothing store & app](https://www.noxstdio.com/portfolio/clothingsite-toronto) — I rebuilt the store and made a shopping app with large product photos and a shorter checkout.
-- [Apparel identity](https://www.noxstdio.com/portfolio/brand-identity) — I designed the logo, chose the colours and wrote guidelines for social posts.
-- [Plumbing website](https://www.noxstdio.com/portfolio/plumbing-service) — I put the phone number and booking form first, rewrote the service pages and set up hosting.
-- [Event bookings](https://www.noxstdio.com/portfolio/event-hosting) — I simplified the booking form, refreshed the identity and moved the site to managed hosting.
-- [Startup website](https://www.noxstdio.com/portfolio/startup-marketing) — I refreshed the identity, explained the product on the site and moved it to managed hosting before the funding announcement.
+- [Café identity & site](https://www.noxstdio.com/portfolio/cafe-upgrade). I refreshed the identity and photographed the food and coffee. I also built the mobile menu and set up hosting.
+- [NOX Archive](https://www.noxstdio.com/portfolio/nox-archive). I built NOX Archive around a shared project view, with documents, tasks and team chat in the same workspace.
+- [Ice cream preorders](https://www.noxstdio.com/portfolio/vancouver-ice-cream). I built a photo menu and a mobile ordering app, then set up the website and hosting.
+- [Photography portfolio](https://www.noxstdio.com/portfolio/photography-portfolio). I organised the photographs into sets. I built a gallery with a booking form and a companion app.
+- [The NOX Projects](https://www.noxstdio.com/portfolio/the-nox-projects). I built the parent website with separate introductions and links to NOX Studio, NOX Archive and NOX Afterhours.
+- [LA clothing label](https://www.noxstdio.com/portfolio/la-clothing-brand). I built the shop around photographs of the fabric and fit. I also designed the identity and planned the launch posts.
+- [Catering enquiries](https://www.noxstdio.com/portfolio/catering-service-edmonton). I built a menu planner and enquiry form and moved the website to managed hosting.
+- [Technology website](https://www.noxstdio.com/portfolio/website-redesign). I grouped services by customer need and built a responsive site with a chatbot for common questions.
+- [Bakery ordering app](https://www.noxstdio.com/portfolio/artisan-bakery). I refreshed the identity and built a site and app for preorders. I set up hosting and trained the bakery team.
+- [Clothing store & app](https://www.noxstdio.com/portfolio/clothingsite-toronto). I rebuilt the store and made a shopping app with large product photos and a shorter checkout.
+- [Apparel identity](https://www.noxstdio.com/portfolio/brand-identity). I designed the logo, chose the colours and wrote guidelines for social posts.
+- [Plumbing website](https://www.noxstdio.com/portfolio/plumbing-service). I put the phone number and booking form first, rewrote the service pages and set up hosting.
+- [Event bookings](https://www.noxstdio.com/portfolio/event-hosting). I simplified the booking form, refreshed the identity and moved the site to managed hosting.
+- [Startup website](https://www.noxstdio.com/portfolio/startup-marketing). I refreshed the identity, explained the product on the site and moved it to managed hosting before the funding announcement.
 
 ## Contact
 

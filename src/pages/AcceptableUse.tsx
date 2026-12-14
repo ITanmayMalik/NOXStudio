@@ -7,10 +7,10 @@ export default function AcceptableUse() {
     <>
       <SEO
         title="Acceptable Use Policy"
-        description="Acceptable Use Policy for system infrastructures hosted under The NOX Projects dba NOX Studio. Absolute zero-tolerance parameters for abuse, spam, and malware."
+        description="Rules for NOX Studio hosting. Abuse, spam and malware are prohibited. Learn how to report a problem."
       />
-      <Intro label="// System Standards" title="Acceptable Use Policy">
-        <p className="mono">Last Updated: December 14, 2026 | Technical Operations | Calgary, Alberta</p>
+      <Intro title="Acceptable Use Policy">
+        <p className="mono">Last updated December 14, 2026 · Technical operations · Calgary, Alberta</p>
       </Intro>
       <div className="paper">
         <nav className="wrap policies mono" aria-label="Legal documents">
@@ -25,7 +25,7 @@ export default function AcceptableUse() {
           <div>
             {/* Section 1 */}
             <div>
-              <h2>01. Purpose & Core Standards</h2>
+              <h2>01. Who these rules cover</h2>
               <p>
                 This Acceptable Use Policy describes the standards for using hosting, domains, and server
                 networks provided or managed by <strong>The NOX Projects dba NOX. Studio</strong>{' '}
@@ -78,11 +78,11 @@ export default function AcceptableUse() {
 
             {/* Section 3 */}
             <div>
-              <h2>03. Performance Resource Sharing</h2>
+              <h2>03. Sharing server resources</h2>
               <p>
-                We leverage cloud networks to serve static web content efficiently. Highly asset-heavy or
-                process-intensive applications (such as high-definition streaming pages) must deploy
-                caching tools correctly to prevent node degradation.
+                We use cloud networks to serve static web content efficiently. Large or process-intensive
+                applications (such as high-definition streaming pages) must use caching correctly to
+                avoid slowing down shared servers.
               </p>
             </div>
 
@@ -90,20 +90,20 @@ export default function AcceptableUse() {
             <div>
               <h2>04. Suspension & Account Controls</h2>
               <p>
-                If an active resource deployment violates this policy or presents a security risk to
-                adjacent customer sites on the network, we may intervene.
+                We may intervene if a deployment violates this policy or puts other sites on the network
+                at risk.
               </p>
               <div>
-                <span>// Immediate Response Controls</span>
+                <span>Immediate action</span>
                 <p>
                   NOX. Studio reserves the right to temporarily suspend, isolate, or restrict access to
                   any hosted database instance or deployment sub-folder found to be in violation of this
                   AUP.
                 </p>
                 <p>
-                  While we make reasonable efforts to contact the client to initiate coordinated
-                  remedies, immediate isolating actions may occur if the security or performance of our
-                  systems is compromised.
+                  We make reasonable efforts to contact the client to resolve the issue together. If
+                  system security or performance is compromised, we may isolate the affected resources
+                  immediately.
                 </p>
               </div>
             </div>
@@ -121,7 +121,7 @@ export default function AcceptableUse() {
           {/* Sidebar Info */}
           <div>
             <div>
-              <h3>// Abuse Reporting</h3>
+              <h3>Abuse Reporting</h3>
               <p>
                 If you identify spoofing templates, unsolicited mail, or server issues originating from
                 our hosted domains, report details to:
@@ -134,7 +134,7 @@ export default function AcceptableUse() {
             </div>
 
             <div>
-              <h3>// Network Safety</h3>
+              <h3>Network Safety</h3>
               <p>
                 Contact us if you notice unexpected traffic or problems with a hosted site. Do not send
                 passwords or customer records by email.
@@ -146,8 +146,8 @@ export default function AcceptableUse() {
         {/* Footer Callout */}
         <section className="wrap legal-end mono">
           <p>
-            DEDICATED SERVER ABUSE & PENETRATION REVIEWS DIRECTED VIA{' '}
-            <a href="mailto:info@noxstdio.com">INFO@NOXSTDIO.COM</a>
+            For server abuse reports or penetration reviews, email{' '}
+            <a href="mailto:info@noxstdio.com">info@noxstdio.com</a>
           </p>
         </section>
       </div>

@@ -1,9 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { PROJECTS } from '../constants';
 import { Missing } from '../components/Layout';
-import { ProjectNote, ProjectScreen } from '../components/ProjectScreen';
+import { ProjectScreen } from '../components/ProjectScreen';
 
 export default function ProjectDetail() {
   const { id } = useParams();
@@ -19,7 +18,7 @@ export default function ProjectDetail() {
         <div className="wrap case">
           <div className="case-nav">
             <Link to="/portfolio" className="text-link">
-              <ArrowLeft size={16} /> All work
+              All work
             </Link>
             <span className="mono">Case study / {project.displayId}</span>
           </div>
@@ -28,10 +27,7 @@ export default function ProjectDetail() {
             <span>{project.client}</span>
             <span>{project.category}</span>
             {project.site ? (
-              <a className="text-link" href={'https://' + project.site}>
-                {project.site}
-                <ArrowUpRight size={16} />
-              </a>
+              <span>{project.site}</span>
             ) : (
               <span>
                 {project.location} / {project.year}
@@ -39,13 +35,11 @@ export default function ProjectDetail() {
             )}
           </div>
           <div className="screens">
-            <a href={base + '-1600.webp'} aria-label="Open full-size desktop screen">
+            <a href={base + '-1600.webp'} aria-label="Desktop / Full size">
               <ProjectScreen project={project} eager detail />
-              <span className="mono">
-                Desktop <Maximize2 size={16} />
-              </span>
+              <span className="mono">Desktop / Full size</span>
             </a>
-            <a href={base + '-phone.webp'} aria-label="Open full-size phone screen">
+            <a href={base + '-phone.webp'} aria-label="Phone / Full size">
               <img
                 src={base + '-phone.webp'}
                 width="780"
@@ -53,16 +47,30 @@ export default function ProjectDetail() {
                 alt={project.alt + ' on a phone'}
                 loading="lazy"
               />
-              <span className="mono">
-                Phone <Maximize2 size={16} />
-              </span>
+              <span className="mono">Phone / Full size</span>
             </a>
           </div>
-          <ProjectNote />
+          {project.site ? (
+            <p className="project-note">
+              This is my own work.{' '}
+              {project.id === 'nox-archive'
+                ? 'The screens show the app’s demo workspace.'
+                : 'These screens show the company homepage.'}
+            </p>
+          ) : (
+            <div className="case-source">
+              <p className="project-note">
+                This is real client work. I changed the name and rebuilt the page for this portfolio.
+              </p>
+              <a className="text-link" href={'/portfolio/' + project.id + '/preview'}>
+                Open the redesign
+              </a>
+            </div>
+          )}
         </div>
         <section className="paper">
           <div className="wrap block">
-            <div className="steps story">
+            <div className="story">
               <div>
                 <span className="mono">01</span>
                 <h2>Problem</h2>
@@ -81,18 +89,16 @@ export default function ProjectDetail() {
                 ) : (
                   <a className="text-link" href={'https://' + project.site}>
                     Visit {project.site}
-                    <ArrowUpRight size={16} />
                   </a>
                 )}
               </div>
             </div>
             <Link className="btn quote" to="/contact">
-              Request a quote <ArrowUpRight size={18} />
+              Request a quote
             </Link>
             <Link to={'/portfolio/' + next.id} className="next">
               <span className="mono">Next project</span>
               {next.title}
-              <ArrowRight />
             </Link>
           </div>
         </section>
