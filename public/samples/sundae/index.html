@@ -25,14 +25,29 @@
           </p>
           <a href="#scoops">See what’s scooping ↓</a>
         </div>
-        <img src="sprinkle.webp" alt="Hand holding a colourful ice cream cone against pink" />
+        <img
+          fetchpriority="high"
+          width="1200"
+          height="1500"
+          src="sprinkle.webp"
+          srcset="sprinkle-small.webp 680w, sprinkle.webp 1200w"
+          sizes="100vw"
+          alt="Hand holding a colourful ice cream cone against pink"
+        />
       </section>
       <section id="scoops">
         <h2>In the freezer</h2>
         <div class="wheel">
           <button aria-label="Previous flavour">←</button>
           <figure aria-live="polite">
-            <img src="pistachio.webp" alt="Green pistachio ice cream in a cup" />
+            <img
+              loading="lazy"
+              fetchpriority="low"
+              width="1200"
+              height="1500"
+              src="pistachio.webp"
+              alt="Green pistachio ice cream in a cup"
+            />
             <figcaption>
               <h3>Pistachio crunch</h3>
               <p>Roasted pistachio with a pinch of sea salt.</p>
@@ -42,7 +57,14 @@
         </div>
       </section>
       <section id="pair">
-        <img src="cones.webp" alt="Ice cream cones against a mint backdrop" />
+        <img
+          loading="lazy"
+          fetchpriority="low"
+          width="1200"
+          height="800"
+          src="cones.webp"
+          alt="Ice cream cones against a mint backdrop"
+        />
         <div>
           <h2>Mix a double</h2>
           <p>Choose your bottom scoop. We’ll pick the top one.</p>

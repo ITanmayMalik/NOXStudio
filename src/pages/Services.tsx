@@ -97,7 +97,7 @@ export default function Services() {
       </div>
 
       <Process />
-      <section className="wrap block faq" id="questions">
+      <section className="wrap block faq" id="questions" tabIndex={-1}>
         <Headline level={2}>Questions about quotes and services</Headline>
         <div className="faq-list">
           {questions.map(([question, answer]) => (
@@ -113,6 +113,9 @@ export default function Services() {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'FAQPage',
+              '@id': 'https://www.noxstdio.com/services#questions',
+              url: 'https://www.noxstdio.com/services#questions',
+              isPartOf: { '@id': 'https://www.noxstdio.com/services#webpage' },
               mainEntity: questions.map(([name, text]) => ({
                 '@type': 'Question',
                 name,

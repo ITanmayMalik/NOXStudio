@@ -44,7 +44,7 @@ export default function ProjectDetail() {
   );
   return (
     <>
-      <SEO title={project.title + ' Case Study'} description={project.work} />
+      <SEO title={project.title + ' Case Study'} description={project.work} project={project} />
       <article>
         <div className="wrap case">
           <div className="case-nav">

@@ -4,7 +4,7 @@ An Alberta design studio, part of [The NOX Projects](https://thenoxprojects.com)
 
 Install with `npm ci`. Run `npm run dev` for local development, `npm run lint` for TypeScript and `npm run build` to build the site. Preview the production build with `npm run preview` on Node 22.18+.
 
-Vite builds the React app. The render step reads public/sitemap.xml and generates HTML for each page, including metadata and social previews. When adding projects, keep src/constants.ts, public/work, the sitemap and the two llms files in sync. Express serves the generated pages and handles Markdown requests.
+Vite builds the React app. The build runs npm run search before rendering. It uses the navigation, policies, projects, services, FAQs and the introduction in public/llms.txt to generate public/sitemap.xml and public/llms-full.txt. Keep public/llms.txt current and only update lastmod dates in the sitemap for pages with substantial changes. The generator preserves those dates. Run npm run search -- --check to detect stale files. The render step uses the sitemap to generate HTML, metadata and social previews. Express serves the generated pages and handles Markdown requests.
 
 ## Production configuration
 

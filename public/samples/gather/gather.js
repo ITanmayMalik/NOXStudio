@@ -5,7 +5,10 @@ document.querySelectorAll('details').forEach(
   (d) =>
     (d.ontoggle = () => {
       if (!d.open) return;
-      photo.src = d.dataset.image + '.webp';
+      if (photo.getAttribute('src') !== d.dataset.image + '.webp') {
+        photo.srcset = d.dataset.srcset;
+        photo.src = d.dataset.image + '.webp';
+      }
       photo.alt = d.dataset.alt;
     }),
 );

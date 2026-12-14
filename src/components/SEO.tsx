@@ -1,21 +1,108 @@
 import { useLocation } from 'react-router-dom';
+import { PROJECTS, type Project } from '../constants';
+import { services } from '../serviceCatalog';
+
+const base = 'https://www.noxstdio.com';
+const studio = { '@id': base + '/#studio' };
+const pageTypes: Record<string, string> = {
+  '/about': 'AboutPage',
+  '/contact': 'ContactPage',
+  '/portfolio': 'CollectionPage',
+};
+
+function mainEntity(path: string, project?: Project) {
+  if (project)
+    return {
+      '@type': 'CreativeWork',
+      name: project.title,
+      description: project.work,
+      author: studio,
+      image: base + '/work/' + project.id + '-1600.webp',
+      url: base + path,
+    };
+  if (path === '/portfolio')
+    return {
+      '@type': 'ItemList',
+      itemListElement: PROJECTS.map(({ id, title }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: title,
+        url: base + '/portfolio/' + id,
+      })),
+    };
+  if (path === '/services')
+    return {
+      '@type': 'ItemList',
+      itemListElement: services.map(({ id, name, summary }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Service',
+          name,
+          description: summary,
+          provider: studio,
+          url: base + '/services#' + id,
+          areaServed: ['Edmonton', 'Calgary', 'Worldwide'],
+        },
+      })),
+    };
+  if (path === '/' || path === '/about' || path === '/contact') return studio;
+}
+
 export default function SEO({
   title,
   description,
   missing = false,
+  project,
 }: {
   title: string;
   description: string;
   missing?: boolean;
+  project?: Project;
 }) {
-  const path = useLocation().pathname;
-  const canonical =
-    'https://www.noxstdio.com' + path.replace(/\/$/, '').toLowerCase() + (path === '/' ? '/' : '');
+  const path = useLocation().pathname.replace(/\/$/, '').toLowerCase() || '/';
+  const canonical = base + path;
   const full = title + ' | NOX Studio';
-  const image = 'https://www.noxstdio.com/og-image.png';
+  const image = base + '/og-image.png';
+  const trail = [['Home', '/']];
+  if (project) trail.push(['Work', '/portfolio']);
+  if (path !== '/') trail.push([project?.title ?? title, path]);
+  const page = {
+    '@context': 'https://schema.org',
+    '@type': pageTypes[path] ?? 'WebPage',
+    '@id': canonical + '#webpage',
+    url: canonical,
+    name: full,
+    description,
+    inLanguage: 'en-CA',
+    isPartOf: { '@id': base + '/#website' },
+    publisher: studio,
+    mainEntity: mainEntity(path, project),
+    breadcrumb:
+      trail.length > 1
+        ? {
+            '@type': 'BreadcrumbList',
+            itemListElement: trail.map(([name, route], i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name,
+              item: base + route,
+            })),
+          }
+        : undefined,
+  };
   return (
     <>
       <title>{full}</title>
+      {!missing && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(page).replaceAll('<', '\\u003c'),
+          }}
+        />
+      )}
+      <meta property="og:locale" content="en_CA" />
       <meta name="description" content={description} />
       {missing ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
       <meta property="og:type" content={path.startsWith('/portfolio/') ? 'article' : 'website'} />

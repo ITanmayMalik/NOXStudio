@@ -1,11 +1,12 @@
 # NOX Studio
 
-NOX Studio designs brand kits and builds websites, mobile apps, web apps and custom software for small businesses and startups. Based in Calgary and Edmonton, Alberta, Canada, the studio works with clients locally and worldwide.
+> NOX Studio designs brand kits and builds websites, mobile apps, web apps and custom software for small businesses and startups. Based in Calgary and Edmonton, Alberta, Canada, the studio works with clients locally and worldwide.
 
 NOX Studio’s parent company is [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is a workspace app.
 
 ## Studio
 
+- [NOX Studio](https://www.noxstdio.com/)
 - [About](https://www.noxstdio.com/about)
 - [Services and rates](https://www.noxstdio.com/services). Branding, websites, iOS and Android apps, web apps, custom software, graphic design and managed hosting. All prices are negotiable.
 - [Work](https://www.noxstdio.com/portfolio). I host every site in this portfolio. The case studies explain each problem, my work and what the project does.
@@ -14,4 +15,9 @@ NOX Studio’s parent company is [The NOX Projects](https://thenoxprojects.com).
 
 ## Service questions
 
-[Common questions](https://www.noxstdio.com/services#questions) about scope, timelines, hosting and quotes.
+- [Common questions](https://www.noxstdio.com/services#questions) about scope, timelines, hosting and quotes.
+
+## Optional
+
+- [Site map](https://www.noxstdio.com/sitemap.xml)
+- [Privacy policy](https://www.noxstdio.com/privacy)

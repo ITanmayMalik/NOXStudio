@@ -102,10 +102,10 @@ export function Showcase({ autoplay = false }: { autoplay?: boolean }) {
           </button>
         )}
         <button type="button" aria-label="Previous project" onClick={() => move(-1)}>
-          ←
+          <span aria-hidden="true">←</span>
         </button>
         <button type="button" aria-label="Next project" onClick={() => move(1)}>
-          →
+          <span aria-hidden="true">→</span>
         </button>
       </figcaption>
     </figure>

@@ -31,6 +31,7 @@
             name="course"
             open
             data-image="board"
+            data-srcset="board-small.webp 680w, board.webp 1200w"
             data-alt="Cheese, charcuterie and fruit on a board"
           >
             <summary>Grazing boards</summary>
@@ -42,21 +43,36 @@
               honey</label
             >
           </details>
-          <details name="course" data-image="sandwich" data-alt="A selection of filled sandwiches">
+          <details
+            name="course"
+            data-image="sandwich"
+            data-srcset="sandwich-small.webp 680w, sandwich.webp 1200w"
+            data-alt="A selection of filled sandwiches"
+          >
             <summary>Sandwiches</summary>
             <label
               ><input type="checkbox" value="Roast chicken & herb mayo" />Roast chicken & herb
               mayo</label
             ><label><input type="checkbox" value="Roasted pepper & feta" />Roasted pepper & feta</label>
           </details>
-          <details name="course" data-image="lunch" data-alt="Salads and rice served family style">
+          <details
+            name="course"
+            data-image="lunch"
+            data-srcset="lunch-small.webp 611w, lunch.webp 1200w"
+            data-alt="Salads and rice served family style"
+          >
             <summary>Lunch bowls</summary>
             <label><input type="checkbox" value="Lemon rice & chickpeas" />Lemon rice & chickpeas</label
             ><label
               ><input type="checkbox" value="Greens, chicken & tahini" />Greens, chicken & tahini</label
             >
           </details>
-          <details name="course" data-image="fruit" data-alt="Fruit and nibbles arranged on a table">
+          <details
+            name="course"
+            data-image="fruit"
+            data-srcset="fruit-small.webp 674w, fruit.webp 1200w"
+            data-alt="Fruit and nibbles arranged on a table"
+          >
             <summary>Something sweet</summary>
             <label><input type="checkbox" value="Seasonal fruit platter" />Seasonal fruit platter</label
             ><label
@@ -65,7 +81,15 @@
           </details>
           <a href="#selection">Review my menu →</a>
         </div>
-        <img src="board.webp" alt="Cheese, charcuterie and fruit on a board" />
+        <img
+          fetchpriority="high"
+          width="1200"
+          height="800"
+          src="board.webp"
+          srcset="board-small.webp 680w, board.webp 1200w"
+          sizes="(max-width: 760px) 100vw, 50vw"
+          alt="Cheese, charcuterie and fruit on a board"
+        />
       </section>
       <section id="selection">
         <h2>My menu</h2>
