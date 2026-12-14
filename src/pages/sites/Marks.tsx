@@ -12,19 +12,6 @@ export function Mark({ kind }: { kind: string }) {
       return frame('0 0 125 72', <path d={florida} />);
     case 'track':
       return frame('0 0 134 48', <path d={sprint} />);
-    case 'coffee':
-      return frame(
-        '0 0 80 80',
-        <>
-          <path d="M6 34H62Q62 65 34 65T6 34M5 68H65L59 74H11Z" />
-          <path
-            d="M57 38Q83 32 72 48Q66 56 52 54M27 29C12 20 32 14 29 5M42 28C30 20 48 14 45 5"
-            stroke="currentColor"
-            strokeWidth="5"
-            fill="none"
-          />
-        </>,
-      );
     case 'loaf':
       return frame(
         '0 0 80 80',
@@ -56,14 +43,6 @@ export function Mark({ kind }: { kind: string }) {
       return frame(
         '0 0 64 64',
         <path d="M0 15L32 0L64 15L32 30ZM0 23L32 38L64 23V33L32 48L0 33ZM0 40L32 55L64 40V49L32 64L0 49Z" />,
-      );
-    case 'pipe':
-      return frame(
-        '0 0 80 80',
-        <>
-          <path d="M40 2Q8 39 8 48A32 30 0 1 0 72 48Q72 39 40 2" />
-          <path d="M22 44Q19 62 40 65" stroke="white" strokeWidth="6" fill="none" />
-        </>,
       );
     case 'arch':
       return frame(

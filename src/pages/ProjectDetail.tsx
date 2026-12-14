@@ -1,3 +1,4 @@
+import { ClientFrame, clientSites } from '../components/ClientFrame';
 import Exhibit from './Exhibit';
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -13,7 +14,7 @@ export default function ProjectDetail() {
   const next = PROJECTS[(index + 1) % PROJECTS.length];
   const basePreview = '/portfolio/' + project.id + '/preview';
   const base = '/work/' + project.id;
-  const workFirst = !project.site;
+  const embedded = Boolean(clientSites[project.id]);
   const story = (
     <div className="story">
       <div>
@@ -62,58 +63,59 @@ export default function ProjectDetail() {
               </span>
             )}
           </div>
-          {!project.site && (
+          {embedded ? (
+            <ClientFrame key={project.id} id={project.id} />
+          ) : (
             <>
-              <div className="case-source">
-                <p className="project-note">
-                  I changed the client’s name and recreated the visuals and website for this portfolio.
-                </p>
-                <a className="text-link" href={basePreview}>
-                  View website
+              {!project.site && (
+                <>
+                  <div className="case-source">
+                    <p className="project-note">
+                      I changed the client’s name and recreated the visuals and website for this
+                      portfolio.
+                    </p>
+                    <a className="text-link" href={basePreview}>
+                      Interactive preview
+                    </a>
+                  </div>
+                  <Exhibit key={project.id} id={project.id} />
+                </>
+              )}
+              {!project.site && story}
+              {!project.site && (
+                <h2 className="mono preview-label">
+                  {project.id === 'brand-identity' ? 'Storefront preview' : 'Recreated homepage'}
+                </h2>
+              )}
+              <div className="screens">
+                <a href={base + '-1600.webp'} aria-label="Desktop / Full size">
+                  <ProjectScreen project={project} eager detail />
+                  <span className="mono">Desktop / Full size</span>
+                </a>
+                <a href={base + '-phone.webp'} aria-label="Phone / Full size">
+                  <img
+                    src={base + '-phone.webp'}
+                    width="780"
+                    height="1688"
+                    alt={project.alt + ' on a phone'}
+                    loading="lazy"
+                  />
+                  <span className="mono">Phone / Full size</span>
                 </a>
               </div>
-              <Exhibit key={project.id} id={project.id} />
+              {project.site ? (
+                <p className="project-note">
+                  {project.id === 'nox-archive'
+                    ? 'I built NOX Archive. These screens show the demo workspace.'
+                    : 'I built this homepage for The NOX Projects.'}
+                </p>
+              ) : null}
             </>
-          )}
-          {workFirst && story}
-          {!project.site && (
-            <h2 className="mono preview-label">
-              {project.id === 'brand-identity' ? 'Storefront preview' : 'Recreated homepage'}
-            </h2>
-          )}
-          <div className="screens">
-            <a href={base + '-1600.webp'} aria-label="Desktop / Full size">
-              <ProjectScreen project={project} eager detail />
-              <span className="mono">Desktop / Full size</span>
-            </a>
-            <a href={base + '-phone.webp'} aria-label="Phone / Full size">
-              <img
-                src={base + '-phone.webp'}
-                width="780"
-                height="1688"
-                alt={project.alt + ' on a phone'}
-                loading="lazy"
-              />
-              <span className="mono">Phone / Full size</span>
-            </a>
-          </div>
-          {project.site ? (
-            <p className="project-note">
-              {project.id === 'nox-archive'
-                ? 'I built NOX Archive. These screens show the demo workspace.'
-                : 'I built this homepage for The NOX Projects.'}
-            </p>
-          ) : (
-            <div className="case-source">
-              <a className="text-link" href={basePreview}>
-                View website
-              </a>
-            </div>
           )}
         </div>
         <section className="paper">
           <div className="wrap block">
-            {!workFirst && story}
+            {(embedded || project.site) && story}
             <Link className="btn quote" to="/contact">
               Request a quote
             </Link>

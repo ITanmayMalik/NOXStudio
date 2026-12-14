@@ -1,3 +1,4 @@
+import { clientSites } from '../components/ClientFrame';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -5,13 +6,14 @@ import { ProjectNote, ProjectScreen } from '../components/ProjectScreen';
 import { FEATURED_COUNT, PROJECTS } from '../constants';
 
 function Website({ id, site, title }: { id: string; site?: string; title: string }) {
+  if (clientSites[id]) return null;
   return (
     <a
       className="text-link open-site"
-      aria-label={'View website for ' + title}
+      aria-label={(site ? 'View website for ' : 'Interactive preview for ') + title}
       href={site ? 'https://' + site : '/portfolio/' + id + '/preview'}
     >
-      View website
+      {site ? 'View website' : 'Interactive preview'}
     </a>
   );
 }
@@ -93,7 +95,17 @@ export default function Portfolio() {
                   <h3>{p.title}</h3>
                 </Link>
                 <p>{p.category}</p>
-                <Website {...p} />
+                {clientSites[p.id] ? (
+                  <Link
+                    className="pilot-thumbnail"
+                    to={`/portfolio/${p.id}`}
+                    aria-label={`Read case study for ${p.title}`}
+                  >
+                    <ProjectScreen project={p} />
+                  </Link>
+                ) : (
+                  <Website {...p} />
+                )}
               </div>
             ))}
           </div>

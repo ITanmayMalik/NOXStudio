@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Stillwater Coffee House · Kelowna, BC</title>
+    <link rel="stylesheet" href="cafe.css" />
+    <link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body id="top">
+    <a href="#menu" class="skip">Skip to menu</a>
+    <header>
+      <a href="#top" aria-label="Stillwater home"
+        ><img class="logo" src="logo.svg" alt="Stillwater Coffee House"
+      /></a>
+      <nav aria-label="Café">
+        <a href="#menu">Menu</a><a href="#coffee">The coffee</a><a href="#visit">Visit</a>
+      </nav>
+      <span class="town">Kelowna, BC</span>
+    </header>
+    <main>
+      <section class="opening" aria-labelledby="welcome">
+        <div class="intro">
+          <h1 id="welcome">A slower<br /><em>morning.</em></h1>
+          <p>Espresso, warm croissants and a seat in the sun. Come by for coffee in Kelowna.</p>
+          <a class="menu-link" href="#menu">See the menu <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="breakfast">
+          <img
+            src="breakfast.webp"
+            fetchpriority="high"
+            width="1400"
+            height="2240"
+            alt="A coffee with heart-shaped latte art and a croissant on a wooden table"
+          />
+          <figcaption>From the counter <i>Flat white &amp; butter croissant</i></figcaption>
+        </figure>
+        <figure class="window">
+          <img
+            src="window.webp"
+            width="850"
+            height="567"
+            alt="Morning sunlight across the café chairs"
+          />
+          <figcaption><i>The window seat</i> Stay for another cup.</figcaption>
+        </figure>
+      </section>
+      <section class="menu" id="menu" aria-labelledby="menu-title">
+        <div class="menu-notes">
+          <small>Stillwater Coffee House</small>
+          <h2 id="menu-title">At the<br /><em>counter.</em></h2>
+          <p>
+            In a hurry? Ask for your pastry in a paper bag. If you’re staying, try the morning bun with a
+            short espresso.
+          </p>
+        </div>
+        <div class="card">
+          <fieldset>
+            <legend>Choose a menu</legend>
+            <input id="hot" type="radio" name="list" checked /><label for="hot">Hot coffee</label>
+            <input id="iced" type="radio" name="list" /><label for="iced">Over ice</label>
+            <input id="baked" type="radio" name="list" /><label for="baked">Bakery</label>
+            <dl class="hot">
+              <dt>Espresso</dt>
+              <dd>A short pour with a thick layer of crema.</dd>
+              <dt>Flat white</dt>
+              <dd>Espresso folded into silky steamed milk.</dd>
+              <dt>Cappuccino</dt>
+              <dd>A little more foam, with cocoa if you like.</dd>
+              <dt>Filter coffee</dt>
+              <dd>Black or with a splash of milk.</dd>
+            </dl>
+            <dl class="iced">
+              <dt>Iced latte</dt>
+              <dd>Cold milk over ice, finished with espresso.</dd>
+              <dt>Cold brew</dt>
+              <dd>Slow-steeped coffee poured over fresh ice.</dd>
+              <dt>Iced Americano</dt>
+              <dd>Espresso and cold water, with room for cream.</dd>
+              <dt>Maple latte</dt>
+              <dd>Maple stirred into espresso before the milk goes in.</dd>
+            </dl>
+            <dl class="baked">
+              <dt>Butter croissant</dt>
+              <dd>Golden, flaky edges and a soft middle.</dd>
+              <dt>Morning bun</dt>
+              <dd>A pastry spiral rolled in cinnamon and orange sugar.</dd>
+              <dt>Almond slice</dt>
+              <dd>Ground almonds baked over a shortbread base.</dd>
+              <dt>Toast</dt>
+              <dd>Thick-cut bread with butter and jam.</dd>
+            </dl>
+          </fieldset>
+        </div>
+      </section>
+      <section id="coffee" class="coffee">
+        <img
+          src="pour.webp"
+          width="1000"
+          height="1500"
+          alt="A barista finishing a cup with steamed milk"
+          loading="lazy"
+        />
+        <div>
+          <small>Behind the bar</small>
+          <h2>How do you<br /><em>take it?</em></h2>
+          <p>
+            For a stronger coffee with milk, ask for a flat white. For a longer cup to take on a walk,
+            try the filter coffee.
+          </p>
+          <p>
+            Tell the barista what you like about your usual order. A little less milk can make more
+            difference than an extra shot.
+          </p>
+          <a href="#menu">Read the coffee list ↑</a>
+        </div>
+      </section>
+      <section id="visit" class="visit">
+        <div>
+          <small>Kelowna, British Columbia</small>
+          <h2>Come <em>in.</em></h2>
+          <details open>
+            <summary>Staying for breakfast?</summary>
+            <p>
+              Order at the counter, then take a seat. The tables by the window catch the morning light.
+            </p>
+          </details>
+          <details>
+            <summary>Taking it with you?</summary>
+            <p>
+              Let the barista know before you order. A butter croissant travels well, even on a long
+              walk.
+            </p>
+          </details>
+          <details>
+            <summary>Bringing your own cup?</summary>
+            <p>Hand it over at the counter when you order so the barista can check the size.</p>
+          </details>
+        </div>
+        <img
+          src="room.webp"
+          width="1100"
+          height="1375"
+          alt="A quiet corner of the coffee house in warm light"
+          loading="lazy"
+        />
+      </section>
+    </main>
+    <footer>
+      <img class="logo" src="logo.svg" alt="Stillwater Coffee House" /><span>Kelowna, BC</span
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

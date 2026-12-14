@@ -1,0 +1,43 @@
+import { useState } from 'react';
+
+export const clientSites: Record<string, { name: string; folder: string }> = {
+  'cafe-upgrade': { name: 'Stillwater Coffee House', folder: 'stillwater' },
+  'plumbing-service': { name: 'Bendwell Plumbing', folder: 'bendwell' },
+};
+
+export function ClientFrame({ id, standalone = false }: { id: string; standalone?: boolean }) {
+  const [phone, setPhone] = useState(false);
+  const site = clientSites[id];
+  const frame = (
+    <iframe
+      className={standalone ? 'full-sample' : 'live-sample'}
+      title={site.name + ' interactive homepage'}
+      src={'/samples/' + site.folder + '/index.html'}
+      sandbox="allow-same-origin"
+      referrerPolicy="no-referrer"
+    />
+  );
+  if (standalone)
+    return (
+      <>
+        <title>{site.name}</title>
+        <meta name="robots" content="noindex,nofollow" />
+        {frame}
+      </>
+    );
+  return (
+    <figure className="client-window">
+      <div className="browser-bar">
+        <span className="mono">{site.name}</span>
+        <button type="button" className="mono" aria-pressed={phone} onClick={() => setPhone(!phone)}>
+          Phone view
+        </button>
+      </div>
+      <div className={phone ? 'browser-content phone-size' : 'browser-content'}>{frame}</div>
+      <figcaption>
+        The name, logo and images have been changed, using stock photography, to protect the client's
+        identity.
+      </figcaption>
+    </figure>
+  );
+}

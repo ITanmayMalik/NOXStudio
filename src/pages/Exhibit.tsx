@@ -115,30 +115,6 @@ function Layers() {
     </div>
   );
 }
-function Coffee() {
-  return (
-    <div className="coffee-kit">
-      <div>
-        <Mark kind="coffee" />
-        <i>
-          Coffee &amp;
-          <br />
-          Bakehouse
-        </i>
-        <span>Kelowna · BC</span>
-      </div>
-      <Print kind="coffee" />
-      <div>
-        <span>Menu / Coffee</span>
-        <b>At the counter</b>
-        {['Espresso', 'Flat white', 'Iced latte'].map((item) => (
-          <p key={item}>{item}</p>
-        ))}
-        <span>Here &nbsp; / &nbsp; To go</span>
-      </div>
-    </div>
-  );
-}
 function Scoops() {
   const list = [
     ['Blackberry ripple', '#b79af8'],
@@ -299,29 +275,6 @@ function Events() {
     </div>
   );
 }
-function Plumbing() {
-  return (
-    <div className="pipe-kit">
-      <div>
-        <Print kind="pipe" />
-        <strong>What needs fixing?</strong>
-      </div>
-      <div>
-        <Mark kind="pipe" />
-        Nashville Plumbing
-      </div>
-      <div>
-        <span>Visit request / Repairs</span>
-        <b>Before the visit</b>
-        <ul>
-          <li>Room or fixture</li>
-          <li>What you noticed</li>
-          <li>When it started</li>
-        </ul>
-      </div>
-    </div>
-  );
-}
 function Launch() {
   return (
     <div className="launch-kit">
@@ -350,14 +303,12 @@ const displays: Record<string, [string, React.ComponentType]> = {
   'brand-identity': ['Identity system and launch posts', Identity],
   'la-clothing-brand': ['Campaign poster and singlet', Track],
   'clothingsite-toronto': ['Shopping app / Layer selector', Layers],
-  'cafe-upgrade': ['Café mark and menu', Coffee],
   'vancouver-ice-cream': ['Ordering app / Flavour picker', Scoops],
   'artisan-bakery': ['Bakery identity and pickup list', Bread],
   'photography-portfolio': ['Gallery app / Illustrated studies', Proofs],
   'catering-service-edmonton': ['Catering menu planner', Cater],
   'website-redesign': ['IT service finder', Technology],
   'event-hosting': ['Booking page and hosting diagram', Events],
-  'plumbing-service': ['Service call checklist', Plumbing],
   'startup-marketing': ['Launch identity and message guide', Launch],
 };
 export default function Exhibit({ id }: { id: string }) {

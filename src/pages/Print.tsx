@@ -7,37 +7,6 @@ export default function Print({ kind }: { kind: string }) {
     Array.from({ length: count }, (_, i) => <g key={i}>{draw(i)}</g>);
   function artwork() {
     switch (kind) {
-      case 'coffee':
-        return (
-          <>
-            <path fill={spot} d="M0 0H600V570H0z" />
-            <path d="M0 465L600 358V680H0Z" />
-            <ellipse cx="298" cy="491" rx="260" ry="82" fill={paper} />
-            <ellipse cx="298" cy="484" rx="191" ry="54" />
-            <ellipse cx="455" cy="346" rx="85" ry="76" fill="none" stroke={paper} strokeWidth="32" />
-            <path d="M92 256H467Q465 487 281 497Q92 494 92 256" fill={paper} />
-            <ellipse cx="279" cy="255" rx="187" ry="72" fill={paper} />
-            <ellipse cx="279" cy="254" rx="165" ry="57" />
-            <path
-              d="M154 253Q231 194 366 232Q286 280 242 237Q200 259 341 270Q225 310 154 253"
-              fill={paper}
-            />
-            {repeat(3, (i) => (
-              <path
-                transform={'translate(' + i * 60 + ' 0)'}
-                d="M205 159Q157 119 194 80L228 46Q189 105 226 124Z"
-              />
-            ))}
-            {repeat(9, (i) => (
-              <path
-                transform={'translate(' + i * 35 + ' 0)'}
-                d="M14 655l62 -58"
-                stroke={spot}
-                strokeWidth="5"
-              />
-            ))}
-          </>
-        );
       case 'track':
         return (
           <>
@@ -129,42 +98,6 @@ export default function Print({ kind }: { kind: string }) {
             ))}
           </>
         );
-      case 'pipe':
-        return (
-          <>
-            <g transform="rotate(28 300 340)">
-              <path d="M214 420V89H118V38H352V221H284V420Z" fill={paper} stroke={ink} strokeWidth="12" />
-              {repeat(7, (i) => (
-                <path d={'M201 ' + (219 + 23 * i) + 'h98'} stroke={ink} strokeWidth="10" />
-              ))}
-              <path
-                d="M150 107h74M150 120h74M65 206h145v49H65Z"
-                fill={ink}
-                stroke={ink}
-                strokeWidth="10"
-              />
-              <path
-                d="M83 252H319V397L254 430L235 623H133L156 412L106 381Z"
-                fill="#ffbe44"
-                stroke={ink}
-                strokeWidth="12"
-              />
-              <path d="M140 315H329" stroke={ink} strokeWidth="73" />
-              {repeat(13, (i) => (
-                <path d={'M' + (143 + i * 14) + ' 288v53'} stroke={paper} strokeWidth="6" />
-              ))}
-              <circle cx="185" cy="581" r="19" fill={ink} />
-              <path
-                d="M403 180Q280 350 359 389T483 339Q494 314 403 180"
-                fill={spot}
-                stroke={ink}
-                strokeWidth="12"
-              />
-              <path d="M369 317Q356 353 394 365" stroke={paper} strokeWidth="12" fill="none" />
-            </g>
-          </>
-        );
-
       case 'network':
         return (
           <>
