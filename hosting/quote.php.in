@@ -1,0 +1,78 @@
+<?php
+// Hostinger Web Hosting adapter for the JSON form served by Express elsewhere.
+declare(strict_types=1);
+ini_set('display_errors', '0');
+header('Cache-Control: no-store');
+header('Content-Type: application/json; charset=utf-8');
+
+function finish(int $code): never {
+    http_response_code($code);
+    echo json_encode(['success' => $code === 200]);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    finish(405);
+}
+if (($_SERVER['HTTP_ORIGIN'] ?? '') !== 'https://www.noxstdio.com'
+    || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin') !== 'same-origin') {
+    finish(403);
+}
+if (strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0])) !== 'application/json'
+    || !empty($_SERVER['HTTP_CONTENT_ENCODING'])) {
+    finish(415);
+}
+
+// Keep bounded counters outside the document root. Store no enquiry fields or raw addresses.
+function checkLimit(): void {
+    $file = sys_get_temp_dir() . '/nox-quotes-' . hash('sha256', __DIR__);
+    $oldMask = umask(0077);
+    $fp = fopen($file, 'c+');
+    umask($oldMask);
+    if (!$fp || !flock($fp, LOCK_EX)) finish(503);
+    $now = time();
+    $counts = json_decode(stream_get_contents($fp), true) ?? [];
+    foreach ($counts as $key => $entry) {
+        if ($entry['expires'] <= $now) unset($counts[$key]);
+    }
+    $key = hash('sha256', $_SERVER['REMOTE_ADDR']);
+    if (!isset($counts[$key]) && count($counts) >= 10000) finish(429);
+    $counts[$key] ??= ['expires' => $now + 900, 'used' => 0];
+    if ($counts[$key]['used'] >= 5) {
+        header('Retry-After: ' . ($counts[$key]['expires'] - $now));
+        finish(429);
+    }
+    $counts[$key]['used']++;
+    $json = json_encode($counts);
+    rewind($fp);
+    if (!ftruncate($fp, 0) || fwrite($fp, $json) !== strlen($json) || !fflush($fp)) finish(503);
+    fclose($fp);
+}
+checkLimit();
+$raw = file_get_contents('php://input', false, null, 0, 16385);
+if ($raw === false || strlen($raw) > 16384) finish(413);
+$data = json_decode($raw, true, 4);
+if (!is_array($data) || count($data) !== 5 || ($data['website'] ?? null) !== '') finish(400);
+$categories = __CATEGORIES__;
+if (!in_array($data['category'] ?? null, $categories, true)) finish(400);
+foreach (['name' => 100, 'email' => 254, 'message' => 3000] as $field => $limit) {
+    $value = $data[$field] ?? null;
+    if (!is_string($value) || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', $value)
+        || preg_match_all('/./us', $value) > $limit) finish(400);
+    if ($field !== 'message' && preg_match('/[<>\r\n]/', $value)) finish(400);
+    $data[$field] = trim($value);
+}
+if (preg_match_all('/./us', $data['name']) < 2 || preg_match_all('/./us', $data['message']) < 10
+    || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) finish(400);
+
+$body = "Name: {$data['name']}\r\nEmail: {$data['email']}\r\nProject: {$data['category']}\r\n\r\n{$data['message']}";
+$headers = [
+    'From' => 'info@noxstdio.com',
+    'MIME-Version' => '1.0',
+    'Content-Type' => 'text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding' => 'base64',
+];
+$accepted = function_exists('mail') && mail('info@noxstdio.com', 'New NOX Studio quote request',
+    chunk_split(base64_encode($body)), $headers);
+finish($accepted ? 200 : 503);

@@ -42,7 +42,7 @@ export default function Privacy() {
               <h2>03. Site security</h2>
               <p>
                 The server uses your IP address to limit requests and checks for automated submissions.
-                Request counters are held in memory for up to 15 minutes. Hosting providers may also
+                Request counters expire after 15 minutes. Hosting providers may also
                 process IP addresses and request logs to operate and protect the site.
               </p>
             </div>

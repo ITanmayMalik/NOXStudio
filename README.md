@@ -13,3 +13,7 @@ Run npm start behind a TLS reverse proxy. Express listens on 127.0.0.1 by defaul
 Supply SMTP_HOST, SMTP_USER, SMTP_PASSWORD and SMTP_PORT (465 for TLS or 587 for STARTTLS) through the server's secret settings. Never use a VITE_ prefix or commit credentials. The sender must be authorised to send from info@noxstdio.com. Test a quote and verify delivery there. Unconfigured delivery returns 503 and the page offers direct email. No automated reply goes to the visitor.
 
 Run npm test for the offline form checks. Rate limits are in memory per process. Use shared limits at the edge for multiple replicas. Check the hosting and mail providers' storage locations and retention practices against the privacy notice before publishing.
+
+## Hostinger Web Hosting
+
+The existing noxstdio.com domain runs PHP 8.3. On Node 22.18+ run npm run build and then node hosting/prepare.mjs. Upload the generated .hostinger/studio-* directory to public_html with its name intact. Check the release before replacing the root .htaccess with .hostinger/active.htaccess. Keep a copy of the previous rules for rollback. Change the active rules last. The PHP endpoint uses the local mail service with a fixed sender and recipient. Confirm receipt in the studio inbox before relying on delivery. The Express deployment above still uses SMTP.
