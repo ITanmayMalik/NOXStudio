@@ -34,7 +34,7 @@ export default function Portfolio() {
           <h2 className="sr" aria-live="polite">
             {projects.length} projects
           </h2>
-          <div className="collection">
+          <div className={filter === 'All' ? 'collection all-work' : 'collection'}>
             {projects.map((item, i) => (
               <WorkCard key={item.id} item={item} eager={i === 0} />
             ))}

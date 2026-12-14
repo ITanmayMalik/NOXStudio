@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 export const pages = [
@@ -11,6 +11,7 @@ export const pages = [
 ];
 
 export default function Navigation() {
+  const isContact = useLocation().pathname === '/contact';
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
@@ -49,15 +50,19 @@ export default function Navigation() {
           {open ? <X /> : <Menu />}
         </button>
         <nav className={'mono main-nav' + (open ? ' open' : '')} id="primary" aria-label="Main">
-          {pages.map(([name, to]) => (
-            <NavLink key={to} to={to} onClick={() => setOpen(false)}>
-              {name}
-            </NavLink>
-          ))}
+          {pages
+            .filter(([, path]) => path !== '/contact')
+            .map(([name, to]) => (
+              <NavLink key={to} to={to} onClick={() => setOpen(false)}>
+                {name}
+              </NavLink>
+            ))}
         </nav>
-        <Link to="/contact" className="btn quote" onClick={() => setOpen(false)}>
-          Get a quote <ArrowUpRight size={18} />
-        </Link>
+        {!isContact && (
+          <Link to="/contact" className="btn quote" onClick={() => setOpen(false)}>
+            Get a quote <ArrowUpRight size={18} />
+          </Link>
+        )}
       </div>
     </header>
   );

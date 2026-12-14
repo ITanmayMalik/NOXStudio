@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDownRight } from 'lucide-react';
+import { ArrowRight, ArrowLeft, ArrowDownRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { StudioMark, WorkCard } from '../components/Layout';
@@ -55,20 +55,19 @@ export default function Home() {
             <i /> Taking new projects
           </p>
           <h1 className="pattern">
-            Brands &amp;
-            <br /> websites
-            <br /> that work<span aria-hidden="true">.</span>
+            Alberta
+            <br />
+            branding &amp;
+            <br />
+            web design<span aria-hidden="true">.</span>
           </h1>
           <p className="lead">
-            We design brand identities and build fast websites for small businesses and startups in
-            Alberta.
+            We design brands and build websites for small businesses and startups in Edmonton and
+            Calgary.
           </p>
           <div className="actions">
-            <Link to="/portfolio" className="btn">
+            <Link to="/portfolio" className="text-link">
               See the work <ArrowDownRight size={19} />
-            </Link>
-            <Link to="/services" className="text-link">
-              Our services <ArrowUpRight size={16} />
             </Link>
           </div>
         </div>

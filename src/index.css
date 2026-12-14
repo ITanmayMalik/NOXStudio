@@ -18,11 +18,15 @@
   --line: #d9d6cf;
   --ember: #ff5a36;
   --rule: 1px solid #1111113d;
-  --grid: linear-gradient(to right, #1111110f 1px, transparent 1px) 0 0 / calc(100% / 12) 100%;
+  --label: 12px;
+  --body: clamp(16px, 1.25vw, 18px);
+  --sub: clamp(20px, 1.75vw, 28px);
+  --section: clamp(26px, 3.3vw, 54px);
+  --display: clamp(40px, 6.15vw, 98px);
   --space: clamp(44px, 5.3vw, 90px);
   --mono: 'JetBrains Mono', monospace;
   font:
-    450 17px/1.5 'Inter Tight',
+    450 var(--body)/1.5 'Inter Tight',
     Arial,
     sans-serif;
   color: var(--ink);
@@ -106,7 +110,7 @@ header:focus,
   margin-inline: auto;
 }
 main {
-  background: var(--grid);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='1'%3E%3Cpath stroke='%231111110f' d='M.5 0v1'/%3E%3C/svg%3E");
   background-size: min(7.4166667%, 118.3333px) 100%;
   background-position: max(5.5vw, calc((100vw - 1420px) / 2)) top;
 }
@@ -128,23 +132,23 @@ h3,
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(42px, 5.65vw, 90px);
+  font-size: var(--display);
   line-height: 0.91;
   letter-spacing: -0.034em;
   font-weight: 885;
 }
 h2 {
-  font-size: clamp(32px, 3.4vw, 56px);
+  font-size: var(--section);
 }
 h3,
 .story h2 {
-  font-size: clamp(22px, 2vw, 32px);
+  font-size: var(--sub);
 }
 .mono,
 .btn,
 .text-link,
 label {
-  font: 600 12px/1.5 var(--mono);
+  font: 600 var(--label)/1.5 var(--mono);
   letter-spacing: 0.065em;
   text-transform: uppercase;
 }
@@ -282,7 +286,7 @@ footer a:not(.btn):hover {
 .hero h1,
 .contact h1 {
   margin-block: clamp(24px, 2.1vw, 36px);
-  font-size: clamp(42px, 7.2vw, 115px);
+
   line-height: 0.91;
 }
 .hero h1 span,
@@ -291,7 +295,7 @@ footer a:not(.btn):hover {
 }
 .lead,
 .intro > p:not(.mono) {
-  font-size: clamp(18px, 1.43vw, 23px);
+  font-size: var(--sub);
   line-height: 1.45;
   letter-spacing: -0.014em;
   max-width: 42ch;
@@ -323,9 +327,7 @@ footer a:not(.btn):hover {
   right: calc(-1 * var(--gap));
   height: var(--cut);
   pointer-events: none;
-  background:
-    linear-gradient(currentColor 0 0) left/2px 100% no-repeat,
-    linear-gradient(currentColor 0 0) right/2px 100% no-repeat;
+  border-inline: 2px solid;
 }
 .crop:before {
   top: calc(-1 * var(--gap));
@@ -380,9 +382,6 @@ footer a:not(.btn):hover {
 .proof span {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, transparent calc(50% - 0.5px), #ffffff27 0 calc(50% + 0.5px), transparent 0),
-    linear-gradient(transparent calc(50% - 0.5px), #ffffff27 0 calc(50% + 0.5px), transparent 0);
 }
 .proof span:before,
 .proof span:after {
@@ -409,8 +408,8 @@ figcaption .mono {
   margin-inline: 6px;
 }
 figcaption button {
-  min-width: 42px;
-  min-height: 42px;
+  min-width: 44px;
+  min-height: 44px;
   border: 1px solid;
 }
 figcaption button:focus-visible,
@@ -473,7 +472,7 @@ figcaption button:hover,
   gap: 4px;
 }
 .row h3 {
-  font-size: clamp(24px, 2.7vw, 44px);
+  font-size: var(--section);
 }
 .row svg {
   justify-self: end;
@@ -533,7 +532,7 @@ figcaption button:hover,
   max-width: 38ch;
 }
 .service strong {
-  font-size: 1.3rem;
+  font-size: var(--sub);
 }
 .service ul {
   padding: 0;
@@ -589,7 +588,7 @@ figcaption button:hover,
 .next {
   display: flex;
   align-items: center;
-  font-size: clamp(22px, 2.4vw, 36px);
+  font-size: var(--sub);
   gap: 24px;
   margin-top: 36px;
   padding-top: 32px;
@@ -602,7 +601,6 @@ figcaption button:hover,
   align-items: start;
 }
 .contact h1 {
-  font-size: min(7vw, 108px);
   margin: 48px 0;
 }
 .contact .crop {
@@ -612,7 +610,7 @@ figcaption button:hover,
 .email {
   display: inline-block;
   margin-top: 36px;
-  font-size: 22px;
+  font-size: var(--sub);
   text-decoration: underline;
   text-underline-offset: 5px;
 }
@@ -668,12 +666,12 @@ label:not(:first-child),
 }
 .legal h2,
 .legal h3 {
-  font-size: clamp(20px, 1.8vw, 28px);
+  font-size: var(--sub);
   letter-spacing: -0.025em;
   line-height: 1.1;
 }
 .legal h3 {
-  font: 600 14px/1.4 var(--mono);
+  font: 600 var(--label)/1.4 var(--mono);
 }
 .legal p,
 .legal ul {
@@ -746,17 +744,8 @@ footer {
   .contact > div:first-child {
     padding-right: 18px;
   }
-  .hero h1 {
-    font-size: 7vw;
-  }
-  .contact h1 {
-    font-size: 6vw;
-  }
   .service {
     grid-template-columns: 4fr 4fr 3fr;
-  }
-  .service h2 {
-    font-size: 30px;
   }
   .steps {
     grid-template-columns: 1fr 1fr;
@@ -802,9 +791,6 @@ footer {
     display: grid;
     gap: 0;
   }
-  .main-nav a {
-    font-size: 16px;
-  }
   .quote {
     margin-left: auto;
   }
@@ -839,7 +825,7 @@ footer {
 }
 @media (max-width: 760px) {
   :root {
-    font-size: 16px;
+    --display: min(11.2vw, 68px);
   }
   .bar {
     height: 76px;
@@ -856,15 +842,10 @@ footer {
   }
   .hero h1,
   .contact h1 {
-    font-size: min(13vw, 80px);
     margin-block: 26px;
-  }
-  .contact h1 {
-    font-size: 11.7vw;
   }
   .lead,
   .intro > p:not(.mono) {
-    font-size: 18px;
     max-width: 41ch;
   }
   .showcase,
@@ -885,12 +866,12 @@ footer {
     margin: 0;
   }
   figcaption {
-    gap: 6px;
+    gap: 8px;
     margin-top: 16px;
   }
   figcaption button {
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 44px;
+    min-height: 44px;
   }
   .selected,
   .collection,
@@ -947,7 +928,7 @@ footer {
     padding: 12px;
   }
   .facts {
-    gap: 6px;
+    gap: 8px;
     flex-direction: column;
     align-items: start;
   }
@@ -1000,7 +981,6 @@ footer {
   .base,
   .filters button,
   figcaption .mono {
-    font-size: 11px;
     letter-spacing: 0.035em;
   }
   .btn,
@@ -1011,9 +991,6 @@ footer {
   .actions {
     gap: 18px;
   }
-  .section-head h2 {
-    font-size: clamp(22px, 6.2vw, 31px);
-  }
   .section-head .text-link {
     gap: 5px;
   }
@@ -1021,18 +998,11 @@ footer {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .intro h1,
-  .case h1 {
-    font-size: 11.2vw;
-  }
   .intro h1 {
     margin-left: 6px;
   }
   .form-box {
     padding: 20px 16px;
-  }
-  .email {
-    font-size: 20px;
   }
   .base {
     gap: 10px;
@@ -1047,5 +1017,59 @@ footer {
   }
   .thumb img {
     transform: none !important;
+  }
+}
+
+.foot-nav nav a,
+.base a,
+.email,
+.filters button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.toggle {
+  margin-left: 14px;
+}
+.toggle ~ .quote {
+  margin-left: auto;
+}
+.form-box [aria-invalid='true'] {
+  border-color: #882e1b;
+}
+.form-box [aria-live] {
+  color: #882e1b;
+}
+.hero-text h1 {
+  max-width: 100%;
+}
+.lead {
+  max-width: 37ch;
+}
+.section-head .text-link {
+  flex: none;
+}
+.main-nav a {
+  min-height: 44px;
+}
+@media (min-width: 901px) {
+  .toggle ~ .quote {
+    margin: 0;
+  }
+}
+@media (min-width: 761px) {
+  .all-work {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .all-work .work-card {
+    grid-column: span 5;
+  }
+  .all-work .work-card:nth-child(4n + 1),
+  .all-work .work-card:nth-child(4n) {
+    grid-column: span 7;
+  }
+  .all-work .work-card:last-child {
+    grid-column: span 8;
   }
 }
