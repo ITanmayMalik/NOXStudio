@@ -1,49 +1,13 @@
 # NOX Studio
 
-> **NOX Studio** and **NOX Afterhours** are trade names of **NOX Projects**.
+NOX Studio designs brand identities and builds websites for small businesses and startups. Based in Calgary and Edmonton, Alberta, Canada, the studio works with clients locally and worldwide.
 
-NOX Studio is a premium branding and web design studio located in Calgary and Edmonton, Alberta, Canada, serving clients globally. We build clear, high-performance visual systems and websites for businesses of all sizes, from local cafes to high-growth tech startups.
+Our parent company is [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is at noxarchive.ca.
 
-## Trade Names & Entities
-- **Parent Company:** NOX Projects
-- **Primary Trade:** NOX Studio
-  Focuses on structured, precision-first branding and website development. We design digital foundations that help businesses connect with their audiences honestly and efficiently.
-- **Secondary Trade:** NOX Afterhours
-  Focuses on specialized creative projects, experimental design, and out-of-hours creative endeavors managed by NOX Projects. It's an arena for creative strategies that don't fit the traditional agency mold.
+## Studio
 
-## Our Philosophy
-We approach our work with a structured mindset:
-1. **Precision First:** We skip the design fluff and get straight to building visual systems that actually work.
-2. **Focus:** We focus on what matters to your brand and cut out the rest, ensuring clarity across every touchpoint.
-3. **Direct Communication:** We give you what you need, not what you want to hear.
-4. **Professional Craft:** We treat our work like a trade. We show up, we execute at a high level, and we deliver on our promises.
-
-## Services Overview
-
-### 01. Branding
-**Outcome:** Establishing a visual voice that commands attention.
-We distill your business into a clear visual system. Deliverables include primary and secondary logos, a type system, color architecture, and brand guidelines. We build actual assets you can use, completed in 1-2 weeks.
-
-### 02. Website Developing
-**Outcome:** Websites that actually work and convert.
-We build custom UI/UX, responsive layouts, and CMS integrations focused on speed and SEO. No messy template builds—just fast, robust systems that look immaculate and convert leads efficiently. Turnaround is typically 1-2 weeks.
-
-### 03. Graphic Design
-**Outcome:** Content that people actually want to look at.
-We offer monthly creative retainers covering social content, print design, and Content strategies to keep your brand active and sharp.
-
-### 04. Managed Hosting
-**Outcome:** Infrastructure that stays live and fast.
-Ultra-fast web hosting, security monitoring, weekly backups, and direct support. We handle the technical heavy lifting, guaranteeing your digital presence stays live with zero downtime.
-
-## Contact & Links
-- **Email:** info@noxstdio.com
-- **Locations:** Calgary & Edmonton, AB / Canada
-- **Status:** Accepting new projects.
-- **Links:**
-  - [Website Front](https://noxstdio.com)
-  - [Detailed Markdown Mirror](/llms-full.txt)
-  - [About The Studio](/about)
-  - [Services Breakdown](/services)
-  - [Selected Works Portfolio](/portfolio)
-  - [Contact Form](/contact)
+- [About](https://www.noxstdio.com/about)
+- [Services and rates](https://www.noxstdio.com/services) — branding, websites, graphic design and managed hosting.
+- [Work](https://www.noxstdio.com/portfolio) — project briefs, designs and outcomes.
+- [Get a quote](https://www.noxstdio.com/contact) — email info@noxstdio.com. We reply within 72 hours.
+- [Detailed studio and project information](https://www.noxstdio.com/llms-full.txt)

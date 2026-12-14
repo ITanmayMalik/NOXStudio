@@ -1,30 +1,7 @@
 # NOX Studio
 
-This is the codebase for NOX Studio (a trade name of NOX Projects) - a premier Alberta branding and web design studio.
+An Alberta design studio, part of [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is at noxarchive.ca.
 
-## Project Structure
+Install with `npm ci`. Run `npm run dev` for local development, `npm run lint` for TypeScript and `npm run build` to build the site. Preview the production build with `npm run preview` on Node 22.18+.
 
-- `src/`: React frontend code using Vite, Tailwind CSS, and Framer Motion.
-- `public/`: Static assets, optimizing images and providing LLM-readable markdown files.
-- `server.ts`: Express backend handling routing, Vite middleware in development, and static file serving in production.
-- `dist/`: Build output directory.
-
-## Development
-
-```bash
-npm install
-npm run dev
-```
-
-## Production Build
-
-```bash
-npm run build
-npm start
-```
-
-## Entities
-
-- **NOX Projects:** Parent Company
-- **NOX Studio:** Primary Trade (Branding & Web Design)
-- **NOX Afterhours:** Secondary Trade (Experimental Design)
+Vite builds the React app. The render step reads public/sitemap.xml and generates HTML for each page, including metadata and social previews. When adding projects, keep src/constants.ts, public/work, the sitemap and the two llms files in sync. Express serves the generated pages and handles Markdown requests.
