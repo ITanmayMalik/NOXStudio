@@ -37,6 +37,12 @@ async function startServer() {
   );
   app.use((req, res, next) => {
     res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+    if (req.path.endsWith('.xml')) {
+      res.set(
+        'Content-Security-Policy',
+        "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; object-src 'none'",
+      );
+    }
     const local =
       ['localhost', '127.0.0.1', '[::1]'].includes(req.hostname) &&
       ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress || '') &&
