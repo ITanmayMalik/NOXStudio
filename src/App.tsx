@@ -14,13 +14,15 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const AcceptableUse = lazy(() => import('./pages/AcceptableUse'));
 const CookieNotice = lazy(() => import('./pages/CookieNotice'));
 
-const legal = { Terms, Privacy, AcceptableUse, CookieNotice };
+const Landing = lazy(() => import('./pages/Landing'));
+const deferred = { Terms, Privacy, AcceptableUse, CookieNotice, Landing };
 export default function App({
-  policies = legal,
-}: { policies?: Record<keyof typeof legal, React.ComponentType> } = {}) {
-  const { Terms, Privacy, AcceptableUse, CookieNotice } = policies;
+  deferredPages = deferred,
+}: { deferredPages?: Record<keyof typeof deferred, React.ComponentType> } = {}) {
+  const { Terms, Privacy, AcceptableUse, CookieNotice, Landing } = deferredPages;
   const { pathname, hash } = useLocation();
   const previous = useRef(pathname);
+  const preview = /^\/portfolio\/[^/]+\/preview\/?$/.test(pathname);
   useEffect(() => {
     const target = document.getElementById(hash.slice(1));
     if (target) {
@@ -34,7 +36,7 @@ export default function App({
   }, [pathname, hash]);
   return (
     <>
-      <Navigation />
+      {!preview && <Navigation />}
       <main id="main" tabIndex={-1}>
         <Suspense
           fallback={
@@ -46,6 +48,7 @@ export default function App({
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/portfolio/:id/preview" element={<Landing />} />
             <Route path="/portfolio/:id" element={<ProjectDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
@@ -58,7 +61,7 @@ export default function App({
           </Routes>
         </Suspense>
       </main>
-      <Footer />
+      {!preview && <Footer />}
     </>
   );
 }

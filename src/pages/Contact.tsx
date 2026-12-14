@@ -1,7 +1,6 @@
 import { issue, limits, type Field } from '../quote';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import { services } from './Services';
 import SEO from '../components/SEO';
 
@@ -62,21 +61,20 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Contact Us for a Design Quote"
+        title="Request a Design Quote"
         description="Tell NOX Studio about your branding, website, graphic design or hosting project. Get a quote or email info@noxstdio.com. We reply within 72 hours."
       />
       <section className="wrap contact">
         <div>
-          <p className="mono">Contact / Alberta, Canada</p>
           <h1 className="pattern">
-            <span className="crop">Contact us</span>
+            <span className="crop">Get a quote</span>
           </h1>
           <p className="lead">
-            Contact us for a quote on your brand, website, graphics or hosting. We’ll reply within 72
-            hours to talk through the scope, timing and budget.
+            Tell us what you need and when you need it. Include a budget if you have one. We’ll reply
+            within 72 hours to discuss the project.
           </p>
           <a href="mailto:info@noxstdio.com" className="email">
-            info@noxstdio.com <ArrowUpRight size={20} />
+            info@noxstdio.com
           </a>
         </div>
         <div className="form-box">
@@ -88,7 +86,7 @@ export default function Contact() {
                 node?.focus();
               }}
             >
-              <h2>Got it.</h2>
+              <h2>Quote request sent</h2>
               <p>We’ll reply within 72 hours.</p>
               <button className="btn" onClick={() => set('idle')}>
                 Send another enquiry
@@ -143,11 +141,11 @@ export default function Contact() {
                 </p>
               )}
               <p className="notice">
-                We’ll use these details to respond to your request. Please leave out passwords and
-                payment details. <Link to="/privacy">Privacy policy</Link>
+                We’ll use your details to reply. Leave out passwords and payment details.{' '}
+                <Link to="/privacy">Privacy policy</Link>
               </p>
-              <button type="submit" className="btn" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending…' : 'Request a quote'} <ArrowUpRight size={18} />
+              <button type="submit" className="btn quote" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Request a quote'}
               </button>
             </form>
           )}

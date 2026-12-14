@@ -9,7 +9,7 @@ export default function Privacy() {
         title="Privacy Policy"
         description="What the NOX Studio quote form collects, how we use your information and how to reach us about privacy."
       />
-      <Intro label="// Privacy & Compliance" title="Privacy Policy">
+      <Intro title="Privacy Policy">
         <p className="mono">Last updated December 14, 2026 · Calgary, Alberta</p>
       </Intro>
       <div className="paper">
@@ -74,10 +74,9 @@ export default function Privacy() {
           </div>
           <div>
             <div>
-              <h3>// Privacy Contact</h3>
+              <h3>Privacy Contact</h3>
               <p>
-                To request access, submit data queries, or contact the person responsible for privacy,
-                please correspond with:
+                For questions about your information or to request access, write to our privacy contact.
               </p>
               <div>
                 <p>The NOX Projects dba NOX. Studio</p>
@@ -92,8 +91,7 @@ export default function Privacy() {
         {/* Footer Callout */}
         <section className="wrap legal-end mono">
           <p>
-            DIRECT ALL DATA PROTECTION ENQUIRIES TO{' '}
-            <a href="mailto:info@noxstdio.com">INFO@NOXSTDIO.COM</a>
+            Email privacy questions to <a href="mailto:info@noxstdio.com">info@noxstdio.com</a>
           </p>
         </section>
       </div>

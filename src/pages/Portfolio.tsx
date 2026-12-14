@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import { ProjectNote, ProjectScreen } from '../components/ProjectScreen';
 import { FEATURED_COUNT, PROJECTS } from '../constants';
@@ -19,7 +18,7 @@ export default function Portfolio() {
     <>
       <SEO
         title="Design Portfolio | Alberta Branding, Web & Apps"
-        description="Browse my design portfolio, from a Kelowna café to a Vancouver ice cream shop. See the brief, the work and the desktop and phone screens."
+        description="Browse my design portfolio, from a Kelowna café to a Vancouver ice cream shop. View the original NOX projects and explore the client page redesigns."
       />
       <div className="wrap portfolio">
         <div className="portfolio-heading">
@@ -43,7 +42,7 @@ export default function Portfolio() {
         </p>
         <section aria-label={filter === 'All' ? 'Featured case studies' : filter}>
           {projects.slice(0, limit).map((p, i) => (
-            <article className="case-preview" key={p.id}>
+            <article className={p.site ? 'case-preview own' : 'case-preview'} key={p.id}>
               <ProjectScreen project={p} eager={i === 0} />
               <div className="case-summary">
                 <p className="mono">
@@ -60,11 +59,9 @@ export default function Portfolio() {
                 <Link
                   to={'/portfolio/' + p.id}
                   className="read-study"
-                  aria-label={'Read case study — ' + p.title}
+                  aria-label={'Read case study for ' + p.title}
                 >
-                  <span className="text-link">
-                    Read case study <ArrowUpRight size={18} />
-                  </span>
+                  <span className="text-link">Read case study</span>
                 </Link>
               </div>
             </article>
@@ -80,7 +77,6 @@ export default function Portfolio() {
                 <span className="mono">{p.displayId}</span>
                 <h3>{p.title}</h3>
                 <p>{p.category}</p>
-                <ArrowUpRight />
               </Link>
             ))}
           </div>

@@ -9,7 +9,7 @@ export default function CookieNotice() {
         title="Cookie Notice"
         description="How the NOX Studio website uses browser storage, technical information and external links."
       />
-      <Intro label="// Cookie Usage" title="Cookie Notice">
+      <Intro title="Cookie Notice">
         <p className="mono">Last updated December 14, 2026 · Calgary, Alberta</p>
       </Intro>
       <div className="paper">
@@ -32,17 +32,18 @@ export default function CookieNotice() {
             <div>
               <h2>02. Browsing and forms</h2>
               <p>
-                Portfolio filters and form entries live in the open page. We do not store them in local
-                storage. Your browser may offer autofill or cache files such as fonts and images. You can
-                manage those features in your browser settings.
+                Your portfolio filters and form entries stay in the open page. We do not store them in
+                local storage. Your browser may offer autofill or cache files such as fonts and images.
+                You can manage those features in your browser settings.
               </p>
             </div>
             <div>
               <h2>03. Measurement and security</h2>
               <p>
                 The studio site does not run analytics tags, advertising pixels or session recording. The
-                server limits requests using IP addresses. See the privacy policy for more about security
-                and enquiry handling.
+                server limits requests using IP addresses. See the{' '}
+                <NavLink to="/privacy">privacy policy</NavLink> for more about security and enquiry
+                handling.
               </p>
             </div>
             <div>
@@ -55,11 +56,8 @@ export default function CookieNotice() {
           </div>
           <div>
             <div>
-              <h3>// Contact Information</h3>
-              <p>
-                For technical inquiries regarding cookie preferences, site access, or data settings,
-                please correspond with:
-              </p>
+              <h3>Contact Information</h3>
+              <p>Write to us about cookies, site access or data settings.</p>
               <div>
                 <p>The NOX Projects Technical Administration</p>
                 <p>Calgary, Alberta, Canada</p>
@@ -72,8 +70,7 @@ export default function CookieNotice() {
         {/* Footer Callout */}
         <section className="wrap legal-end mono">
           <p>
-            CONTACT US REGARDING DATA PREFERENCES AT{' '}
-            <a href="mailto:info@noxstdio.com">INFO@NOXSTDIO.COM</a>
+            Email your data preferences to <a href="mailto:info@noxstdio.com">info@noxstdio.com</a>
           </p>
         </section>
       </div>

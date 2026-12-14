@@ -1,5 +1,4 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { pages } from './Navigation';
 
 export const policies = [
@@ -15,18 +14,34 @@ export const family = [
 ];
 export default function Footer() {
   const { pathname } = useLocation();
+  const related: Record<string, [string, string, string]> = {
+    '/privacy': ['How does this site use cookies?', 'Cookie notice', '/cookie-notice'],
+    '/cookie-notice': ['What happens to my enquiry?', 'Privacy policy', '/privacy'],
+    '/terms': ['What can I host?', 'Acceptable use', '/acceptable-use'],
+    '/acceptable-use': ['Who manages hosting?', 'Hosting terms', '/terms'],
+  };
+  const policy = related[pathname];
   const showInvite = pathname !== '/contact' && !pathname.startsWith('/portfolio/');
   return (
     <footer>
       <div className="wrap">
         {showInvite && (
           <div className="foot-intro">
-            <h2>
-              Tell us what you’re building<span>.</span>
-            </h2>
-            <Link className="btn" to="/contact">
-              Start your project <ArrowUpRight size={18} />
-            </Link>
+            {policy ? (
+              <>
+                <h2>{policy[0]}</h2>
+                <Link className="btn" to={policy[2]}>
+                  {policy[1]}
+                </Link>
+              </>
+            ) : (
+              <>
+                <h2>Tell us about your project.</h2>
+                <Link className="btn" to="/contact">
+                  Get a quote
+                </Link>
+              </>
+            )}
           </div>
         )}
         <div className="foot-nav">
@@ -40,7 +55,7 @@ export default function Footer() {
           {[
             ['Studio', pages],
             ['Legal', policies],
-            ['Network', family],
+            ['Other sites', family],
           ].map(([label, items]: [string, string[][]]) => (
             <nav key={label} aria-label={'Footer ' + label}>
               <p className="mono">{label}</p>
@@ -51,7 +66,7 @@ export default function Footer() {
                   </Link>
                 ) : (
                   <a key={url} href={url}>
-                    {title} <ArrowUpRight size={14} />
+                    {title}
                   </a>
                 ),
               )}
@@ -63,7 +78,7 @@ export default function Footer() {
           <a href="https://www.instagram.com/noxstdio/">Instagram</a>
           <a href="https://linkedin.com/company/noxstdio/">LinkedIn</a>
           <a href="#top" id="back-to-top">
-            Back to top <ArrowUp size={15} />
+            Back to top
           </a>
         </div>
       </div>

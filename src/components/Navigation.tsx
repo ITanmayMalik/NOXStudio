@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 export const pages = [
   ['Home', '/'],
@@ -39,15 +38,15 @@ export default function Navigation() {
           </picture>
         </Link>
         <button
-          className="toggle"
+          className="toggle mono"
           type="button"
           ref={toggle}
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? 'Close menu' : 'Menu'}
           aria-controls="primary"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          {open ? <X /> : <Menu />}
+          {open ? 'Close' : 'Menu'}
         </button>
         <nav className={'mono main-nav' + (open ? ' open' : '')} id="primary" aria-label="Main">
           {pages
@@ -60,7 +59,7 @@ export default function Navigation() {
         </nav>
         {!isContact && (
           <Link to="/contact" className="btn quote" onClick={() => setOpen(false)}>
-            Get a quote <ArrowUpRight size={18} />
+            Get a quote
           </Link>
         )}
       </div>

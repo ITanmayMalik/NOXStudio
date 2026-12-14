@@ -1,42 +1,27 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowLeft, ArrowDownRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
-import { StudioMark, WorkCard } from '../components/Layout';
 import { PROJECTS } from '../constants';
-import { ServiceIndex, Process } from './Services';
+import { ProjectScreen } from '../components/ProjectScreen';
+import { ServiceIndex } from './Services';
+
+const owned = PROJECTS.filter((p) => p.site);
 
 function Showcase() {
   const [index, setIndex] = useState(0);
-  const slides = [
-    { name: 'Studio identity', to: '/about', art: <StudioMark /> },
-    ...['la-clothing-brand', 'cafe-upgrade'].map((id) => {
-      const item = PROJECTS.find((project) => project.id === id)!;
-      return {
-        name: item.title,
-        to: '/portfolio/' + id,
-        art: <img src={'/work/' + id + '-1600.webp'} width="1600" height="900" alt={item.alt} />,
-      };
-    }),
-  ];
-  const slide = slides[index];
+  const project = owned[index];
   return (
     <figure aria-label="Featured work" className="showcase">
-      <Link to={slide.to} className="crop feature" aria-label={'View ' + slide.name}>
-        {slide.art}
+      <Link to={'/portfolio/' + project.id} aria-label={'View ' + project.title}>
+        <ProjectScreen project={project} eager />
       </Link>
       <figcaption>
         <span className="mono" aria-live="polite" aria-atomic="true">
-          Fig. 0{index + 1} <span className="slash">/</span> {slide.name}
+          0{index + 1} / {project.title}
+          {project.id === 'nox-archive' ? ' demo' : ''}
         </span>
-        <button
-          aria-label="Previous feature"
-          onClick={() => setIndex((index + slides.length - 1) % slides.length)}
-        >
-          <ArrowLeft size={20} />
-        </button>
-        <button aria-label="Next feature" onClick={() => setIndex((index + 1) % slides.length)}>
-          <ArrowRight size={20} />
+        <button className="mono" onClick={() => setIndex((index + 1) % owned.length)}>
+          Next project
         </button>
       </figcaption>
     </figure>
@@ -47,47 +32,67 @@ export default function Home() {
     <>
       <SEO
         title="Alberta Branding & Web Design"
-        description="NOX Studio designs brand identities and builds fast websites for small businesses and startups in Alberta and beyond. Based in Calgary and Edmonton."
+        description="NOX Studio designs brand identities and builds fast websites for small businesses and startups. Based in Calgary and Edmonton, we work across Alberta and beyond."
       />
-      <section className="wrap hero">
+      <section className="wrap hero home-hero">
         <div className="hero-text">
-          <p className="mono status">
-            <i /> Taking new projects
-          </p>
           <h1 className="pattern">
             Alberta <br />
             branding &amp; <br />
             web design<span aria-hidden="true">.</span>
           </h1>
           <p className="lead">
-            Our Alberta branding and web design studio works with small businesses and startups in
-            Edmonton and Calgary.
+            We work with small businesses and startups in Edmonton and Calgary, from a first logo to a
+            website your team can edit.
           </p>
           <div className="actions">
             <Link to="/portfolio" className="text-link">
-              See the work <ArrowDownRight size={19} />
+              See the work
             </Link>
+            <span>Taking new projects</span>
           </div>
         </div>
         <Showcase />
       </section>
       <section className="paper">
-        <div className="wrap block">
-          <div className="section-head">
-            <h2>Selected work</h2>
+        <div className="wrap block selected">
+          <div>
+            <h2>Client work</h2>
             <Link to="/portfolio" className="text-link">
-              All work <ArrowRight size={17} />
+              All case studies
             </Link>
           </div>
-          <div className="selected">
-            {['brand-identity', 'photography-portfolio', 'artisan-bakery'].map((id) => (
-              <WorkCard key={id} item={PROJECTS.find((item) => item.id === id)!} />
-            ))}
+          <div>
+            {['brand-identity', 'photography-portfolio', 'artisan-bakery'].map((id, i) => {
+              const project = PROJECTS.find((p) => p.id === id)!;
+              return (
+                <Link className="row" to={'/portfolio/' + id} key={id}>
+                  <span className="mono">0{i + 1}</span>
+                  <h3>{project.title}</h3>
+                  <p className="mono">{project.location}</p>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
       <ServiceIndex />
-      <Process />
+      <section className="paper">
+        <div className="wrap outline">
+          <h2>From brief to launch</h2>
+          <div>
+            <ol className="sequence">
+              <li>Tell us what your customers need.</li>
+              <li>Agree on scope and price.</li>
+              <li>Check the design in use.</li>
+              <li>Launch and hand over the files.</li>
+            </ol>
+            <Link to="/services#process" className="text-link">
+              See how we work
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
