@@ -387,6 +387,12 @@ figcaption button:hover,
 .row h3 {
   font-size: var(--section);
 }
+@media (min-width: 761px) {
+  .service-index .row h3 {
+    padding-right: 2vw;
+    text-wrap: balance;
+  }
+}
 
 .policies {
   grid-template-columns: repeat(4, minmax(0, 1fr));

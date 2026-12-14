@@ -9,7 +9,7 @@ export default function Home() {
     <>
       <SEO
         title="Alberta branding and web design"
-        description="I design brands and build fast websites for small businesses and startups in Edmonton, Calgary and beyond."
+        description="I design brand kits and build websites, web apps and custom software for small businesses and startups in Edmonton and Calgary."
       />
       <section className="wrap hero home-hero">
         <div className="hero-text">
@@ -19,7 +19,7 @@ export default function Home() {
             Build it to last<span aria-hidden="true">.</span>
           </h1>
           <p className="lead">
-            I make brands and websites for small businesses in Edmonton and Calgary.
+            I make brands, websites and web apps for small businesses in Edmonton and Calgary.
           </p>
           <div className="actions">
             <Link to="/portfolio" className="text-link">
@@ -58,8 +58,8 @@ export default function Home() {
           <h2>From brief to launch</h2>
           <div>
             <ol className="sequence">
-              <li>Tell me what your customers need.</li>
-              <li>I’ll outline the work and price for your approval.</li>
+              <li>Tell me what your team or customers need.</li>
+              <li>I’ll work with your budget and confirm the scope and price with you.</li>
               <li>I’ll test the design where you’ll use it.</li>
               <li>After launch, I’ll send you the files.</li>
             </ol>

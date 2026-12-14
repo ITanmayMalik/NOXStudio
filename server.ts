@@ -90,7 +90,15 @@ async function startServer() {
     res.sendStatus(404);
   });
 
-  app.get('/portfolio/stats-tracker', (_req, res) => res.redirect(308, '/portfolio'));
+  app.get(
+    [
+      '/portfolio/stats-tracker',
+      '/portfolio/website-redesign',
+      '/portfolio/website-redesign/preview',
+      '/samples/nodal/index.html',
+    ],
+    (_req, res) => res.redirect(308, '/portfolio'),
+  );
 
   // 3. Content Negotiation and Markdown Routing for AI bots / LLMs
   app.use((req, res, next) => {

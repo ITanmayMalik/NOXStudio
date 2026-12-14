@@ -24,9 +24,9 @@ test('quotes only reach the studio after validation', async (t) => {
   const quote = {
     name: 'Test User',
     email: 'test@example.com',
-    category: 'Branding',
+    category: 'Web apps & software',
     website: '',
-    message: 'A website for a small business <test>',
+    message: 'A web app for a small business <test>',
   };
   async function submit(properties = {}, source = origin) {
     const response = await fetch(origin + '/api/quote', {
@@ -45,6 +45,7 @@ test('quotes only reach the studio after validation', async (t) => {
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, 'info@noxstdio.com');
   assert(!('html' in sent[0]));
+  assert(sent[0].text.includes('Project: ' + quote.category));
   assert(sent[0].text.endsWith(quote.message));
 });
 test('rejects uploads, invalid categories, oversized input and delivery failures', async (t) => {

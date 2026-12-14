@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { PROJECTS } from '../constants';
 import { ProjectScreen } from './ProjectScreen';
 
-const projects = PROJECTS.filter((project) => project.site);
+const projects = ['the-nox-projects', 'nox-archive'].map(
+  (id) => PROJECTS.find((project) => project.id === id)!,
+);
 
 export function Showcase() {
   const [index, setIndex] = useState(0);

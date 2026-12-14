@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { Showcase } from '../components/Showcase';
 import { family } from '../components/Footer';
-import { services } from './Services';
+import { services } from '../serviceCatalog';
 
 export default function About() {
   return (
@@ -22,8 +22,8 @@ export default function About() {
             around the world.
           </p>
           <p className="lead">
-            I start by asking what your customers need to know. Their questions guide what I write on
-            your site and what I put in print.
+            I design brand kits and build websites and web apps. If a tool you use at work is missing a
+            feature, I can build it for you.
           </p>
         </div>
         <Showcase />

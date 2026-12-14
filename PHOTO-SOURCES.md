@@ -16,8 +16,6 @@ These locally stored WebP copies illustrate anonymised client projects. They do 
 | drift/denim.webp | Kaybeesgramm | [Pexels original](https://www.pexels.com/photo/urban-streetwear-fashion-with-oversized-footwear-28466774/) | [Pexels License](https://www.pexels.com/license/) |
 | drift/steps.webp | Majestic Project | [Pexels original](https://www.pexels.com/photo/man-in-black-hoodie-sitting-on-concrete-bench-7578822/) | [Pexels License](https://www.pexels.com/license/) |
 | drift/walk.webp | Fikri Dzulfikar | [Pexels original](https://www.pexels.com/photo/man-in-a-black-hoodie-walking-outside-a-building-12270459/) | [Pexels License](https://www.pexels.com/license/) |
-| nodal/switch.webp | Sergei Starostin | [Pexels original](https://www.pexels.com/photo/close-up-photo-of-ethernet-cables-on-network-switch-6466143/) | [Pexels License](https://www.pexels.com/license/) |
-| nodal/desk.webp | Mizuno K | [Pexels original](https://www.pexels.com/photo/office-worker-typing-on-a-laptop-with-his-colleague-standing-and-looking-at-the-screen-12902869/) | [Pexels License](https://www.pexels.com/license/) |
 | outset/colour.webp | Xiao Bo | [Pexels original](https://www.pexels.com/photo/colorful-building-facade-with-geometric-patterns-29339862/) | [Pexels License](https://www.pexels.com/license/) |
 | outset/bottle.webp | Alesia Kozik | [Pexels original](https://www.pexels.com/photo/brown-bottle-on-pink-surface-7797527/) | [Pexels License](https://www.pexels.com/license/) |
 | outset/facade.webp | Mathias Reding | [Pexels original](https://www.pexels.com/photo/colorful-modern-architecture-10228561/) | [Pexels License](https://www.pexels.com/license/) |
@@ -61,7 +59,6 @@ These locally stored WebP copies illustrate anonymised client projects. They do 
 The café uses Fraunces and DM Sans. The plumber uses Barlow Condensed and Public Sans. The other previews use the following pairs.
 
 - Driftline uses anton and space-mono.
-- Nodal IT uses ibm-plex-sans and ibm-plex-mono.
 - Outset uses space-grotesk and instrument-serif.
 - Ridge Index uses gilda-display and manrope.
 - Miroir uses bodoni-moda and karla.

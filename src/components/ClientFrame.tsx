@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 export const clientSites: Record<string, { name: string; folder: string }> = {
   'brand-identity': { name: 'Driftline', folder: 'drift' },
-  'website-redesign': { name: 'Nodal IT', folder: 'nodal' },
   'startup-marketing': { name: 'Outset', folder: 'outset' },
   'photography-portfolio': { name: 'Ridge Index', folder: 'ridge' },
   'clothingsite-toronto': { name: 'Miroir', folder: 'miroir' },

@@ -100,18 +100,6 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       alt: 'Gatherwell catering menu builder beside a grazing board',
     },
     {
-      id: 'website-redesign',
-      title: 'Technology website',
-      client: 'Technology company',
-      location: 'CALGARY, AB',
-      category: 'Website Redesign',
-      year: '2024',
-      problem: 'A Calgary technology company’s services were hard to find on a phone.',
-      work: 'I grouped services by customer need and built a responsive site with a chatbot for common questions.',
-      functionality: 'Visitors can compare services, ask a question and book a consultation.',
-      alt: 'Nodal IT service finder and office network status',
-    },
-    {
       id: 'artisan-bakery',
       title: 'Bakery ordering app',
       client: 'Artisan bakery',
