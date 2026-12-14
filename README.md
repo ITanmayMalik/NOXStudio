@@ -5,3 +5,11 @@ An Alberta design studio, part of [The NOX Projects](https://thenoxprojects.com)
 Install with `npm ci`. Run `npm run dev` for local development, `npm run lint` for TypeScript and `npm run build` to build the site. Preview the production build with `npm run preview` on Node 22.18+.
 
 Vite builds the React app. The render step reads public/sitemap.xml and generates HTML for each page, including metadata and social previews. When adding projects, keep src/constants.ts, public/work, the sitemap and the two llms files in sync. Express serves the generated pages and handles Markdown requests.
+
+## Production configuration
+
+Run npm start behind a TLS reverse proxy. Express listens on 127.0.0.1 by default. Configure PORT and BIND_HOST for the host. Set TRUST_PROXY to the actual proxy IP or CIDR if it isn't on loopback. Only expose Express through that proxy. Have the proxy replace incoming forwarded headers, preserve Host and set X-Forwarded-Proto and X-Forwarded-For. Keep the parent domain allowed in any CDN framing policy. Restart after rebuilding to refresh the CSS hash.
+
+Supply SMTP_HOST, SMTP_USER, SMTP_PASSWORD and SMTP_PORT (465 for TLS or 587 for STARTTLS) through the server's secret settings. Never use a VITE_ prefix or commit credentials. The sender must be authorised to send from info@noxstdio.com. Test a quote and verify delivery there. Unconfigured delivery returns 503 and the page offers direct email. No automated reply goes to the visitor.
+
+Run npm test for the offline form checks. Rate limits are in memory per process. Use shared limits at the edge for multiple replicas. Check the hosting and mail providers' storage locations and retention practices against the privacy notice before publishing.

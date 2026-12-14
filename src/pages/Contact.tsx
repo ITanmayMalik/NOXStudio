@@ -1,6 +1,6 @@
 import { issue, limits, type Field } from '../quote';
 import { useEffect, useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { services } from './Services';
 import SEO from '../components/SEO';
@@ -11,6 +11,7 @@ export default function Contact() {
   const [category, setCategory] = useState(services[0].name);
   useEffect(() => setCategory(service?.name ?? services[0].name), [service]);
   const [status, set] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [failure, setFailure] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,12 +31,14 @@ export default function Contact() {
       return;
     }
     set('sending');
+    setFailure('We couldn’t send your enquiry.');
     try {
       const response = await fetch('/api/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(formData)),
       });
+      if (response.status === 429) setFailure('Too many requests. Try again in 15 minutes.');
       if (!response.ok || !(await response.json()).success) throw Error();
       set('success');
     } catch {
@@ -93,6 +96,14 @@ export default function Contact() {
             </div>
           ) : (
             <form id="quote" method="post" action="/api/quote" onSubmit={submit} noValidate>
+              <input
+                type="text"
+                name="website"
+                hidden
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
               <label htmlFor="name">Full name</label>
               <input {...field('name')} autoComplete="name" />
               {errors.name && (
@@ -128,11 +139,14 @@ export default function Contact() {
               )}
               {status === 'error' && (
                 <p role="alert">
-                  We couldn’t send your enquiry. Try again or email{' '}
-                  <a href="mailto:info@noxstdio.com">info@noxstdio.com</a>.
+                  {failure} You can email <a href="mailto:info@noxstdio.com">info@noxstdio.com</a>.
                 </p>
               )}
-              <button className="btn" disabled={status === 'sending'}>
+              <p className="notice">
+                We’ll use these details to respond to your request. Please leave out passwords and
+                payment details. <Link to="/privacy">Privacy policy</Link>
+              </p>
+              <button type="submit" className="btn" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Sending…' : 'Request a quote'} <ArrowUpRight size={18} />
               </button>
             </form>

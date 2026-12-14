@@ -7,12 +7,10 @@ export default function Privacy() {
     <>
       <SEO
         title="Privacy Policy"
-        description="Privacy Policy for The NOX Projects dba NOX Studio. Absolute PIPEDA and CRA compliance protocols covering administrative and server metadata."
+        description="What the NOX Studio quote form collects, how we use your information and how to reach us about privacy."
       />
       <Intro label="// Privacy & Compliance" title="Privacy Policy">
-        <p className="mono">
-          Last Updated: May 23, 2026 | PIPEDA Compliance Framework | Calgary, Alberta
-        </p>
+        <p className="mono">Last updated December 14, 2026 · Calgary, Alberta</p>
       </Intro>
       <div className="paper">
         <nav className="wrap policies mono" aria-label="Legal documents">
@@ -23,130 +21,63 @@ export default function Privacy() {
           ))}
         </nav>
         <div className="wrap legal">
-          {/* Substantive Content */}
           <div>
-            {/* Section 1 */}
             <div>
-              <h2>01. Overview & Compliance</h2>
+              <h2>01. Who handles your information</h2>
               <p>
-                This Privacy Policy describes how <strong>The NOX Projects dba NOX. Studio</strong>{' '}
-                ("we", "us", "our") collects, uses, and safeguards information. Under PIPEDA, we are
-                committed to protecting the privacy of our clients and web visitors.
-              </p>
-              <p>
-                Our privacy framework complies with the Canadian{' '}
-                <strong>Personal Information Protection and Electronic Documents Act (PIPEDA)</strong>{' '}
-                and all associated provincial policies under the Office of the Information and Privacy
-                Commission of Alberta.
+                The NOX Projects operates NOX Studio in Alberta. This policy covers visits to this site
+                and requests for quotes. Alberta’s Personal Information Protection Act and Canada’s
+                PIPEDA may apply, depending on the activity and where personal information travels.
               </p>
             </div>
-
-            {/* Section 2 */}
             <div>
-              <h2>02. Accountability & Designated Officer</h2>
+              <h2>02. When you ask for a quote</h2>
               <p>
-                We have designated a <strong>Privacy Officer</strong> who is accountable for our
-                information handling practices and general regulatory compliance.
-              </p>
-              <p>
-                Our Privacy Officer acts as the point of contact to address data collection questions,
-                facilitate information update requests, and manage secure hosting administration
-                procedures.
+                We ask for your name, email address, project type and project details. By submitting
+                them, you ask us to use them to assess your project, prepare an estimate and respond.
+                Please leave out sensitive information. The form does not enrol you in marketing.
               </p>
             </div>
-
-            {/* Section 3 */}
             <div>
-              <h2>03. Information We Collect</h2>
+              <h2>03. Site security</h2>
               <p>
-                We collect information in two categories to support general service delivery and maintain
-                the security of our hosting systems:
+                The server uses your IP address to limit requests and checks for automated submissions.
+                Request counters are held in memory for up to 15 minutes. Hosting providers may also
+                process IP addresses and request logs to operate and protect the site.
               </p>
-              <div>
-                <div>
-                  <span>A. Administrative Data:</span>
-                  <p>
-                    To facilitate project scoping, contracting, and client billing, we collect
-                    administrative details: Customer Name, Business Email Address, Corporate Phone, and
-                    Billing Address.
-                  </p>
-                </div>
-                <div>
-                  <span>B. Technical Data:</span>
-                  <p>
-                    Our web servers track basic interactions for system stability and service
-                    optimization. This includes standard server logs, visitor IP addresses, browser
-                    types, and error diagnostic dumps required for performance and security monitoring.
-                  </p>
-                </div>
-              </div>
             </div>
-
-            {/* Section 4 */}
             <div>
-              <h2>04. Service Providers & Sub-processors</h2>
+              <h2>04. Email and hosting</h2>
               <p>
-                <strong>We do not sell, trade, or rent</strong> Client details or system metadata to
-                third-party marketing brokers or advertising companies.
+                Our web and email providers process information to deliver the site and your enquiry.
+                Depending on the provider, this may happen outside Canada, where local laws may allow
+                government access. Contact our privacy team for details about the countries, providers
+                and our practices. We do not sell your information.
               </p>
-              <p>
-                We share technical and administrative data only with essential third-party service
-                providers (our "Sub-processors") required to execute website, design, and hosting
-                services:
-              </p>
-              <ul>
-                <li>
-                  • <strong>Payment Processing & Bookkeeping:</strong> Secure billing systems handling
-                  payment transactions and electronic invoicing.
-                </li>
-                <li>
-                  • <strong>Hosting & Server Infrastructure:</strong> Managed cloud hosting suppliers,
-                  networking providers, and content delivery nodes.
-                </li>
-                <li>
-                  • <strong>Project Communication:</strong> Services utilized to route direct files,
-                  client project briefs, and technical support requests.
-                </li>
-              </ul>
             </div>
-
-            {/* Section 5 */}
             <div>
-              <h2>05. CRA Retention Policy</h2>
+              <h2>05. Keeping your information</h2>
               <p>
-                We maintain business records, invoicing registers, and billing trails as necessary to
-                comply with federal tax and audit policies.
+                The website does not maintain a database of enquiries. Messages go to our studio mailbox.
+                We keep correspondence as needed to respond, manage a resulting project or meet legal
+                obligations. Financial records may have separate retention requirements.
               </p>
-              <div>
-                <span>Canada Revenue Agency (CRA) Audits:</span>
-                <p>
-                  To comply with the CRA financial audit parameters, standard client contracts, invoice
-                  ledgers, payment logs, and relevant corporate correspondences are stored securely for a
-                  mandatory minimum period of <strong>seven (7) years</strong> following the tax year in
-                  which the client agreement has concluded. Technical server logs and performance data
-                  are cycled on standard short-term rotation patterns.
-                </p>
-              </div>
             </div>
-
-            {/* Section 6 */}
             <div>
-              <h2>06. Control & Rectification Rights</h2>
+              <h2>06. Your choices</h2>
               <p>
-                Under PIPEDA, clients have the right to request access to the personal data we maintain
-                and request modifications or corrections if their registration info changes. Access and
-                update requests can be emailed directly to our designated Privacy Officer.
+                Email us to ask about our practices, request access or correction, withdraw consent for
+                future uses or raise a concern. We may need to confirm your identity. Legal requirements
+                may limit what we can delete or change.
               </p>
             </div>
           </div>
-
-          {/* Sidebar Info */}
           <div>
             <div>
               <h3>// Privacy Contact</h3>
               <p>
-                To request access, submit data queries, or contact our designated Privacy Officer, please
-                correspond with:
+                To request access, submit data queries, or contact the person responsible for privacy,
+                please correspond with:
               </p>
               <div>
                 <p>The NOX Projects dba NOX. Studio</p>
@@ -154,15 +85,6 @@ export default function Privacy() {
                 <p>Calgary, Alberta, Canada</p>
                 <p>info@noxstdio.com</p>
               </div>
-            </div>
-
-            <div>
-              <h3>// Data Security</h3>
-              <p>
-                We implement industry-standard physical, administrative, and technical controls—including
-                secure socket layer (SSL/TLS) encryption—to safeguard client information, metadata, and
-                transaction files.
-              </p>
             </div>
           </div>
         </div>
