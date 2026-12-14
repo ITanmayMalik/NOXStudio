@@ -1,3 +1,4 @@
+import Exhibit from './Exhibit';
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { PROJECTS } from '../constants';
@@ -10,8 +11,9 @@ export default function ProjectDetail() {
   if (index === -1) return <Missing />;
   const project = PROJECTS[index];
   const next = PROJECTS[(index + 1) % PROJECTS.length];
+  const basePreview = '/portfolio/' + project.id + '/preview';
   const base = '/work/' + project.id;
-  const workFirst = !project.site && /Branding|App|Hosting/.test(project.category);
+  const workFirst = !project.site;
   const story = (
     <div className="story">
       <div>
@@ -60,6 +62,19 @@ export default function ProjectDetail() {
               </span>
             )}
           </div>
+          {!project.site && (
+            <>
+              <div className="case-source">
+                <p className="project-note">
+                  I changed the client’s name and recreated the visuals and website for this portfolio.
+                </p>
+                <a className="text-link" href={basePreview}>
+                  View website
+                </a>
+              </div>
+              <Exhibit key={project.id} id={project.id} />
+            </>
+          )}
           {workFirst && story}
           {!project.site && (
             <h2 className="mono preview-label">
@@ -90,10 +105,7 @@ export default function ProjectDetail() {
             </p>
           ) : (
             <div className="case-source">
-              <p className="project-note">
-                I changed the client’s name and recreated this page to show the work.
-              </p>
-              <a className="text-link" href={'/portfolio/' + project.id + '/preview'}>
+              <a className="text-link" href={basePreview}>
                 View website
               </a>
             </div>

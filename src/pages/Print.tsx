@@ -41,33 +41,130 @@ export default function Print({ kind }: { kind: string }) {
       case 'track':
         return (
           <>
-            <rect width="600" height="680" fill={ink} />
-            {repeat(12, (i) => (
-              <path
-                transform={'translate(' + -i * 27 + ' 0)'}
-                d="M80 735V394Q80 60 420 60H1190"
-                fill="none"
-                stroke={i === 6 ? spot : paper}
-                strokeWidth={i === 6 ? 24 : 9}
-              />
-            ))}
-            <path fill={spot} d="M166 640L516 163H558L215 640ZM251 640L560 218V281L300 640Z" />
+            <g stroke={spot} fill="none" strokeWidth="3">
+              {repeat(10, (i) => (
+                <path
+                  d={'M-80 ' + (340 + i * 30) + 'Q420 ' + (390 + i * 30) + ' 625 ' + (70 + i * 42)}
+                />
+              ))}
+            </g>
+            <g fill={paper}>
+              <path d="M336 126C355 86 387 75 412 100L419 118L433 134L418 139L410 160L379 158L365 188L316 163Z" />
+              <path d="M333 134Q300 112 259 132L174 167L66 268L86 284L206 208L263 200L196 287L282 319L362 212Q411 173 333 134" />
+              <path d="M70 267L29 288L18 314L58 296L92 283ZM294 197L402 278L504 184L482 168L399 221L343 160ZM481 169L498 141L532 124L543 140L506 190" />
+              <path d="M196 278Q154 314 163 369L196 468L65 429L48 456L225 533Q256 527 251 496L232 368L365 337L329 480L355 493L432 314Q436 271 389 268L282 290Z" />
+              <path d="M330 469L308 509L386 547L417 542L352 481ZM70 425L25 410L3 505L19 516L65 452Z" />
+            </g>
+            <path fill={spot} d="M314 126Q354 151 375 207L288 302L190 287L256 207Q321 186 293 134Z" />
+            <path
+              fill={ink}
+              d="M256 207L275 172L219 180L270 152Q324 165 256 207M323 205L356 234L343 255L286 221Z"
+            />
+            <path
+              fill={spot}
+              d="M177 286L286 296L329 281L349 350L248 378L234 414L159 429Q132 361 177 286Z"
+            />
+            <path fill={ink} d="M168 350L252 327L211 408L228 352Z" />
+            <path stroke={ink} strokeWidth="5" d="M324 111L417 118M368 133L387 148M173 292L275 307" />
+            <path fill={spot} d="M90 552L287 552L235 565H49ZM230 578H590L540 588H196Z" />
           </>
         );
       case 'table':
         return (
           <>
-            <rect width="600" height="680" fill={ink} />
-            <circle cx="340" cy="326" r="265" fill={paper} />
-            <circle cx="340" cy="326" r="223" fill="none" stroke={ink} strokeWidth="3" />
-            <circle cx="340" cy="326" r="166" fill={spot} />
-            <path d="M176 231L373 142L477 448L285 521Z" />
-            <path fill={spot} d="M176 231L330 357L285 521Z" />
-            <g stroke={spot} strokeWidth="9" fill="none">
-              <path d="M44 562V245Q16 228 16 197V120M44 245Q72 228 72 197V120M44 212V120" />
+            <circle cx="300" cy="340" r="292" fill={paper} />
+            {[283, 269, 225].map((r) => (
+              <circle key={r} cx="300" cy="340" r={r} stroke={ink} fill="none" strokeWidth="3" />
+            ))}
+            {repeat(64, (i) => (
+              <path
+                transform={'rotate(' + (i * 360) / 64 + ' 300 340)'}
+                d="M300 80v18"
+                stroke={ink}
+                strokeWidth="3"
+              />
+            ))}
+            <circle cx="302" cy="354" r="190" fill="#daa052" />
+            <path
+              d="M205 218Q449 112 464 327L406 490L146 397Z"
+              fill="#f1c880"
+              stroke={ink}
+              strokeWidth="4"
+            />
+            {repeat(10, (i) => (
+              <g transform={'rotate(' + i * 36 + ' 300 340)'}>
+                <ellipse
+                  cx="304"
+                  cy="196"
+                  rx="45"
+                  ry="94"
+                  fill={i % 2 ? '#49703b' : '#94a952'}
+                  stroke={ink}
+                  strokeWidth="4"
+                />
+                <path d="M302 126L311 288" stroke={ink} strokeWidth="4" />
+              </g>
+            ))}
+            {repeat(6, (i) => (
+              <g transform={'rotate(' + i * 60 + ' 300 340)'}>
+                <circle cx="310" cy="222" r="54" fill="#d65631" stroke={ink} strokeWidth="4" />
+                <path
+                  d="M276 232Q273 195 310 187M310 256Q344 249 345 221"
+                  stroke="#f4b797"
+                  fill="none"
+                  strokeWidth="10"
+                />
+              </g>
+            ))}
+            <circle cx="300" cy="340" r="103" fill={paper} stroke={ink} strokeWidth="4" />
+            <circle cx="300" cy="340" r="85" fill={spot} />
+            <path
+              d="M244 357Q266 418 342 382T296 289Q237 312 290 354"
+              stroke={paper}
+              fill="none"
+              strokeWidth="12"
+            />
+            {repeat(12, (i) => (
+              <circle cx={254 + ((i * 49) % 97)} cy={293 + ((i * 73) % 91)} r="6" fill={ink} />
+            ))}
+          </>
+        );
+      case 'pipe':
+        return (
+          <>
+            <g transform="rotate(28 300 340)">
+              <path d="M214 420V89H118V38H352V221H284V420Z" fill={paper} stroke={ink} strokeWidth="12" />
+              {repeat(7, (i) => (
+                <path d={'M201 ' + (219 + 23 * i) + 'h98'} stroke={ink} strokeWidth="10" />
+              ))}
+              <path
+                d="M150 107h74M150 120h74M65 206h145v49H65Z"
+                fill={ink}
+                stroke={ink}
+                strokeWidth="10"
+              />
+              <path
+                d="M83 252H319V397L254 430L235 623H133L156 412L106 381Z"
+                fill="#ffbe44"
+                stroke={ink}
+                strokeWidth="12"
+              />
+              <path d="M140 315H329" stroke={ink} strokeWidth="73" />
+              {repeat(13, (i) => (
+                <path d={'M' + (143 + i * 14) + ' 288v53'} stroke={paper} strokeWidth="6" />
+              ))}
+              <circle cx="185" cy="581" r="19" fill={ink} />
+              <path
+                d="M403 180Q280 350 359 389T483 339Q494 314 403 180"
+                fill={spot}
+                stroke={ink}
+                strokeWidth="12"
+              />
+              <path d="M369 317Q356 353 394 365" stroke={paper} strokeWidth="12" fill="none" />
             </g>
           </>
         );
+
       case 'network':
         return (
           <>
@@ -134,24 +231,6 @@ export default function Print({ kind }: { kind: string }) {
             ))}
           </>
         );
-      case 'pipe':
-        return (
-          <>
-            <rect width="600" height="680" fill={paper} />
-            {repeat(3, (i) => (
-              <path
-                transform={'translate(' + i * 125 + ' 0)'}
-                d="M-300 92H71Q155 92 155 175V420Q155 557 42 557H-300"
-                stroke={i === 1 ? ink : spot}
-                strokeWidth="88"
-                fill="none"
-              />
-            ))}
-            <path d="M-50 94H180Q273 94 273 197V300" fill="none" stroke={ink} strokeWidth="88" />
-            <path d="M0 94H58V460H0Z" fill={paper} />
-            <path d="M0 92H67M0 558H69" stroke={spot} strokeWidth="88" />
-          </>
-        );
       case 'arch':
         return (
           <>
@@ -169,7 +248,6 @@ export default function Print({ kind }: { kind: string }) {
       case 'signal':
         return (
           <>
-            <rect width="600" height="680" fill={ink} />
             {repeat(16, (i) => (
               <ellipse
                 cx="300"
@@ -177,12 +255,12 @@ export default function Print({ kind }: { kind: string }) {
                 rx="264"
                 ry="98"
                 transform={'rotate(' + i * 11.25 + ' 300 340)'}
-                stroke={i % 4 === 0 ? paper : spot}
+                stroke={i % 4 === 0 ? paper : ink}
                 strokeWidth="6"
                 fill="none"
               />
             ))}
-            <circle cx="300" cy="340" r="65" fill={spot} />
+            <circle cx="300" cy="340" r="65" fill={ink} />
           </>
         );
     }

@@ -33,25 +33,25 @@ export function Plumbing({ id }: { id: string }) {
         ['plan', 'Plan a visit'],
       ]}
     >
-      <div className="pipe-cover">
+      <header className="pipe-cover">
         <div>
-          <h1>
-            What needs
-            <br />
-            fixing?
-          </h1>
+          <h1>What needs fixing?</h1>
           <p>Plumbing repairs and fixture installations for homes and businesses in Nashville.</p>
-          <a className="action" href="#services">
-            Choose a service
-          </a>
         </div>
         <Print kind="pipe" />
-      </div>
+      </header>
       <section className="job-select" id="services">
         <h2>Choose the job</h2>
         <div>
           {plumbing.map(([name, desc], i) => (
-            <button aria-pressed={index === i} key={name} onClick={() => select(i)}>
+            <button
+              aria-pressed={index === i}
+              key={name}
+              onClick={() => {
+                select(i);
+                document.getElementById('visit')?.scrollIntoView();
+              }}
+            >
               <strong>{name}</strong>
               {desc}
             </button>
@@ -122,7 +122,7 @@ export function Technology({ id }: { id: string }) {
         ['plan', 'Consultation'],
       ]}
     >
-      <div className="it-cover">
+      <header className="it-cover">
         <div>
           <h1>
             IT support for
@@ -130,12 +130,27 @@ export function Technology({ id }: { id: string }) {
             Calgary teams.
           </h1>
           <p>Manage the devices on your desks and the services your staff use away from the office.</p>
-          <a className="action" href="#help">
-            Find the right service
-          </a>
         </div>
-        <Print kind="network" />
-      </div>
+        <div className="switchboard">
+          <Print kind="network" />
+          <div>
+            <h2>Find a service</h2>
+            {tech.map(([, need], idx) => (
+              <a
+                key={need}
+                href="#help"
+                onClick={() => {
+                  pick(idx);
+                  ask(false);
+                }}
+              >
+                {need}
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </header>
       <section id="services" className="service-directory">
         <h2>Technology services</h2>
         {tech.map(([name, , description], idx) => (
@@ -237,20 +252,21 @@ export function Marketing({ id }: { id: string }) {
         ['plan', 'Build a brief'],
       ]}
     >
-      <div className="launch-cover">
-        <Print kind="signal" />
+      <header className="launch-cover">
         <div>
           <h1>
             From product
-            <br />
-            to <em>market.</em>
+            <br /> to <em>market.</em>
           </h1>
+          <Print kind="signal" />
+        </div>
+        <div>
           <p>Marketing for teams launching a product in Canada. Choose where to begin.</p>
-          <a href="#practice" className="action">
-            Plan a launch
+          <a className="action" href="#practice">
+            Plan a launch ↓
           </a>
         </div>
-      </div>
+      </header>
       <section id="practice" className="band">
         <div>
           <h2>Where are you in the launch?</h2>

@@ -7,19 +7,19 @@ import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import ProjectDetail from './pages/ProjectDetail';
 import Services from './pages/Services';
 const Terms = lazy(() => import('./pages/Terms'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const AcceptableUse = lazy(() => import('./pages/AcceptableUse'));
 const CookieNotice = lazy(() => import('./pages/CookieNotice'));
 
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const Landing = lazy(() => import('./pages/Landing'));
-const deferred = { Terms, Privacy, AcceptableUse, CookieNotice, Landing };
+const deferred = { Terms, Privacy, AcceptableUse, CookieNotice, Landing, ProjectDetail };
 export default function App({
   deferredPages = deferred,
 }: { deferredPages?: Record<keyof typeof deferred, React.ComponentType> } = {}) {
-  const { Terms, Privacy, AcceptableUse, CookieNotice, Landing } = deferredPages;
+  const { Terms, Privacy, AcceptableUse, CookieNotice, Landing, ProjectDetail } = deferredPages;
   const { pathname, hash } = useLocation();
   const previous = useRef(pathname);
   const preview = /^\/portfolio\/[^/]+\/preview\/?$/.test(pathname);
