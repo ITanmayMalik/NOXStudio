@@ -15,19 +15,23 @@ We start with discovery, agree on a strategy, design and test the work, then lau
 
 ## Projects
 
-- [Apparel identity](https://www.noxstdio.com/portfolio/brand-identity) — We defined the audience and message, then designed a logo, colour palette and guidelines for social posts.
-- [Technology website](https://www.noxstdio.com/portfolio/website-redesign) — We grouped the services by customer need and built a responsive site with a chatbot for common questions.
-- [Water polo tracker](https://www.noxstdio.com/portfolio/stats-tracker) — We worked from the coaches’ match notes to build a mobile web app with custom fields and a live leaderboard.
-- [Startup website](https://www.noxstdio.com/portfolio/startup-marketing) — We rebuilt the identity and site around what the product does for its users. We also moved the site to managed hosting ahead of a funding announcement.
-- [Café identity & site](https://www.noxstdio.com/portfolio/cafe-upgrade) — We refreshed the identity, photographed the food and coffee, and built a mobile menu. We also took on hosting.
-- [Photography portfolio](https://www.noxstdio.com/portfolio/photography-portfolio) — We organised the archive into sets and built a gallery, booking flow and companion app.
-- [Plumbing website](https://www.noxstdio.com/portfolio/plumbing-service) — We brought the phone number and booking form to the top of the page, rewrote the service pages and set up hosting.
-- [Clothing store & app](https://www.noxstdio.com/portfolio/clothingsite-toronto) — We rebuilt the shop and created a mobile app with large product photos and a shorter checkout.
-- [Bakery ordering app](https://www.noxstdio.com/portfolio/artisan-bakery) — We refreshed the bakery’s identity and built a website and app for advance orders. We trained the team and set up hosting.
-- [Event bookings](https://www.noxstdio.com/portfolio/event-hosting) — We simplified the enquiry steps, updated the visual identity and moved the platform to managed hosting.
-- [Ice cream preorders](https://www.noxstdio.com/portfolio/vancouver-ice-cream) — We organised the flavours into a photo catalogue and built a mobile ordering app alongside the site and hosting.
-- [LA clothing label](https://www.noxstdio.com/portfolio/la-clothing-brand) — We developed the identity, planned the launch posts and built a storefront around large photographs of fabric and fit.
-- [Catering enquiries](https://www.noxstdio.com/portfolio/catering-service-edmonton) — We built a menu builder and enquiry form, then moved the site to managed hosting.
+These are real projects. Client names have been changed and client screens recreated. NOX Archive and The NOX Projects are my own work.
+
+- [Café identity & site](https://www.noxstdio.com/portfolio/cafe-upgrade) — I refreshed the identity, photographed the food and coffee, built a mobile menu and set up hosting.
+- [NOX Archive](https://www.noxstdio.com/portfolio/nox-archive) — I built NOX Archive around a shared project view, with documents, tasks and team chat in the same workspace.
+- [Ice cream preorders](https://www.noxstdio.com/portfolio/vancouver-ice-cream) — I built a photo menu and a mobile ordering app, then set up the website and hosting.
+- [Water polo tracker](https://www.noxstdio.com/portfolio/stats-tracker) — I used the coaches’ match notes to design a mobile score sheet with custom fields and a live leaderboard.
+- [Photography portfolio](https://www.noxstdio.com/portfolio/photography-portfolio) — I organised the archive into sets and built a gallery, a booking form and a companion app.
+- [The NOX Projects](https://www.noxstdio.com/portfolio/the-nox-projects) — I built the parent website with separate introductions and links to NOX Studio, NOX Archive and NOX Afterhours.
+- [LA clothing label](https://www.noxstdio.com/portfolio/la-clothing-brand) — I designed the identity, planned the launch posts and built a shop around photographs of the fabric and fit.
+- [Catering enquiries](https://www.noxstdio.com/portfolio/catering-service-edmonton) — I built a menu planner and enquiry form and moved the website to managed hosting.
+- [Technology website](https://www.noxstdio.com/portfolio/website-redesign) — I grouped services by customer need and built a responsive site with a chatbot for common questions.
+- [Bakery ordering app](https://www.noxstdio.com/portfolio/artisan-bakery) — I refreshed the identity, built a site and app for advance orders, set up hosting and trained the team.
+- [Clothing store & app](https://www.noxstdio.com/portfolio/clothingsite-toronto) — I rebuilt the store and made a shopping app with large product photos and a shorter checkout.
+- [Apparel identity](https://www.noxstdio.com/portfolio/brand-identity) — I designed the logo, chose the colours and wrote guidelines for social posts.
+- [Plumbing website](https://www.noxstdio.com/portfolio/plumbing-service) — I put the phone number and booking form first, rewrote the service pages and set up hosting.
+- [Event bookings](https://www.noxstdio.com/portfolio/event-hosting) — I simplified the booking form, refreshed the identity and moved the site to managed hosting.
+- [Startup website](https://www.noxstdio.com/portfolio/startup-marketing) — I refreshed the identity, explained the product on the site and moved it to managed hosting before the funding announcement.
 
 ## Contact
 
