@@ -75,6 +75,7 @@ export function Showcase({ autoplay = false }: { autoplay?: boolean }) {
       }}
     >
       <Link
+        viewTransition
         className="showcase-frame crop"
         to={'/portfolio/' + project.id}
         aria-label={'View ' + project.title}

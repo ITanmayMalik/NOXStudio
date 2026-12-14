@@ -142,7 +142,7 @@ export default function Contact() {
               )}
               <p className="notice">
                 I’ll use your details to reply. Leave out passwords and payment details.{' '}
-                <Link to="/privacy">Privacy policy</Link>
+                <Link viewTransition to="/privacy">Privacy policy</Link>
               </p>
               <button type="submit" className="btn quote" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Sending…' : 'Send request'}

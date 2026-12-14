@@ -31,6 +31,7 @@ export function Headline({
   const Tag = level === 1 ? 'h1' : 'h2';
   return (
     <Tag className={className ?? (level === 1 ? 'crop page-heading' : undefined)} data-headline="">
+      {level === 1 && <span className="headline-pattern" aria-hidden="true" />}
       {children.split('\n').map((line, i) => (
         <Fragment key={i}>
           {i > 0 && (
@@ -59,30 +60,32 @@ const ease = 'easeOut' as const;
 export function PageEffects() {
   const { pathname } = useLocation();
   const previous = useRef(pathname);
-  const curtain = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   useLayoutEffect(() => {
     const navigating = pathname !== previous.current;
     previous.current = pathname;
     if (reduced || !('IntersectionObserver' in window)) return;
     const animations = new Set<ReturnType<typeof animate>>();
-    function track(animation: ReturnType<typeof animate>, words: HTMLElement[] = []) {
+    function track(animation: ReturnType<typeof animate>, targets: HTMLElement[] = []) {
       animations.add(animation);
       animation.then(() => {
         animations.delete(animation);
-        for (const word of words) {
-          word.style.removeProperty('clip-path');
-          word.style.removeProperty('transform');
+        for (const target of targets) {
+          target.style.removeProperty('clip-path');
+          target.style.removeProperty('transform');
         }
       });
     }
-    if (navigating && curtain.current) {
+    const main = document.getElementById('main')!;
+    // Older browsers can reveal the new page without taking an outgoing snapshot.
+    if (navigating && !document.startViewTransition) {
       track(
         animate(
-          curtain.current,
-          { clipPath: ['inset(0 0% 0 0%)', 'inset(0 0% 0 100%)'] },
-          { duration: 0.2, ease },
+          main,
+          { clipPath: ['inset(32vh 0 calc(100% - 32vh) 0)', 'inset(0vh 0 calc(0% - 0vh) 0)'] },
+          { duration: 0.24, ease },
         ),
+        [main],
       );
     }
     const observer = new IntersectionObserver((entries) => {
@@ -112,7 +115,6 @@ export function PageEffects() {
         } else target.classList.add('revealed');
       }
     });
-    const main = curtain.current!.parentElement!;
     const watch = (node: Element) => {
       if (node.matches(frames)) observer.observe(node);
       node.querySelectorAll(frames).forEach((frame) => observer.observe(frame));
@@ -135,5 +137,5 @@ export function PageEffects() {
       animations.forEach((animation) => animation.cancel());
     };
   }, [pathname, reduced]);
-  return <div className="page-wipe" ref={curtain} aria-hidden="true" />;
+  return null;
 }

@@ -21,7 +21,7 @@ export default function Home() {
             and Calgary.
           </p>
           <div className="actions">
-            <Link to="/portfolio" className="text-link">
+            <Link viewTransition to="/portfolio" className="text-link">
               See the work
             </Link>
             <span>Taking new projects</span>
@@ -33,7 +33,7 @@ export default function Home() {
         <div className="wrap block selected">
           <div>
             <Headline level={2}>Client work</Headline>
-            <Link to="/portfolio" className="text-link">
+            <Link viewTransition to="/portfolio" className="text-link">
               All case studies
             </Link>
           </div>
@@ -41,7 +41,7 @@ export default function Home() {
             {['brand-identity', 'photography-portfolio', 'artisan-bakery'].map((id, i) => {
               const project = PROJECTS.find((p) => p.id === id)!;
               return (
-                <Link className="row" to={'/portfolio/' + id} key={id}>
+                <Link viewTransition className="row" to={'/portfolio/' + id} key={id}>
                   <span className="mono">0{i + 1}</span>
                   <h3>{project.title}</h3>
                   <p className="mono">{project.location}</p>
@@ -62,7 +62,7 @@ export default function Home() {
               <li>I’ll test the design where you’ll use it.</li>
               <li>After launch, I’ll send you the files.</li>
             </ol>
-            <Link to="/services#process" className="text-link">
+            <Link viewTransition to="/services#process" className="text-link">
               See how I work
             </Link>
           </div>

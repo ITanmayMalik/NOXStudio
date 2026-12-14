@@ -30,14 +30,14 @@ export default function Footer() {
             {policy ? (
               <>
                 <h2>{policy[0]}</h2>
-                <Link className="btn" to={policy[2]}>
+                <Link viewTransition className="btn" to={policy[2]}>
                   {policy[1]}
                 </Link>
               </>
             ) : (
               <>
                 <h2>Tell me about your project.</h2>
-                <Link className="btn" to="/contact">
+                <Link viewTransition className="btn" to="/contact">
                   Get a quote
                 </Link>
               </>
@@ -46,7 +46,7 @@ export default function Footer() {
         )}
         <div className="foot-nav">
           <div>
-            <Link className="logo" to="/">
+            <Link viewTransition className="logo" to="/">
               <img src="/nox-white.svg" alt="NOX Studio home" loading="lazy" width="152" height="59" />
             </Link>
             <p>Calgary &amp; Edmonton, Alberta, Canada</p>
@@ -61,7 +61,7 @@ export default function Footer() {
               <p className="mono">{label}</p>
               {items.map(([title, url]) =>
                 url.startsWith('/') ? (
-                  <Link to={url} key={url}>
+                  <Link viewTransition to={url} key={url}>
                     {title}
                   </Link>
                 ) : (

@@ -18,7 +18,7 @@ export function Missing() {
     <>
       <SEO title="Page not found" description="The requested page could not be found." missing />
       <Intro title="404. Page not found">
-        <Link className="btn" to="/">
+        <Link viewTransition className="btn" to="/">
           Back to home
         </Link>
       </Intro>

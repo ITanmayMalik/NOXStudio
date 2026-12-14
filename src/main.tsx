@@ -1,12 +1,9 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import App from './App';
+import { createBrowserRouter, createRoutesFromElements, RouterProvider } from 'react-router-dom';
+import { studioRoutes } from './App';
 import './index.css';
 const root = document.getElementById('root')!;
-const site = (
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>
-);
+const router = createBrowserRouter(createRoutesFromElements(studioRoutes()));
+const site = <RouterProvider router={router} />;
 if (root.hasChildNodes()) hydrateRoot(root, site);
 else createRoot(root).render(site);
