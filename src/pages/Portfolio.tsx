@@ -4,6 +4,17 @@ import SEO from '../components/SEO';
 import { ProjectNote, ProjectScreen } from '../components/ProjectScreen';
 import { FEATURED_COUNT, PROJECTS } from '../constants';
 
+function Website({ id, site, title }: { id: string; site?: string; title: string }) {
+  return (
+    <a
+      className="text-link open-site"
+      aria-label={'View website for ' + title}
+      href={site ? 'https://' + site : '/portfolio/' + id + '/preview'}
+    >
+      View website
+    </a>
+  );
+}
 const filters = ['All', 'Branding', 'Web', 'Apps', 'Hosting', 'My projects'];
 export default function Portfolio() {
   const [filter, choose] = useState('All');
@@ -18,7 +29,7 @@ export default function Portfolio() {
     <>
       <SEO
         title="Design Portfolio | Alberta Branding, Web & Apps"
-        description="Browse my design portfolio, from a Kelowna café to a Vancouver ice cream shop. View the original NOX projects and explore the client page redesigns."
+        description="Browse my design portfolio, from a Kelowna café to a Vancouver ice cream shop. Explore the client homepages and view the original NOX projects."
       />
       <div className="wrap portfolio">
         <div className="portfolio-heading">
@@ -56,13 +67,16 @@ export default function Portfolio() {
                     {p.result}
                   </p>
                 )}
-                <Link
-                  to={'/portfolio/' + p.id}
-                  className="read-study"
-                  aria-label={'Read case study for ' + p.title}
-                >
-                  <span className="text-link">Read case study</span>
-                </Link>
+                <div className="case-links">
+                  <Link
+                    to={'/portfolio/' + p.id}
+                    className="read-study"
+                    aria-label={'Read case study for ' + p.title}
+                  >
+                    <span className="text-link">Read case study</span>
+                  </Link>
+                  <Website {...p} />
+                </div>
               </div>
             </article>
           ))}
@@ -73,11 +87,14 @@ export default function Portfolio() {
           <div className="wrap block more-work">
             <h2 className="section-head">More work</h2>
             {rest.map((p) => (
-              <Link className="row" key={p.id} to={'/portfolio/' + p.id}>
-                <span className="mono">{p.displayId}</span>
-                <h3>{p.title}</h3>
+              <div key={p.id} className="row">
+                <Link className="case-title" to={'/portfolio/' + p.id}>
+                  <span className="mono">{p.displayId}</span>
+                  <h3>{p.title}</h3>
+                </Link>
                 <p>{p.category}</p>
-              </Link>
+                <Website {...p} />
+              </div>
             ))}
           </div>
         </section>
