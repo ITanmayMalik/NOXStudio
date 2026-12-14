@@ -4,23 +4,6 @@ import Print from '../Print';
 import { Site, Save, Counter } from './Shared';
 
 const menus = {
-  coffee: {
-    brand: 'Coffee & Bakehouse',
-    city: 'Kelowna, BC',
-    link: 'Menu',
-    basket: 'My order',
-    rows: [
-      ['Coffee', 'Espresso', 'A short, concentrated cup.'],
-      ['Coffee', 'Flat white', 'Espresso with steamed milk.'],
-      ['Coffee', 'Iced latte', 'Cold milk and espresso over ice.'],
-      ['Bakery', 'Butter croissant', 'Layers of pastry with a crisp crust.'],
-      ['Bakery', 'Morning bun', 'Cinnamon sugar and orange zest.'],
-      ['Bakery', 'Almond slice', 'Ground almonds with a shortbread base.'],
-    ],
-    note: 'In the café',
-    message:
-      'A short coffee at the counter or a long breakfast at the table? Start with the drinks, then choose something from the bakery.',
-  },
   scoop: {
     brand: 'West Coast Scoops',
     city: 'Vancouver, BC',
@@ -57,37 +40,6 @@ const menus = {
 type Kind = keyof typeof menus;
 
 function FoodHero({ kind, choose }: { kind: Kind; choose: (v: string) => void }) {
-  if (kind === 'coffee')
-    return (
-      <header className="cafe-cover">
-        <div className="counter-title">
-          <span className="folio">Kelowna · British Columbia</span>
-          <h1>
-            Meet me
-            <br /> for <em>coffee.</em>
-          </h1>
-          <a className="under" href="#menu">
-            See the café menu ↓
-          </a>
-        </div>
-        <Print kind="coffee" />
-        <aside>
-          <p>
-            Espresso and fresh pastry in Kelowna. Pick something for the walk or stay for another cup.
-          </p>
-          <div>
-            {menus.coffee.rows
-              .filter((_, i) => i === 1 || i === 3)
-              .map(([cat, name, desc]) => (
-                <a key={name} href="#menu" onClick={() => choose(cat)}>
-                  <em>{name}</em>
-                  <span>{desc}</span>
-                </a>
-              ))}
-          </div>
-        </aside>
-      </header>
-    );
   if (kind === 'scoop')
     return (
       <header className="scoop-cover">
@@ -151,8 +103,7 @@ export default function Food({ id, kind }: { id: string; kind: Kind }) {
   const [option, choose] = useState('');
   const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
   const list = Object.entries(counts).filter(([, n]) => n > 0);
-  const options =
-    kind === 'coffee' ? ['Here', 'To go'] : kind === 'scoop' ? ['Cup', 'Cone'] : ['Whole', 'Sliced'];
+  const options = kind === 'scoop' ? ['Cup', 'Cone'] : ['Whole', 'Sliced'];
   const display = (name: string) => (
     <Counter name={name} count={counts[name] || 0} update={(n) => set({ ...counts, [name]: n })} />
   );
@@ -164,20 +115,14 @@ export default function Food({ id, kind }: { id: string; kind: Kind }) {
       city={data.city}
       links={[
         ['menu', data.link],
-        ['notes', kind === 'loaf' ? 'Bread care' : kind === 'scoop' ? 'Pairings' : 'Café'],
+        ['notes', kind === 'loaf' ? 'Bread care' : 'Pairings'],
         ['basket', data.basket + ' (' + total + ')'],
       ]}
     >
       <FoodHero kind={kind} choose={setFilter} />
       <section className="menu-board band" id="menu">
         <div>
-          <h2>
-            {kind === 'coffee'
-              ? 'At the counter'
-              : kind === 'scoop'
-                ? 'In the freezer'
-                : 'The bread list'}
-          </h2>
+          <h2>{kind === 'scoop' ? 'In the freezer' : 'The bread list'}</h2>
           <div className="choices">
             {['All', ...new Set(data.rows.map(([cat]) => cat))].map((cat) => (
               <button key={cat} aria-pressed={cat === filter} onClick={() => setFilter(cat)}>

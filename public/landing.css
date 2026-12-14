@@ -298,62 +298,6 @@
 .client .journal :focus-visible {
   outline-color: var(--stock);
 }
-/* Kelowna café: newspaper with a daily menu column */
-.coffee {
-  --stock: #fff7df;
-  --print: #462413;
-  --spot: #d8986e;
-}
-.coffee .mast,
-.coffee .food-row h3 {
-  font-style: italic;
-}
-.coffee nav {
-  border-bottom: 4px double;
-}
-.coffee .cafe-cover {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr 0.7fr;
-  gap: 3.2vw;
-  align-items: center;
-  padding: 5vw var(--edge);
-}
-.coffee h1 {
-  font-size: 7.9vw;
-  margin: 2vw 0;
-}
-.cafe-cover .print {
-  outline: 1px solid;
-  outline-offset: 7px;
-}
-.cafe-cover aside {
-  font-size: clamp(16px, 1.35vw, 26px);
-}
-.cafe-cover aside p {
-  font-family: var(--serif);
-  margin-bottom: 2vw;
-}
-.cafe-cover aside a {
-  display: grid;
-  justify-content: start;
-  border-top: var(--thin);
-  padding: 1.1vw 0;
-  gap: 0.5em;
-  font-size: var(--body);
-  width: 100%;
-}
-.cafe-cover aside em {
-  font: italic var(--sub) var(--serif);
-}
-.coffee .menu-board {
-  background: #f4e6c4;
-}
-.coffee .action {
-  background: #773414;
-}
-.coffee .menu-board h2 {
-  font-size: clamp(36px, 6vw, 105px);
-}
 /* Vancouver: flavour window */
 .scoop {
   --stock: #fff2d5;
@@ -994,11 +938,6 @@
   grid-template-columns: 1fr 2fr;
 }
 /* Trades */
-.pipe {
-  --stock: #f7faff;
-  --spot: #3474f2;
-  --print: #0b244c;
-}
 .network {
   --stock: #fafcff;
   --spot: #91baff;
@@ -1008,72 +947,6 @@
   --stock: #f3f2ff;
   --spot: #bba4ff;
   --print: #201943;
-}
-.pipe nav .mast {
-  letter-spacing: -0.04em;
-  font-weight: 870;
-}
-.pipe .pipe-cover {
-  background: #e1ebff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.8vw var(--edge);
-}
-.pipe .pipe-cover h1 {
-  font-size: 7vw;
-  font-weight: 880;
-  max-width: 14ch;
-}
-.pipe .pipe-cover p {
-  margin-bottom: 0;
-}
-.pipe .pipe-cover .print {
-  width: 25%;
-}
-.pipe .action,
-.pipe nav > div a:last-child {
-  background: #124dbd;
-  color: white;
-}
-.pipe .job-select {
-  padding: 3vw var(--edge);
-  background: #ffcf67;
-}
-.pipe .job-select h2 {
-  font-size: var(--sub);
-  letter-spacing: 0;
-}
-.pipe .job-select > div {
-  margin-top: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.pipe .job-select button {
-  flex: 1 1 23%;
-  display: grid;
-  justify-items: start;
-  text-align: left;
-  align-content: start;
-  padding: 1.5vw;
-  border: 2px solid;
-}
-.pipe .job-select strong {
-  font-size: var(--sub);
-  margin-bottom: 6px;
-}
-.pipe .job-select button[aria-pressed='true'] {
-  background: var(--print);
-  color: white;
-  border-color: var(--print);
-}
-.pipe #visit {
-  padding-block: 4vw;
-}
-.pipe #plan form {
-  border-left: 6px solid #124dbd;
-  padding-left: 3vw;
 }
 /* IT directory */
 .network .it-cover {
@@ -1334,25 +1207,6 @@
   .client .choices button {
     padding: 8px;
   }
-  .coffee .cafe-cover {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding-block: 30px;
-  }
-  .coffee h1 {
-    font-size: min(17vw, 84px);
-    margin: 18px 0 0;
-  }
-  .coffee .print {
-    width: min(96%, 350px);
-    justify-self: center;
-  }
-  .cafe-cover aside a {
-    padding: 18px 0;
-  }
-  .cafe-cover aside p {
-    margin-bottom: 22px;
-  }
   .scoop h1 {
     font-size: 13vw;
     text-align: left;
@@ -1532,37 +1386,6 @@
   .gallery-bar button,
   .proofs button {
     font-size: 14px;
-  }
-  .pipe .pipe-cover {
-    align-items: start;
-    padding-block: 30px;
-    position: relative;
-  }
-  .pipe .pipe-cover h1 {
-    font-size: 11vw;
-    max-width: 6ch;
-  }
-  .pipe .pipe-cover .print {
-    width: 32%;
-    position: absolute;
-    top: 10%;
-    right: var(--edge);
-  }
-  .pipe .pipe-cover p {
-    margin-bottom: 0;
-  }
-  .client.pipe nav > div a:last-child {
-    background: none;
-    color: inherit;
-  }
-  .pipe .job-select {
-    padding-block: 26px;
-  }
-  .pipe .job-select > div {
-    display: grid;
-  }
-  .pipe .job-select button {
-    padding: 12px;
   }
   .network .it-cover {
     display: block;

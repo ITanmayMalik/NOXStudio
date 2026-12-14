@@ -25,7 +25,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'The café’s menu and location were difficult to find on a phone.',
       work: 'I refreshed the identity and photographed the food and coffee. I also built the mobile menu and set up hosting.',
       functionality: 'The mobile menu shows what’s available and how to get to the café.',
-      alt: 'Kelowna café menu with a two-colour coffee cup illustration',
+      alt: 'Stillwater Coffee House with a flat white and croissant on a wooden table',
     },
     {
       id: 'nox-archive',
@@ -159,7 +159,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem: 'People looking for a plumber in a hurry had to search the old site for contact details.',
       work: 'I put the phone number and booking form first, rewrote the service pages and set up hosting.',
       functionality: 'Homeowners can check services and call or book from one screen.',
-      alt: 'Pipe wrench and job selector for Nashville Plumbing',
+      alt: 'Bendwell Plumbing with a plumber tightening a pipe connection',
     },
     {
       id: 'event-hosting',

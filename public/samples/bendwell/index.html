@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Bendwell Plumbing | Nashville, TN</title>
+    <link rel="stylesheet" href="plumbing.css" />
+    <link rel="preload" href="barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body id="top">
+    <a class="skip" href="#services">Skip to services</a>
+    <header>
+      <div class="mast">
+        <a href="#top" aria-label="Bendwell home"><img src="logo.svg" alt="Bendwell Plumbing" /></a>
+        <div class="phone"><span>Nashville, TN</span><strong>(615) 555-0146</strong></div>
+        <a class="action" href="#request">Plan a visit <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav aria-label="Plumbing">
+        <a href="#services">Services</a><a href="#compare">Before &amp; after</a
+        ><a href="#area">Service area</a><a href="#request">Visit checklist</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="statement">
+          <h1>Nashville<br />plumbing<br /><em>repairs.</em></h1>
+          <p>From a drip under the kitchen sink to a fixture replacement at work.</p>
+          <a href="#services" class="action">Find your service <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="work">
+          <img
+            src="repair.webp"
+            fetchpriority="high"
+            alt="A plumber tightening a pipe connection with a spanner"
+            width="1600"
+            height="1060"
+          />
+        </div>
+      </div>
+      <section class="service" id="services">
+        <div>
+          <small>Residential &amp; commercial</small>
+          <h2>What needs <br />fixing?</h2>
+          <p>Choose the closest match. You don’t need to know the name of the part.</p>
+        </div>
+        <div class="jobs">
+          <details open name="service">
+            <summary>Leaks &amp; dripping taps</summary>
+            <p>
+              Is the water coming from the spout, the handle or the cabinet below? Note whether it drips
+              when the tap is off.
+            </p>
+            <a href="#request">Prepare a repair visit →</a>
+          </details>
+          <details name="service">
+            <summary>Sink &amp; drain problems</summary>
+            <p>
+              Note which sink is slow to empty and whether other drains in the building are affected.
+            </p>
+            <a href="#request">Plan a drain visit →</a>
+          </details>
+          <details name="service">
+            <summary>Fixture installation</summary>
+            <p>
+              Replacing a faucet, sink or toilet? Keep the new model number handy and note whether the
+              old fixture is still in place.
+            </p>
+            <a href="#request">Plan an installation →</a>
+          </details>
+          <details name="service">
+            <summary>Commercial plumbing</summary>
+            <p>
+              List the affected fixtures, the hours someone can provide access and the best entrance for
+              tools and parts.
+            </p>
+            <a href="#request">Prepare a site visit →</a>
+          </details>
+        </div>
+      </section>
+      <section class="compare" id="compare">
+        <div class="compare-copy">
+          <small>Faucet repair</small>
+          <h2>Before &amp; after</h2>
+          <p>
+            A closed faucet should stop dripping. The second check is how the water flows when the handle
+            is open.
+          </p>
+          <p class="caption">Stock photos illustrate the two checks.</p>
+        </div>
+        <fieldset>
+          <legend>Compare the faucet checks</legend>
+          <input id="before" type="radio" name="check" checked /><label for="before">Before</label>
+          <input id="after" type="radio" name="check" /><label for="after">After</label>
+          <figure class="drip">
+            <img
+              loading="lazy"
+              src="drip.webp"
+              alt="A drop hanging from a closed faucet"
+              width="1120"
+              height="747"
+            />
+            <figcaption>Tap closed &nbsp; / &nbsp; Water still dripping</figcaption>
+          </figure>
+          <figure class="flow">
+            <img
+              loading="lazy"
+              src="flow.webp"
+              alt="An open faucet running into a basin"
+              width="1120"
+              height="747"
+            />
+            <figcaption>Tap open &nbsp; / &nbsp; Steady flow into the sink</figcaption>
+          </figure>
+        </fieldset>
+      </section>
+      <section id="area" class="area">
+        <img
+          src="copper.webp"
+          alt="A copper pipe being shaped in a vice"
+          loading="lazy"
+          width="920"
+          height="1380"
+        />
+        <div>
+          <small>Service area</small>
+          <h2>Nashville, TN</h2>
+          <p>
+            For a home or business in Nashville, have the nearest cross street ready for your call. For
+            an apartment or shared building, check who can arrange access to the plumbing.
+          </p>
+          <a href="#request">Get your visit checklist ↓</a>
+        </div>
+      </section>
+      <section class="request" id="request">
+        <div>
+          <small>Prepare for your call</small>
+          <h2>Plan a visit</h2>
+          <p>
+            Choose the job and location, then check what to have ready. This preview doesn’t send a
+            request or book an appointment.
+          </p>
+          <strong>(615) 555-0146</strong>
+        </div>
+        <div class="planner">
+          <label for="job">Type of work</label>
+          <select id="job">
+            <option value="repair">Leak or drip</option>
+            <option value="drain">Slow drain</option>
+            <option value="install">New fixture</option>
+          </select>
+          <label for="place">Property</label>
+          <select id="place">
+            <option value="house">House</option>
+            <option value="unit">Apartment</option>
+            <option value="work">Business</option>
+          </select>
+          <details>
+            <summary>Your call checklist</summary>
+            <ul>
+              <li class="repair">Where you see water and when it started</li>
+              <li class="drain">Which fixtures are slow to drain</li>
+              <li class="install">The fixture model and the room it’s going in</li>
+              <li class="house">Nearest cross street and access to the room</li>
+              <li class="unit">Unit number and building access contact</li>
+              <li class="work">Business hours and site access instructions</li>
+              <li>A time someone can meet the plumber</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <img src="logo.svg" alt="Bendwell Plumbing" /><span>Nashville, Tennessee</span
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
