@@ -99,12 +99,14 @@ export default function Services() {
       <Process />
       <section className="wrap block faq" id="questions">
         <Headline level={2}>Questions about quotes and services</Headline>
-        {questions.map(([question, answer]) => (
-          <details key={question}>
-            <summary>{question}</summary>
-            <p>{answer}</p>
-          </details>
-        ))}
+        <div className="faq-list">
+          {questions.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

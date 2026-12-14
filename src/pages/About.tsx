@@ -12,9 +12,9 @@ export default function About() {
         title="About"
         description="NOX Studio is part of The NOX Projects. I work directly with business owners and startups from Edmonton and Calgary."
       />
-      <section className="wrap hero">
+      <section className="wrap hero about-hero">
         <div className="hero-text">
-          <Headline>{'About the\nstudio.'}</Headline>
+          <Headline>About the studio.</Headline>
           <p className="lead">
             From Edmonton and Calgary, I work directly with business owners and startups in Alberta and
             around the world.
@@ -36,9 +36,9 @@ export default function About() {
               <p>
                 {
                   [
-                    'The parent company of NOX Studio.',
+                    'The parent company of NOX Studio. I built its website to bring the studio, NOX Afterhours and NOX Archive together.',
                     'A luxury streetwear label.',
-                    'A shared workspace for project documents, tasks and team chat.',
+                    'I built this workspace so teams can keep project files, tasks and conversations together on a phone or desktop.',
                   ][i]
                 }
               </p>
