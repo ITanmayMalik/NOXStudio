@@ -51,19 +51,6 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       alt: 'Seasonal ice cream flavours with photographs and order buttons',
     },
     {
-      id: 'stats-tracker',
-      title: 'Water polo tracker',
-      client: 'Water polo team',
-      location: 'EDMONTON, AB',
-      category: 'Web & App Development',
-      year: '2025',
-      problem: 'Generic score sheets left out the plays an Edmonton water polo team wanted to track.',
-      work: 'I used the coaches’ match notes to design a mobile score sheet with custom fields and a live leaderboard.',
-      result:
-        'Coaches can log plays from the pool deck. Players and families can follow the standings as they change.',
-      alt: 'A live water polo score sheet with controls for possession, shots and goals',
-    },
-    {
       id: 'photography-portfolio',
       title: 'Photography portfolio',
       client: 'Photographer',
