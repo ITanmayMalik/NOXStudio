@@ -23,6 +23,9 @@ ErrorDocument 404 /__RELEASE__/404.html
 
 <IfModule mod_headers.c>
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' __CSS_HASHES__; img-src 'self' data:; font-src 'self'; frame-ancestors 'self' https://thenoxprojects.com https://www.thenoxprojects.com; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+  <FilesMatch "\.xml$">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+  </FilesMatch>
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Content-Type-Options "nosniff"
