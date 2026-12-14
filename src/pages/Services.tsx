@@ -57,7 +57,7 @@ export default function Services() {
     <>
       <SEO
         title="Design & Software Development in Edmonton & Calgary"
-        description="I design brand kits and graphics, build websites and custom web apps, and offer managed hosting. See average rates and ask for a quote that fits your budget."
+        description="I design brand kits and graphics, build websites and apps for iOS, Android and the web, and offer managed hosting. See rates and request a quote."
       />
       <Intro title="Services">
         <p>

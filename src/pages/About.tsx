@@ -22,8 +22,8 @@ export default function About() {
             around the world.
           </p>
           <p className="lead">
-            I design brand kits and build websites and web apps. If a tool you use at work is missing a
-            feature, I can build it for you.
+            I design brand kits and build websites and apps for the web, iOS and Android. If a tool you
+            use at work is missing a feature, I can build it for you.
           </p>
         </div>
         <Showcase />

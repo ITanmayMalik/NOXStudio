@@ -62,7 +62,7 @@ export default function Contact() {
     <>
       <SEO
         title="Request a Design or Development Quote"
-        description="Request a quote for a brand kit, website, web app, custom software, graphic design or hosting. Use the form or email info@noxstdio.com. I’ll reply within 72 hours."
+        description="Request a quote for branding, a website, an iOS or Android app, a web app, custom software, design or hosting. I’ll reply within 72 hours."
       />
       <section className="wrap contact">
         <div>
@@ -122,7 +122,9 @@ export default function Contact() {
                 onChange={(e) => setCategory(e.target.value)}
               >
                 {categories.map((name) => (
-                  <option key={name}>{name}</option>
+                  <option key={name} value={name}>
+                    {name === 'Mobile apps' ? 'Mobile apps (iOS & Android)' : name}
+                  </option>
                 ))}
               </select>
               <label htmlFor="message">Project details</label>

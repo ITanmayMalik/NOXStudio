@@ -27,6 +27,18 @@ export const services = [
     rate: '$6,500 per build',
   },
   {
+    id: 'mobile-apps',
+    name: 'Mobile apps',
+    summary: 'I build iOS and Android apps that you can publish on the Apple App Store and Google Play.',
+    items: [
+      'Ordering and pickup apps',
+      'Booking and appointment requests',
+      'Companion apps for existing websites',
+    ],
+    time: 'Timeline based on scope',
+    rate: null,
+  },
+  {
     id: 'software-development',
     name: 'Web apps & software',
     summary:

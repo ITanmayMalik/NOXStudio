@@ -20,6 +20,10 @@ export const questions = [
     'Yes, if the site includes content management. I can show your team how to make changes.',
   ],
   [
+    'Can you build an app for both iOS and Android?',
+    'Yes. I can build for either platform or both. Tell me what people should be able to do in the app and whether it needs to work with your existing website or software.',
+  ],
+  [
     'Can you rebuild a feature from another app?',
     'Yes. For example, if your team likes how one app tracks orders but needs different approval steps, I can build that feature around your process.',
   ],
