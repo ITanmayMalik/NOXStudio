@@ -23,6 +23,11 @@
   }
 }
 
+/* Intrinsic dimensions reserve space. Individual photo crops take precedence. */
+:where(img) {
+  height: auto;
+}
+
 /* Keep reserved SVG proportions at the responsive logo width. */
 img[src='logo.svg'] {
   height: auto;

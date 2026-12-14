@@ -1,23 +1,40 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, mkdirSync, writeFileSync, cpSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, writeFileSync, cpSync } from 'node:fs';
+import { styleHashes } from './styleHashes.ts';
 import { categories } from '../src/quote.ts';
 
 // Keep this separate from the Express build. The web host runs PHP, not Node.
 const read = (path) => readFileSync(path, 'utf8');
-const release = 'studio-' + createHash('sha256')
-  .update(read('dist/index.html'))
-  .update(read('hosting/quote.php.in'))
-  .update(JSON.stringify(categories))
-  .digest('hex').slice(0, 12);
+// A new sitemap, photo or LLM document must also create a distinct release.
+const build = createHash('sha256');
+for (const file of readdirSync('dist', { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile())
+  .map((entry) => (entry.parentPath + '/' + entry.name).replaceAll('\\', '/'))
+  .sort()) {
+  build.update(file).update(createHash('sha256').update(readFileSync(file)).digest());
+}
+const release =
+  'studio-' +
+  build
+    .update(read('hosting/htaccess.in'))
+    .update(read('hosting/quote.php.in'))
+    .update(JSON.stringify(categories))
+    .digest('hex')
+    .slice(0, 12);
 const target = '.hostinger/' + release;
-const css = read('dist/index.html').match(/<style>([\s\S]*?)<\/style>/)?.[1];
-if (!css) throw Error('Build with npm run build first');
-const hash = createHash('sha256').update(css).digest('base64');
+const hashes = styleHashes();
 mkdirSync(target, { recursive: true });
 cpSync('dist', target, { recursive: true });
-writeFileSync(target + '/quote.php', read('hosting/quote.php.in').replace('__CATEGORIES__', () =>
-  JSON.stringify(categories).replaceAll('$', '\\$')
-));
-writeFileSync('.hostinger/active.htaccess', read('hosting/htaccess.in')
-  .replaceAll('__RELEASE__', release).replace('__CSS_HASH__', hash));
+writeFileSync(
+  target + '/quote.php',
+  read('hosting/quote.php.in').replace('__CATEGORIES__', () =>
+    JSON.stringify(categories).replaceAll('$', '\\$'),
+  ),
+);
+writeFileSync(
+  '.hostinger/active.htaccess',
+  read('hosting/htaccess.in')
+    .replaceAll('__RELEASE__', release)
+    .replace('__CSS_HASHES__', hashes.join(' ')),
+);
 console.log(release);

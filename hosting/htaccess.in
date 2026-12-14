@@ -7,10 +7,12 @@ RewriteRule \.(zip|bak|log|env)$ - [F,L,NC]
 RewriteRule ^(?:portfolio/(?:stats-tracker|website-redesign(?:/preview)?)|samples/nodal/index\.html)/?$ /portfolio [R=301,L]
 RewriteRule ^studio-[a-f0-9]+/ - [L]
 RewriteRule ^api/quote/?$ __RELEASE__/quote.php [L]
-RewriteCond %{HTTP:Accept} text/markdown [NC]
-RewriteRule ^(portfolio(?:/.*)?)$ __RELEASE__/llms-full.txt [L]
-RewriteCond %{HTTP:Accept} text/markdown [NC]
-RewriteRule ^ __RELEASE__/llms.txt [L]
+# Offer Markdown for page requests only. Explicit file URLs always keep their own content.
+RewriteCond %{HTTP:Accept} (^|,)[[:space:]]*text/markdown([,;]|$) [NC]
+RewriteCond %{DOCUMENT_ROOT}/__RELEASE__/$1/index.html -f
+RewriteRule ^([a-z0-9-]+(?:/[a-z0-9-]+)?)/?$ __RELEASE__/llms-full.txt [L]
+RewriteCond %{HTTP:Accept} (^|,)[[:space:]]*text/markdown([,;]|$) [NC]
+RewriteRule ^(?:index\.html)?$ __RELEASE__/llms.txt [L]
 RewriteRule ^index\.md$ __RELEASE__/llms.txt [L]
 RewriteRule ^(?:index\.html)?$ __RELEASE__/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/__RELEASE__/$1/index.html -f
@@ -20,11 +22,14 @@ RewriteRule ^([a-zA-Z0-9_./-]+\.[a-zA-Z0-9]+)$ __RELEASE__/$1 [L]
 ErrorDocument 404 /__RELEASE__/404.html
 
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'sha256-__CSS_HASH__'; img-src 'self' data:; font-src 'self'; frame-ancestors 'self' https://thenoxprojects.com https://www.thenoxprojects.com; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' __CSS_HASHES__; img-src 'self' data:; font-src 'self'; frame-ancestors 'self' https://thenoxprojects.com https://www.thenoxprojects.com; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  <FilesMatch "\.(html|txt)$">
+    Header merge Vary Accept
+  </FilesMatch>
   <FilesMatch "\.woff2$">
     Header set Access-Control-Allow-Origin "*"
   </FilesMatch>

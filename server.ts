@@ -2,7 +2,7 @@ import express from 'express';
 import compression from 'compression';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
-import { createHash } from 'node:crypto';
+import { styleHashes } from './hosting/styleHashes.ts';
 import { quoteRoute } from './quotes.ts';
 import path from 'path';
 import fs from 'fs';
@@ -14,22 +14,13 @@ async function startServer() {
 
   const proxy = process.env.TRUST_PROXY || 'loopback';
   app.set('trust proxy', proxy);
-  const css = production
-    ? fs.readFileSync('dist/index.html', 'utf8').match(/<style>([\s\S]*?)<\/style>/)?.[1]
-    : '';
-  const styleHash =
-    "'sha256-" +
-    createHash('sha256')
-      .update(css || '')
-      .digest('base64') +
-    "'";
   app.use(
     helmet({
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
           scriptSrc: production ? ["'self'"] : ["'self'", "'unsafe-inline'"],
-          styleSrc: ["'self'", production ? styleHash : "'unsafe-inline'"],
+          styleSrc: ["'self'", ...(production ? styleHashes() : ["'unsafe-inline'"])],
           fontSrc: ["'self'"],
           imgSrc: ["'self'", 'data:'],
           connectSrc: production ? ["'self'"] : ["'self'", 'ws:'],
@@ -88,7 +79,9 @@ async function startServer() {
     // Static reads should not consume the page and API request budget.
     skip: (req) =>
       (req.method === 'GET' || req.method === 'HEAD') &&
-      /^\/(?:assets\/|work\/|samples\/[a-z]+\/)?[\w.-]+\.(?:avif|webp|png|ico|svg|woff2|css|js)$/.test(req.path),
+      /^\/(?:assets\/|work\/|samples\/[a-z]+\/)?[\w.-]+\.(?:avif|webp|png|ico|svg|woff2|css|js)$/.test(
+        req.path,
+      ),
     standardHeaders: true,
     legacyHeaders: false,
     message: 'Too many requests from this IP, please try again later',
@@ -109,42 +102,21 @@ async function startServer() {
     (_req, res) => res.redirect(308, '/portfolio'),
   );
 
-  // 3. Content Negotiation and Markdown Routing for AI bots / LLMs
+  // Keep sitemaps, robots and explicit LLM files independent of content negotiation.
   app.use((req, res, next) => {
-    const acceptHeader = req.headers.accept || '';
-    const isMarkdownAccept = acceptHeader.toLowerCase().includes('text/markdown');
-    const url = req.url.split('?')[0].toLowerCase();
-
-    if (isMarkdownAccept || url.endsWith('.md')) {
-      const getMarkdownPath = (filename: string) => {
-        const distPath = path.join(process.cwd(), 'dist', filename);
-        const publicPath = path.join(process.cwd(), 'public', filename);
-        if (fs.existsSync(distPath)) {
-          return distPath;
-        }
-        return publicPath;
-      };
-
-      if (
-        url === '/' ||
-        url === '/index.html' ||
-        url.includes('/index.md') ||
-        url.includes('/llms.txt')
-      ) {
-        res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
-        return res.sendFile(getMarkdownPath('llms.txt'));
-      }
-
-      if (url.startsWith('/portfolio') || url.includes('/llms-full.txt')) {
-        res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
-        return res.sendFile(getMarkdownPath('llms-full.txt'));
-      }
-
-      // Default fallback markdown
-      res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
-      return res.sendFile(getMarkdownPath('llms.txt'));
-    }
-    next();
+    if (!['GET', 'HEAD'].includes(req.method)) return next();
+    const route = req.path.toLowerCase().replace(/\/$/, '');
+    const home = !route || route === '/index.html' || route === '/index.md';
+    const page =
+      /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(route) &&
+      fs.existsSync(path.join('dist', route, 'index.html'));
+    if (!home && !page) return next();
+    res.vary('Accept');
+    if (route !== '/index.md' && !/(^|,)\s*text\/markdown([,;]|$)/i.test(req.get('Accept') ?? ''))
+      return next();
+    const file = home ? 'llms.txt' : 'llms-full.txt';
+    res.type('text/markdown; charset=utf-8');
+    return res.sendFile(path.resolve(production ? 'dist' : 'public', file));
   });
 
   // Gzip compression for all responses

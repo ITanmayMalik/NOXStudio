@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build && tsx prerender.tsx",
+    "search": "tsx search.ts",
+    "build": "npm run search && vite build && tsx prerender.tsx",
     "preview": "node server.ts --production",
     "start": "node server.ts --production",
     "clean": "rm -rf dist",

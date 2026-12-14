@@ -20,7 +20,15 @@
     </header>
     <main>
       <section class="banner">
-        <img src="cut.webp" alt="Bread cut on a wooden table with a bread knife" />
+        <img
+          fetchpriority="high"
+          width="1920"
+          height="1280"
+          src="cut.webp"
+          srcset="cut-small.webp 680w, cut.webp 1920w"
+          sizes="100vw"
+          alt="Bread cut on a wooden table with a bread knife"
+        />
         <h1>Good morning,<br />Plano.</h1>
       </section>
       <section id="bake">
@@ -35,7 +43,16 @@
         </ul>
       </section>
       <section id="pickup">
-        <img src="bread.webp" alt="Fresh loaves stacked after baking" />
+        <img
+          loading="lazy"
+          fetchpriority="low"
+          width="1200"
+          height="1800"
+          src="bread.webp"
+          srcset="bread-small.webp 600w, bread.webp 1200w"
+          sizes="100vw"
+          alt="Fresh loaves stacked after baking"
+        />
         <div>
           <h2>Plan a pickup</h2>
           <p>Choose a window to see what will be out of the oven by then.</p>
@@ -47,7 +64,16 @@
         </div>
       </section>
       <section id="mill">
-        <img src="flour.webp" alt="Hands kneading floured dough" />
+        <img
+          loading="lazy"
+          fetchpriority="low"
+          width="1920"
+          height="1281"
+          src="flour.webp"
+          srcset="flour-small.webp 680w, flour.webp 1920w"
+          sizes="100vw"
+          alt="Hands kneading floured dough"
+        />
         <div>
           <h2>From starter to crust</h2>
           <p>
@@ -55,7 +81,16 @@
             the top so the loaf can open as it bakes.
           </p>
         </div>
-        <img src="oven.webp" alt="A loaf browning in the oven" />
+        <img
+          loading="lazy"
+          fetchpriority="low"
+          width="1200"
+          height="1799"
+          src="oven.webp"
+          srcset="oven-small.webp 600w, oven.webp 1200w"
+          sizes="100vw"
+          alt="A loaf browning in the oven"
+        />
       </section>
     </main>
     <footer>Proof &amp; Grain • Plano, Texas <a href="#top">Back to top</a></footer>

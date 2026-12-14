@@ -1,23 +1,120 @@
 # NOX Studio
 
-I design brands and build websites, mobile apps, web apps and custom software for small businesses and startups in Alberta and around the world. I work from Calgary and Edmonton, Canada.
+> NOX Studio designs brand kits and builds websites, mobile apps, web apps and custom software for small businesses and startups. Based in Calgary and Edmonton, Alberta, Canada, the studio works with clients locally and worldwide.
 
 NOX Studio’s parent company is [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is a workspace app.
 
 ## Services
 
-01. I can deliver a full brand kit with logos, typography, colours, brand guidelines and social assets, or quote for individual pieces.
-02. Websites include custom design, responsive development, content management and search optimisation.
-03. I build mobile apps for iOS and Android that you can publish on the Apple App Store and Google Play.
-04. I build web apps and custom business software. I can add or rebuild features in existing tools.
-05. Graphic design covers print, product graphics, presentations and social content.
-06. Managed hosting includes security monitoring, weekly backups, performance checks and support.
+[Services and rates](https://www.noxstdio.com/services). All prices are negotiable. I’ll confirm the scope, price and timeline before I start. After launch, I hand over the files.
 
-All prices are negotiable. I’ll confirm the scope, price and timeline before I start. After launch, I hand over the files.
+### [Branding](https://www.noxstdio.com/services#branding)
+I can build a full brand kit, write guidelines for your existing brand or design just the pieces you need.
+- Primary and secondary logos
+- Typography and colour palette
+- Brand guidelines with examples for print and web
+- Art direction and social media kit
+Average rate: $5,000 per project.
+Timing: 1–2 weeks.
+
+### [Websites](https://www.noxstdio.com/services#website-developing)
+I build fast websites your team can update.
+- Page structure and interface design
+- Responsive development
+- Content management
+- Search and performance optimisation
+Average rate: $6,500 per build.
+Timing: 1–2 weeks.
+
+### [Mobile apps](https://www.noxstdio.com/services#mobile-apps)
+I build iOS and Android apps that you can publish on the Apple App Store and Google Play.
+- Ordering and pickup apps
+- Booking and appointment requests
+- Companion apps for existing websites
+Custom quote.
+Timing: Timeline based on scope.
+
+### [Web apps & software](https://www.noxstdio.com/services#software-development)
+I build custom web apps and business software. If you only need one feature added or rebuilt, I can do that too.
+- Customer portals
+- Internal tools for tracking orders and approvals
+- New or rebuilt features for existing apps
+Custom quote.
+Timing: Timeline based on scope.
+
+### [Graphic design](https://www.noxstdio.com/services#graphic-design)
+I use your brand guidelines to design print pieces, presentations and social posts.
+- Social posts and feed layouts
+- Product graphics, print and brand assets
+- Creative direction and posting strategy
+- Monthly content calendar
+Average rate: $2,000 per month.
+Timing: Ongoing support.
+
+### [Managed hosting](https://www.noxstdio.com/services#managed-hosting)
+I host your site. If you need help, you can contact me directly.
+- Website hosting
+- Security monitoring
+- Weekly backups and speed checks
+- Direct support
+Average rate: $99 per month.
+Timing: Ongoing.
+
+## Service questions
+
+[Common questions](https://www.noxstdio.com/services#questions)
+
+### Where does NOX Studio work?
+
+I work from Edmonton and Calgary with small businesses and startups in Alberta and beyond.
+
+### What’s in a full brand kit?
+
+You get primary and secondary logos, a colour palette, typography and social media assets. The brand guidelines show your team which logo to use, how much space to leave around it and how to use the colours and type together.
+
+### Can I order part of a brand kit?
+
+Yes. If you already have a logo and only need brand guidelines, I’ll quote for the guide alone. You can also start with just a logo.
+
+### Can you redesign an existing website?
+
+Yes. Send me the link and tell me which pages your customers use most.
+
+### Can my team edit the website?
+
+Yes, if the site includes content management. I can show your team how to make changes.
+
+### Can you build an app for both iOS and Android?
+
+Yes. I can build for either platform or both. Tell me what people should be able to do in the app and whether it needs to work with your existing website or software.
+
+### Can you rebuild a feature from another app?
+
+Yes. For example, if your team likes how one app tracks orders but needs different approval steps, I can build that feature around your process.
+
+### How long does a project take?
+
+A brand identity or website usually takes one to two weeks. I’ll confirm the timing once I know what you need.
+
+### Do you design for print and social media?
+
+Yes. I use your brand guidelines for print, presentations, product graphics and social posts.
+
+### What does managed hosting include?
+
+Hosting includes security monitoring, weekly backups, speed checks and direct support.
+
+### How much will my project cost?
+
+The rates above are averages. All prices are negotiable. Tell me what you need most and what you can spend, and I’ll explain what I can include.
+
+### How do I request a quote?
+
+Use the form or email info@noxstdio.com. Tell me about the project, your deadline and any budget you have in mind. I’ll reply within 72 hours.
 
 ## Projects
 
-I host every site in this portfolio. I changed client names and rebuilt the client landing pages for this portfolio. NOX Archive and The NOX Projects are my own work.
+I host every site in [my portfolio](https://www.noxstdio.com/portfolio). The client homepages use changed names, logos and stock photography to protect client identities. NOX Archive and The NOX Projects are my own work.
 
 - [Café identity & site](https://www.noxstdio.com/portfolio/cafe-upgrade). I refreshed the identity and photographed the food and coffee. I also built the mobile menu and set up hosting.
 - [NOX Archive](https://www.noxstdio.com/portfolio/nox-archive). I built NOX Archive around a shared project view, with documents, tasks and team chat in the same workspace.
@@ -39,11 +136,7 @@ I host every site in this portfolio. I changed client names and rebuilt the clie
 
 ## Policies
 
-- https://www.noxstdio.com/terms
-- https://www.noxstdio.com/privacy
-- https://www.noxstdio.com/acceptable-use
-- https://www.noxstdio.com/cookie-notice
-
-## Service questions
-
-[Common questions](https://www.noxstdio.com/services#questions) about scope, timelines, hosting and quotes.
+- [Terms of Service](https://www.noxstdio.com/terms)
+- [Privacy Policy](https://www.noxstdio.com/privacy)
+- [Acceptable Use](https://www.noxstdio.com/acceptable-use)
+- [Cookie Notice](https://www.noxstdio.com/cookie-notice)

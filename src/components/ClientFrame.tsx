@@ -22,6 +22,7 @@ export function ClientFrame({ id, standalone = false }: { id: string; standalone
       className={standalone ? 'full-sample' : 'live-sample'}
       title={site.name + ' interactive homepage'}
       src={'/samples/' + site.folder + '/index.html'}
+      loading={standalone ? 'eager' : 'lazy'}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
     />
@@ -31,6 +32,7 @@ export function ClientFrame({ id, standalone = false }: { id: string; standalone
       <>
         <title>{site.name}</title>
         <meta name="robots" content="noindex,nofollow" />
+        <h1 className="sr">{site.name} interactive homepage</h1>
         {frame}
       </>
     );

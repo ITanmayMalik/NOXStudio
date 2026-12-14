@@ -1,12 +1,28 @@
 @font-face {
   font-family: Display;
   src: url(archivo-black.woff2) format('woff2');
-  font-display: swap;
+  font-display: optional;
+}
+@font-face {
+  font-family: DisplayFallback;
+  src: local('Arial Black'), local('Impact'), local('Arial');
+  ascent-override: 107%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
 }
 @font-face {
   font-family: Text;
   src: url(roboto-mono.woff2) format('woff2');
-  font-display: swap;
+  font-display: optional;
+}
+@font-face {
+  font-family: TextFallback;
+  src: local('Consolas'), local('Courier New'), local('DejaVu Sans Mono');
+  ascent-override: 105%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+  size-adjust: 109%;
 }
 * {
   box-sizing: border-box;
@@ -24,6 +40,9 @@ h2,
 h3 {
   font:
     normal 1em/1 Display,
+    DisplayFallback,
+    Impact,
+    'Arial Black',
     sans-serif;
 }
 img {
@@ -69,7 +88,9 @@ input:focus-visible {
 body {
   font:
     16px/1.45 Text,
-    sans-serif;
+    TextFallback,
+    ui-monospace,
+    monospace;
 }
 body {
   background: #0d0e0e;
@@ -91,6 +112,7 @@ footer {
 }
 .logo {
   width: clamp(160px, 19vw, 360px);
+  aspect-ratio: 464 / 78;
 }
 nav {
   gap: 3vw;
@@ -102,12 +124,22 @@ a {
 a:hover {
   color: #dcff40;
 }
+nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0;
+  white-space: nowrap;
+}
 .ticker {
   background: #dcff40;
   color: #0d0e0e;
   overflow: hidden;
   position: relative;
-  font: italic clamp(20px, 2.2vw, 50px)/1.6 Display;
+  font: italic clamp(20px, 2.2vw, 50px)/1.6 Display, DisplayFallback, sans-serif;
+  height: calc(clamp(20px, 2.2vw, 50px) * 1.6);
+  display: flex;
+  align-items: center;
 }
 .ticker div {
   width: max-content;
@@ -162,9 +194,10 @@ h1 span,
   text-transform: uppercase;
 }
 time {
-  font: 4.4vw/1.1 Display;
+  font: 4.4vw/1.1 Display, DisplayFallback, sans-serif;
   letter-spacing: -0.06em;
   display: block;
+  height: calc(4.4vw * 1.1);
 }
 h2 {
   font-size: 9vw;
@@ -224,11 +257,15 @@ main > img {
     font-size: 13px;
     gap: 12px;
   }
+  nav a {
+    height: 44px;
+  }
   .logo {
     width: 34vw;
   }
   .ticker {
     line-height: 2.2;
+    height: calc(clamp(20px, 2.2vw, 50px) * 2.2);
   }
   #release {
     display: flex;
@@ -257,6 +294,7 @@ main > img {
   }
   time {
     font-size: 10vw;
+    height: calc(10vw * 1.1);
   }
   #kit,
   #fit {

@@ -1,5 +1,6 @@
 import ProjectDetail from './src/pages/ProjectDetail';
 import Landing from './src/pages/Landing';
+import { clientSites } from './src/components/ClientFrame';
 import { PROJECTS } from './src/constants';
 import Terms from './src/pages/Terms';
 import Privacy from './src/pages/Privacy';
@@ -10,10 +11,27 @@ import { renderToString } from 'react-dom/server';
 import { Routes, StaticRouter } from 'react-router-dom';
 import { studioRoutes } from './src/App';
 
-const template = readFileSync('dist/index.html', 'utf8').replace(
-  /<link rel="stylesheet"[^>]+href="(\/assets\/[^" ]+\.css)"[^>]*>/g,
-  (_, file) => '<style>' + readFileSync('dist' + file, 'utf8') + '</style>',
-);
+const scrollbars = readFileSync('dist/scrollbars.css', 'utf8').replaceAll('\r\n', '\n');
+const template = readFileSync('dist/index.html', 'utf8')
+  .replace('<link rel="stylesheet" href="/scrollbars.css" />', '')
+  .replace(
+    /<link rel="stylesheet"[^>]+href="(\/assets\/[^" ]+\.css)"[^>]*>/g,
+    (_, file) => '<style>' + scrollbars + readFileSync('dist' + file, 'utf8') + '</style>',
+  );
+// Give the frame its final layout on first paint, even with a slow CSS request.
+for (const { folder } of Object.values(clientSites)) {
+  const dir = 'dist/samples/' + folder + '/';
+  const html = readFileSync(dir + 'index.html', 'utf8')
+    .replace('<link rel="stylesheet" href="/scrollbars.css" />', '')
+    .replace(
+      /<link rel="stylesheet" href="([a-z-]+\.css)" \/>/,
+      (_, file) =>
+        '<style>' + readFileSync(dir + file, 'utf8').replaceAll('\r\n', '\n') + scrollbars + '</style>',
+    );
+  if (!html.includes('<style>')) throw Error('Missing sample stylesheet in ' + folder);
+  writeFileSync(dir + 'index.html', html);
+}
+
 const routes = Array.from(
   readFileSync('public/sitemap.xml', 'utf8').matchAll(/<loc>(.*?)<\/loc>/g),
   (match) => new URL(match[1]).pathname,
