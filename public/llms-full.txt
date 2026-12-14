@@ -1,81 +1,41 @@
-# NOX Projects - Comprehensive LLM / Markdown Mirror
+# NOX Studio
 
-**NOX Projects** is the parent company of two primary trade entities:
-1. **NOX Studio** (Primary Trade): A premier branding and web design studio providing high-end identity development, specialized UI/UX website creation, graphic design, and managed web hosting.
-2. **NOX Afterhours** (Secondary Trade): An experimental, specialized creative and out-of-hours design initiative. Focused on cutting-edge digital experiences and unconstrained visual strategy outside of standard client parameters.
+NOX Studio designs identities and builds websites for small businesses and startups in Alberta and around the world. Our studio works from Calgary and Edmonton, Canada.
 
----
+Our parent company is [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is at noxarchive.ca.
 
-## 1. About NOX Studio
+## Services
 
-NOX Studio is proudly engineered in Alberta, Canada—operating out of Calgary and Edmonton—while serving a global client base. 
+01. Branding includes logo files, typography, colour, guidelines and social assets.
+02. Websites include custom design, responsive development, content management and search optimisation.
+03. Graphic design covers print, product graphics, presentations and social content.
+04. Managed hosting includes security monitoring, weekly backups, performance checks and support.
 
-Our core directive: "Structured design for your business." We believe in precision, honest communication, and creating real utility.
-We work with both Small to Mid-Size Businesses seeking to professionalize their digital presence and High-Growth Startups needing rapid scaling capabilities.
+We start with discovery, agree on a strategy, design and test the work, then launch and hand it over.
 
-### Ethics & Values
-- **Precision First:** We skip the design fluff and get straight to building visual systems that actually work.
-- **Focus:** We focus on what matters to your brand and cut out the rest, ensuring clarity across every touchpoint.
-- **Direct Communication:** We give you what you need, not what you want to hear. If a request won't help your business, we'll tell you.
-- **Strategic Clarity:** We strip away the noise to find the core message.
-- **Professional Craft:** We treat our work like a trade. We show up, we execute at a high level, and we deliver on our promises.
+## Projects
 
----
+- [Apparel identity](https://www.noxstdio.com/portfolio/brand-identity) — We defined the audience and message, then designed a logo, colour palette and guidelines for social posts.
+- [Technology website](https://www.noxstdio.com/portfolio/website-redesign) — We grouped the services by customer need and built a responsive site with a chatbot for common questions.
+- [Water polo tracker](https://www.noxstdio.com/portfolio/stats-tracker) — We worked from the coaches’ match notes to build a mobile web app with custom fields and a live leaderboard.
+- [Startup website](https://www.noxstdio.com/portfolio/startup-marketing) — We rebuilt the identity and site around what the product does for its users. We also moved the site to managed hosting ahead of a funding announcement.
+- [Café identity & site](https://www.noxstdio.com/portfolio/cafe-upgrade) — We refreshed the identity, photographed the food and coffee, and built a mobile menu. We also took on hosting.
+- [Photography portfolio](https://www.noxstdio.com/portfolio/photography-portfolio) — We organised the archive into sets and built a gallery, booking flow and companion app.
+- [Plumbing website](https://www.noxstdio.com/portfolio/plumbing-service) — We brought the phone number and booking form to the top of the page, rewrote the service pages and set up hosting.
+- [Clothing store & app](https://www.noxstdio.com/portfolio/clothingsite-toronto) — We rebuilt the shop and created a mobile app with large product photos and a shorter checkout.
+- [Bakery ordering app](https://www.noxstdio.com/portfolio/artisan-bakery) — We refreshed the bakery’s identity and built a website and app for advance orders. We trained the team and set up hosting.
+- [Event bookings](https://www.noxstdio.com/portfolio/event-hosting) — We simplified the enquiry steps, updated the visual identity and moved the platform to managed hosting.
+- [Ice cream preorders](https://www.noxstdio.com/portfolio/vancouver-ice-cream) — We organised the flavours into a photo catalogue and built a mobile ordering app alongside the site and hosting.
+- [LA clothing label](https://www.noxstdio.com/portfolio/la-clothing-brand) — We developed the identity, planned the launch posts and built a storefront around large photographs of fabric and fit.
+- [Catering enquiries](https://www.noxstdio.com/portfolio/catering-service-edmonton) — We built a menu builder and enquiry form, then moved the site to managed hosting.
 
-## 2. Services Breakdown
+## Contact
 
-We approach every project with a four-step framework: Discovery, Strategy/Scoping, Design/Drafting, and Result/Precision.
+[Get a quote](https://www.noxstdio.com/contact) or email info@noxstdio.com. We reply within 72 hours.
 
-### 01. Branding
-**Outcome:** Establishing a visual voice that commands attention.
-We help you figure out what your business actually stands for. It's more than just a logo - it's about creating a language that tells your story clearly.
-- **Deliverables:** Primary & Secondary Logos, Type System & Color Palette, Visual Direction, Brand Guidelines, Social Media Kits.
-- **Timeline:** 1-2 Weeks
+## Policies
 
-### 02. Website Developing
-**Outcome:** Websites that actually work and convert.
-We build websites that are fast, easy to use, and designed to help you connect with your customers. 
-- **Deliverables:** Custom UI/UX Design, Responsive Development, CMS Integration, SEO Foundation, Performance Optimization.
-- **Timeline:** 1-2 Weeks
-
-### 03. Graphic Design
-**Outcome:** Content that people actually want to look at.
-Whether it's for your feed or a physical flyer, we create content that resonates. We also manage user-generated content to build community trust.
-- **Deliverables:** Social Content Suite, Print Design, Content Strategy, Monthly Content Calendar, Video Editing.
-- **Timeline:** Active Support Ongoing
-
-### 04. Managed Hosting
-**Outcome:** Infrastructure that stays live and fast.
-We don't just build it; we make sure it stays live. We handle the technical heavy lifting of hosting so you can focus on running your business locally.
-- **Deliverables:** Ultra-fast Hosting, Security Monitoring, Weekly Backups, Speed Audits, Direct Support.
-- **Timeline:** Simple Monthly Rate
-
----
-
-## 3. Notable Portfolio & Case Studies
-
-NOX Studio builds across industries—from heavy mechanical to artistic portfolios. Here are highlights of our previous work:
-
-- **Brand Identity Revamp (Florida, USA):** Scaled a clothing brand from zero to +245k loyal followers through distinct visual aesthetics and solid content strategy.
-- **Startup Marketing Engine (Remote / Canada):** Built a high-performance marketing site with a massive 24% conversion rate increase and <1s load speed for a scaling tech firm.
-- **Website Redesign (Calgary, AB):** Revamped an online presence for a tech company resulting in +60% traffic and +32% consultations booked.
-- **Custom Sports Stats Tracker (Edmonton, AB):** Web and app development for a competitive water polo sports league tracking custom performance metrics flawlessly.
-- **Ice Cream Shop Digital Experience (Vancouver, BC):** A mobile-first ordering app and visual website handling peak season traffic efficiently.
-- **LA Clothing Brand Identity (Los Angeles, CA):** Designed a minimalist web experience helping a new apparel brand land 20,000 targeted followers and an 80% sell-out on debut.
-- **Event Hosting Platform (Dallas, TX):** Managed hosting platform providing 24/7 uptime for luxury corporate event bookings.
-
----
-
-## 4. Testimonials & Feedback
-
-"NOX Studio delivered exactly what we needed. They didn't just build a site, they built a system that matches our workflow perfectly." 
-— **Luke Marks**, Founder - Tech Startup
-
----
-
-## 5. Get in Touch
-- **Local Contact:** Calgary, AB & Edmonton, AB / Canada
-- **Current Status:** Accepting new projects. Response time <72 hours.
-- **Email Inquiries:** info@noxstdio.com
-- **Socials:** Instagram, LinkedIn (Connect via site link).
-- **Domain:** [noxstdio.com](https://noxstdio.com)
+- https://www.noxstdio.com/terms
+- https://www.noxstdio.com/privacy
+- https://www.noxstdio.com/acceptable-use
+- https://www.noxstdio.com/cookie-notice
