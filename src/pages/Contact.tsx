@@ -1,3 +1,4 @@
+import { issue, limits, type Field } from '../quote';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
@@ -17,11 +18,10 @@ export default function Contact() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     const issues: Record<string, string> = {};
-    if (String(formData.get('name')).trim().length < 2) issues.name = 'Enter your full name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(formData.get('email'))))
-      issues.email = 'That email does not look right. Check it and try again.';
-    if (String(formData.get('message')).trim().length < 10)
-      issues.message = 'Tell us a little more in at least 10 characters.';
+    for (const field of Object.keys(limits) as Field[]) {
+      const error = issue(field, String(formData.get(field)));
+      if (error) issues[field] = error;
+    }
     setErrors(issues);
     const first = Object.keys(issues)[0];
     if (first) {
@@ -42,11 +42,16 @@ export default function Contact() {
       set('error');
     }
   }
-  function field(name: string) {
+  function field(name: Field) {
     return {
       id: name,
       name,
       required: true,
+      maxLength: limits[name],
+      onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const error = issue(name, e.currentTarget.value);
+        setErrors((prev) => ({ ...prev, [name]: error }));
+      },
       'aria-invalid': Boolean(errors[name]),
       'aria-describedby': errors[name] ? name + '-error' : undefined,
     };
@@ -73,7 +78,13 @@ export default function Contact() {
         </div>
         <div className="form-box">
           {status === 'success' ? (
-            <div role="status">
+            <div
+              role="status"
+              tabIndex={-1}
+              ref={(node) => {
+                node?.focus();
+              }}
+            >
               <h2>Got it.</h2>
               <p>We’ll reply within 72 hours.</p>
               <button className="btn" onClick={() => set('idle')}>
@@ -81,18 +92,18 @@ export default function Contact() {
               </button>
             </div>
           ) : (
-            <form onSubmit={submit} noValidate>
+            <form id="quote" method="post" action="/api/quote" onSubmit={submit} noValidate>
               <label htmlFor="name">Full name</label>
               <input {...field('name')} autoComplete="name" />
               {errors.name && (
-                <p role="alert" id="name-error">
+                <p aria-live="polite" id="name-error">
                   {errors.name}
                 </p>
               )}
               <label htmlFor="email">Email</label>
               <input {...field('email')} type="email" autoComplete="email" />
               {errors.email && (
-                <p role="alert" id="email-error">
+                <p aria-live="polite" id="email-error">
                   {errors.email}
                 </p>
               )}
@@ -111,7 +122,7 @@ export default function Contact() {
               <label htmlFor="message">Project details</label>
               <textarea {...field('message')} rows={4} />
               {errors.message && (
-                <p role="alert" id="message-error">
+                <p aria-live="polite" id="message-error">
                   {errors.message}
                 </p>
               )}
@@ -122,7 +133,7 @@ export default function Contact() {
                 </p>
               )}
               <button className="btn" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending…' : 'Send enquiry'} <ArrowUpRight size={18} />
+                {status === 'sending' ? 'Sending…' : 'Request a quote'} <ArrowUpRight size={18} />
               </button>
             </form>
           )}
