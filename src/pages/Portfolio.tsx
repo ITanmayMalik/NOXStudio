@@ -19,7 +19,7 @@ export default function Portfolio() {
     <>
       <SEO
         title="Design Portfolio | Alberta Branding, Web & Apps"
-        description="Browse my design portfolio, from an Edmonton water polo tracker to a Kelowna café. See the brief, the work and the desktop and phone screens."
+        description="Browse my design portfolio, from a Kelowna café to a Vancouver ice cream shop. See the brief, the work and the desktop and phone screens."
       />
       <div className="wrap portfolio">
         <div className="portfolio-heading">
