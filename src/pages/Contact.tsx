@@ -30,7 +30,7 @@ export default function Contact() {
       return;
     }
     set('sending');
-    setFailure('We couldn’t send your enquiry.');
+    setFailure('Your request didn’t go through.');
     try {
       const response = await fetch('/api/quote', {
         method: 'POST',
@@ -62,16 +62,13 @@ export default function Contact() {
     <>
       <SEO
         title="Request a Design Quote"
-        description="Tell NOX Studio about your branding, website, graphic design or hosting project. Get a quote or email info@noxstdio.com. We reply within 72 hours."
+        description="Request a quote for branding, web design, graphic design or hosting. Use the form or email info@noxstdio.com. I’ll reply within 72 hours."
       />
       <section className="wrap contact">
         <div>
-          <h1 className="pattern">
-            <span className="crop">Get a quote</span>
-          </h1>
+          <h1 className="crop page-heading">Get a quote</h1>
           <p className="lead">
-            Tell us what you need and when you need it. Include a budget if you have one. We’ll reply
-            within 72 hours to discuss the project.
+            Tell me what you need and when. Include a budget if you have one. I’ll reply within 72 hours.
           </p>
           <a href="mailto:info@noxstdio.com" className="email">
             info@noxstdio.com
@@ -87,7 +84,7 @@ export default function Contact() {
               }}
             >
               <h2>Quote request sent</h2>
-              <p>We’ll reply within 72 hours.</p>
+              <p>I’ll reply within 72 hours.</p>
               <button className="btn" onClick={() => set('idle')}>
                 Send another enquiry
               </button>
@@ -141,11 +138,11 @@ export default function Contact() {
                 </p>
               )}
               <p className="notice">
-                We’ll use your details to reply. Leave out passwords and payment details.{' '}
+                I’ll use your details to reply. Leave out passwords and payment details.{' '}
                 <Link to="/privacy">Privacy policy</Link>
               </p>
               <button type="submit" className="btn quote" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending…' : 'Request a quote'}
+                {status === 'sending' ? 'Sending…' : 'Send request'}
               </button>
             </form>
           )}

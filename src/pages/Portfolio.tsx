@@ -33,7 +33,7 @@ export default function Portfolio() {
       />
       <div className="wrap portfolio">
         <div className="portfolio-heading">
-          <h1 className="pattern">Design portfolio</h1>
+          <h1 className="crop page-heading">Design portfolio</h1>
           <ProjectNote />
         </div>
         <div className="filters" role="group" aria-label="Filter projects">
@@ -61,10 +61,10 @@ export default function Portfolio() {
                 </p>
                 <h2>{p.title}</h2>
                 <p>{p.work}</p>
-                {p.result && (
-                  <p className="outcome">
-                    <span className="mono">Result</span>
-                    {p.result}
+                {p.functionality && (
+                  <p className="functionality">
+                    <span className="mono">What it does</span>
+                    {p.functionality}
                   </p>
                 )}
                 <div className="case-links">

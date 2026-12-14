@@ -6,20 +6,10 @@ export function Intro({ title, children }: { title: string; children?: ReactNode
   return (
     <section className="wrap intro">
       <div>
-        <h1 className="pattern">
-          <span className="crop">{title}</span>
-        </h1>
+        <h1 className="crop page-heading">{title}</h1>
       </div>
       {children}
     </section>
-  );
-}
-export function StudioMark() {
-  return (
-    <div className="proof">
-      <img src="/nox-white.svg" fetchPriority="high" alt="NOX Studio" width="412" height="160" />
-      <span aria-hidden="true" />
-    </div>
   );
 }
 export function Missing() {

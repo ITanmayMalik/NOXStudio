@@ -7,7 +7,7 @@ export const services = [
   {
     id: 'branding',
     name: 'Branding',
-    summary: 'We design the logo and show your team how to use the colours and type.',
+    summary: 'I design your logo and show your team how to use the colours and type.',
     items: [
       'Primary and secondary logos',
       'Typography and colour palette',
@@ -20,7 +20,7 @@ export const services = [
   {
     id: 'website-developing',
     name: 'Websites',
-    summary: 'We build fast sites your team can update.',
+    summary: 'I build fast websites your team can update.',
     items: [
       'Page structure and interface design',
       'Responsive development',
@@ -33,7 +33,7 @@ export const services = [
   {
     id: 'graphic-design',
     name: 'Graphic design',
-    summary: 'We design print pieces, presentations and social posts in your brand style.',
+    summary: 'I use your brand guidelines to design print pieces, presentations and social posts.',
     items: [
       'Social posts and feed layouts',
       'Product graphics, print and brand assets',
@@ -46,7 +46,7 @@ export const services = [
   {
     id: 'managed-hosting',
     name: 'Managed hosting',
-    summary: 'We run the site and handle support directly.',
+    summary: 'I host your site. If you need help, you can contact me directly.',
     items: [
       'Website hosting',
       'Security monitoring',
@@ -80,16 +80,16 @@ export function Process() {
   return (
     <section className="paper">
       <div className="wrap block process" id="process" tabIndex={-1}>
-        <h2>How we work</h2>
+        <h2>How I work</h2>
         <div className="steps">
           {[
-            ['The brief', 'Tell us who your customers are and what they need to do.'],
-            ['Scope', 'We agree on the message and decide which work comes first.'],
-            ['Design', 'We check how the design works in use, whether it’s on a phone or a shop sign.'],
+            ['The brief', 'Tell me who your customers are and what they need to do.'],
+            ['Scope', 'I’ll check the message and priorities with you.'],
             [
-              'Handover',
-              'After launch, we check the work and show you how to use your files and tools.',
+              'Design',
+              'I test the design where people will see it, on a phone or a shop sign, for example.',
             ],
+            ['Handover', 'After launch, I check the work and show you how to use your files and tools.'],
           ].map(([title, copy], i) => (
             <div key={title}>
               <span className="mono">0{i + 1}</span>
@@ -110,10 +110,7 @@ export default function Services() {
         description="Explore branding, website development, graphic design and managed hosting from NOX Studio. See what’s included, typical timelines and average rates."
       />
       <Intro title="Design services">
-        <p>
-          We design for small businesses and startups in Edmonton and Calgary. The rates below are
-          averages. We agree on the work and the price before we start.
-        </p>
+        <p>These are average rates. Before I start, I’ll confirm what’s included and what it costs.</p>
       </Intro>
       <div className="paper">
         {services.map((s, i) => (

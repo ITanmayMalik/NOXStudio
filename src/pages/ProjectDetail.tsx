@@ -11,6 +11,32 @@ export default function ProjectDetail() {
   const project = PROJECTS[index];
   const next = PROJECTS[(index + 1) % PROJECTS.length];
   const base = '/work/' + project.id;
+  const workFirst = !project.site && /Branding|App|Hosting/.test(project.category);
+  const story = (
+    <div className="story">
+      <div>
+        <span className="mono">01</span>
+        <h2>Problem</h2>
+        <p>{project.problem}</p>
+      </div>
+      <div>
+        <span className="mono">02</span>
+        <h2>What I did</h2>
+        <p>{project.work}</p>
+      </div>
+      <div>
+        <span className="mono">03</span>
+        <h2>{project.functionality ? 'What it does' : 'Live project'}</h2>
+        {project.functionality ? (
+          <p>{project.functionality}</p>
+        ) : (
+          <a className="text-link" href={'https://' + project.site}>
+            Visit {project.site}
+          </a>
+        )}
+      </div>
+    </div>
+  );
   return (
     <>
       <SEO title={project.title + ' Case Study'} description={project.problem + ' ' + project.work} />
@@ -22,7 +48,7 @@ export default function ProjectDetail() {
             </Link>
             <span className="mono">Case study / {project.displayId}</span>
           </div>
-          <h1 className="pattern">{project.title}</h1>
+          <h1 className="crop page-heading">{project.title}</h1>
           <div className="mono facts">
             <span>{project.client}</span>
             <span>{project.category}</span>
@@ -34,6 +60,12 @@ export default function ProjectDetail() {
               </span>
             )}
           </div>
+          {workFirst && story}
+          {!project.site && (
+            <h2 className="mono preview-label">
+              {project.id === 'brand-identity' ? 'Storefront preview' : 'Recreated homepage'}
+            </h2>
+          )}
           <div className="screens">
             <a href={base + '-1600.webp'} aria-label="Desktop / Full size">
               <ProjectScreen project={project} eager detail />
@@ -52,15 +84,14 @@ export default function ProjectDetail() {
           </div>
           {project.site ? (
             <p className="project-note">
-              This is my own work.{' '}
               {project.id === 'nox-archive'
-                ? 'The screens show the app’s demo workspace.'
-                : 'These screens show the company homepage.'}
+                ? 'I built NOX Archive. These screens show the demo workspace.'
+                : 'I built this homepage for The NOX Projects.'}
             </p>
           ) : (
             <div className="case-source">
               <p className="project-note">
-                This is real client work. I changed the name and rebuilt the page for this portfolio.
+                I changed the client’s name and recreated this page to show the work.
               </p>
               <a className="text-link" href={'/portfolio/' + project.id + '/preview'}>
                 View website
@@ -70,29 +101,7 @@ export default function ProjectDetail() {
         </div>
         <section className="paper">
           <div className="wrap block">
-            <div className="story">
-              <div>
-                <span className="mono">01</span>
-                <h2>Problem</h2>
-                <p>{project.problem}</p>
-              </div>
-              <div>
-                <span className="mono">02</span>
-                <h2>What I did</h2>
-                <p>{project.work}</p>
-              </div>
-              <div>
-                <span className="mono">03</span>
-                <h2>{project.result ? 'Result' : 'Live project'}</h2>
-                {project.result ? (
-                  <p>{project.result}</p>
-                ) : (
-                  <a className="text-link" href={'https://' + project.site}>
-                    Visit {project.site}
-                  </a>
-                )}
-              </div>
-            </div>
+            {!workFirst && story}
             <Link className="btn quote" to="/contact">
               Request a quote
             </Link>
