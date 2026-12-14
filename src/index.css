@@ -248,6 +248,7 @@ footer a:not(.btn):hover {
 .page-heading {
   width: fit-content;
   max-width: 100%;
+  isolation: isolate;
 }
 .eyebrow {
   margin-bottom: 28px;
@@ -1567,13 +1568,60 @@ header.compact .bar > * {
 .headline-word {
   display: inline-block;
 }
-.page-wipe {
-  position: fixed;
-  inset: 0;
-  background: var(--ink);
-  clip-path: inset(0 0 0 100%);
+.headline-pattern {
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
   pointer-events: none;
-  z-index: 3;
+  /* The original Sand tile already uses 7% Ink. */
+  background: url('/pattern-crop-sand.svg') center / clamp(416px, 48vw, 640px) auto repeat;
+  opacity: 0.42;
+}
+
+/* The two halves of the old page uncover the live page at headline height.
+   A small timing offset leaves a narrow Ink rule on each moving edge. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(*) {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  header {
+    view-transition-name: studio-header;
+  }
+  ::view-transition-group(studio-header) {
+    z-index: 1;
+  }
+  ::view-transition-image-pair(root) {
+    background: var(--ink);
+  }
+  ::view-transition-old(root) {
+    display: block;
+    animation: shutter-out 240ms ease-out both;
+  }
+  ::view-transition-new(root) {
+    animation: shutter-in 240ms ease-out 2ms both;
+  }
+}
+@keyframes shutter-out {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 32%, 0 32%, 0 32%, 100% 32%, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0, 0 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+}
+@keyframes shutter-in {
+  from {
+    clip-path: inset(32% 0 68%);
+  }
+  to {
+    clip-path: inset(0% 0 0%);
+  }
 }
 .showcase-frame {
   display: grid;
@@ -1613,8 +1661,7 @@ header.compact .bar > * {
   header.compact .bar > * {
     transform: none;
   }
-  .playback,
-  .page-wipe {
+  .playback {
     display: none;
   }
   .home-hero figcaption {

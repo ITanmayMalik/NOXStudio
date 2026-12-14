@@ -45,7 +45,7 @@ export default function ProjectDetail() {
       <article>
         <div className="wrap case">
           <div className="case-nav">
-            <Link to="/portfolio" className="text-link">
+            <Link viewTransition to="/portfolio" className="text-link">
               All work
             </Link>
             <span className="mono">Case study / {project.displayId}</span>
@@ -95,10 +95,10 @@ export default function ProjectDetail() {
         <section className="paper">
           <div className="wrap block">
             {story}
-            <Link className="btn quote" to="/contact">
+            <Link viewTransition className="btn quote" to="/contact">
               Request a quote
             </Link>
-            <Link to={'/portfolio/' + next.id} className="next">
+            <Link viewTransition to={'/portfolio/' + next.id} className="next">
               <span className="mono">Next project</span>
               {next.title}
             </Link>

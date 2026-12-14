@@ -15,7 +15,7 @@ export default function CookieNotice() {
       <div className="paper">
         <nav className="wrap policies mono" aria-label="Legal documents">
           {policies.map(([name, to]) => (
-            <NavLink to={to} key={to}>
+            <NavLink viewTransition to={to} key={to}>
               {name}
             </NavLink>
           ))}
@@ -42,7 +42,7 @@ export default function CookieNotice() {
               <p>
                 The studio site does not run analytics tags, advertising pixels or session recording. The
                 server limits requests using IP addresses. See the{' '}
-                <NavLink to="/privacy">privacy policy</NavLink> for more about security and enquiry
+                <NavLink viewTransition to="/privacy">privacy policy</NavLink> for more about security and enquiry
                 handling.
               </p>
             </div>

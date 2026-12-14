@@ -7,8 +7,8 @@ import AcceptableUse from './src/pages/AcceptableUse';
 import CookieNotice from './src/pages/CookieNotice';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { renderToString } from 'react-dom/server';
-import { StaticRouter } from 'react-router-dom';
-import App from './src/App';
+import { Routes, StaticRouter } from 'react-router-dom';
+import { studioRoutes } from './src/App';
 
 const template = readFileSync('dist/index.html', 'utf8').replace(
   /<link rel="stylesheet"[^>]+href="(\/assets\/[^" ]+\.css)"[^>]*>/g,
@@ -22,7 +22,9 @@ const previews = PROJECTS.filter((p) => !p.site).map((p) => '/portfolio/' + p.id
 for (const path of [...routes, ...previews, '/404']) {
   const html = renderToString(
     <StaticRouter location={path}>
-      <App deferredPages={{ Terms, Privacy, AcceptableUse, CookieNotice, Landing, ProjectDetail }} />
+      <Routes>
+        {studioRoutes({ Terms, Privacy, AcceptableUse, CookieNotice, Landing, ProjectDetail })}
+      </Routes>
     </StaticRouter>,
   );
 

@@ -15,7 +15,7 @@ export default function AcceptableUse() {
       <div className="paper">
         <nav className="wrap policies mono" aria-label="Legal documents">
           {policies.map(([name, to]) => (
-            <NavLink to={to} key={to}>
+            <NavLink viewTransition to={to} key={to}>
               {name}
             </NavLink>
           ))}

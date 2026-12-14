@@ -49,13 +49,13 @@ export default function About() {
       <section className="wrap outline">
         <div>
           <Headline level={2}>Studio services</Headline>
-          <Link to="/services" className="text-link">
+          <Link viewTransition to="/services" className="text-link">
             Rates and timelines
           </Link>
         </div>
         <div>
           {services.map((s) => (
-            <Link key={s.id} className="service-short" to={'/services#' + s.id}>
+            <Link viewTransition key={s.id} className="service-short" to={'/services#' + s.id}>
               <strong>{s.name}</strong>
               <span className="mono">{s.time}</span>
             </Link>

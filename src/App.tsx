@@ -1,6 +1,6 @@
 import { PageEffects } from './components/Motion';
 import { useEffect, useRef, lazy, Suspense } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Outlet, Route, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import { Missing } from './components/Layout';
@@ -17,10 +17,29 @@ const CookieNotice = lazy(() => import('./pages/CookieNotice'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const Landing = lazy(() => import('./pages/Landing'));
 const deferred = { Terms, Privacy, AcceptableUse, CookieNotice, Landing, ProjectDetail };
-export default function App({
-  deferredPages = deferred,
-}: { deferredPages?: Record<keyof typeof deferred, React.ComponentType> } = {}) {
+export function studioRoutes(
+  deferredPages: Record<keyof typeof deferred, React.ComponentType> = deferred,
+) {
   const { Terms, Privacy, AcceptableUse, CookieNotice, Landing, ProjectDetail } = deferredPages;
+  return (
+    <Route element={<App />}>
+      <Route path="/" element={<Home />} />
+      <Route path="/portfolio" element={<Portfolio />} />
+      <Route path="/portfolio/:id/preview" element={<Landing />} />
+      <Route path="/portfolio/:id" element={<ProjectDetail />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/acceptable-use" element={<AcceptableUse />} />
+      <Route path="/cookie-notice" element={<CookieNotice />} />
+      <Route path="*" element={<Missing />} />
+    </Route>
+  );
+}
+
+function App() {
   const { pathname, hash } = useLocation();
   const previous = useRef(pathname);
   const preview = /^\/portfolio\/[^/]+\/preview\/?$/.test(pathname);
@@ -46,20 +65,7 @@ export default function App({
             </p>
           }
         >
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/portfolio/:id/preview" element={<Landing />} />
-            <Route path="/portfolio/:id" element={<ProjectDetail />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/terms" element={<Terms />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/acceptable-use" element={<AcceptableUse />} />
-            <Route path="/cookie-notice" element={<CookieNotice />} />
-            <Route path="*" element={<Missing />} />
-          </Routes>
+          <Outlet />
           {!preview && <PageEffects />}
         </Suspense>
       </main>

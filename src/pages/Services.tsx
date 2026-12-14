@@ -10,12 +10,12 @@ export function ServiceIndex() {
     <section className="wrap block service-index">
       <div className="section-head">
         <Headline level={2}>Services</Headline>
-        <Link to="/services" className="text-link">
+        <Link viewTransition to="/services" className="text-link">
           Details &amp; rates
         </Link>
       </div>
       {services.map((s, i) => (
-        <Link key={s.id} className="row" to={'/services#' + s.id}>
+        <Link viewTransition key={s.id} className="row" to={'/services#' + s.id}>
           <span className="mono">0{i + 1}</span>
           <h3>{s.name}</h3>
           <p>{s.summary}</p>
@@ -84,6 +84,7 @@ export default function Services() {
               <strong>{s.rate ?? 'Custom quote'}</strong>
               <p>{s.time}</p>
               <Link
+                viewTransition
                 className="text-link"
                 to={'/contact?service=' + s.id}
                 aria-label={'Get a quote for ' + s.name}

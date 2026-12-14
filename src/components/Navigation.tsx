@@ -38,7 +38,13 @@ export default function Navigation() {
         Skip to content
       </a>
       <div className="wrap bar">
-        <Link className="logo" to="/" aria-label="NOX Studio home" onClick={() => setOpen(false)}>
+        <Link
+          viewTransition
+          className="logo"
+          to="/"
+          aria-label="NOX Studio home"
+          onClick={() => setOpen(false)}
+        >
           <picture>
             <source media="(max-width: 520px)" srcSet="/symbol.svg" />
             <img src="/nox-black.svg" width="152" height="59" alt="NOX Studio" />
@@ -59,13 +65,13 @@ export default function Navigation() {
           {pages
             .filter(([, path]) => path !== '/contact')
             .map(([name, to]) => (
-              <NavLink key={to} to={to} onClick={() => setOpen(false)}>
+              <NavLink viewTransition key={to} to={to} onClick={() => setOpen(false)}>
                 {name}
               </NavLink>
             ))}
         </nav>
         {!isContact && (
-          <Link to="/contact" className="btn quote" onClick={() => setOpen(false)}>
+          <Link viewTransition to="/contact" className="btn quote" onClick={() => setOpen(false)}>
             Get a quote
           </Link>
         )}

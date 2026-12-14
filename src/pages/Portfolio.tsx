@@ -108,6 +108,7 @@ export default function Portfolio() {
                 )}
                 <div className="case-links">
                   <Link
+                    viewTransition
                     to={'/portfolio/' + p.id}
                     className="read-study"
                     aria-label={'Read case study for ' + p.title}
@@ -128,7 +129,7 @@ export default function Portfolio() {
             <div className="project-grid">
               {rest.map((p) => (
                 <article key={p.id}>
-                  <Link to={'/portfolio/' + p.id}>
+                  <Link viewTransition to={'/portfolio/' + p.id}>
                     <ProjectScreen project={p} />
                     <p className="mono">
                       {p.displayId} / {p.category}
