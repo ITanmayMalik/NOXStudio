@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Project } from '../constants';
 
 export function ProjectNote() {
@@ -21,16 +22,32 @@ export function ProjectScreen({
   slide?: boolean;
 }) {
   const base = '/work/' + project.id;
+  const [fallback, setFallback] = useState<string>();
   return (
     <picture
       className={slide === undefined ? 'crop' : slide ? 'current' : undefined}
       aria-hidden={slide === false ? true : undefined}
     >
-      <source media="(max-width: 480px)" type="image/avif" srcSet={base + '-600.avif'} />
-      <source media="(max-width: 960px)" type="image/avif" srcSet={base + '-800.avif'} />
+      {!fallback && (
+        <>
+          <source media="(max-width: 480px)" type="image/avif" srcSet={base + '-600.avif'} />
+          <source media="(max-width: 960px)" type="image/avif" srcSet={base + '-800.avif'} />
+        </>
+      )}
       <img
-        src={base + '-800.webp'}
-        srcSet={base + '-480.webp 480w, ' + base + '-800.webp 800w, ' + base + '-1600.webp 1600w'}
+        src={fallback ?? base + '-800.webp'}
+        onError={(event) => {
+          if (fallback) return;
+          const alternate = event.currentTarget.currentSrc.endsWith('-800.webp')
+            ? '-480.webp'
+            : '-800.webp';
+          setFallback(base + alternate);
+        }}
+        srcSet={
+          fallback
+            ? undefined
+            : base + '-480.webp 480w, ' + base + '-800.webp 800w, ' + base + '-1600.webp 1600w'
+        }
         sizes={
           detail
             ? '(max-width: 760px) 86vw, (min-width: 1600px) 1080px, 67vw'

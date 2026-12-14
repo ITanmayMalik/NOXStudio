@@ -83,7 +83,12 @@ async function startServer() {
   // 2. DOS / Rate Limiting
   const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 500, // Limit each IP to 500 requests per window
+    max: 500,
+    // A portfolio visit loads many pictures and embedded site files.
+    // Static reads should not consume the page and API request budget.
+    skip: (req) =>
+      (req.method === 'GET' || req.method === 'HEAD') &&
+      /^\/(?:assets\/|work\/|samples\/[a-z]+\/)?[\w.-]+\.(?:avif|webp|png|ico|svg|woff2|css|js)$/.test(req.path),
     standardHeaders: true,
     legacyHeaders: false,
     message: 'Too many requests from this IP, please try again later',
