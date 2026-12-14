@@ -1,3 +1,4 @@
+import { Headline } from '../components/Motion';
 import { ClientFrame, clientSites } from '../components/ClientFrame';
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -49,7 +50,7 @@ export default function ProjectDetail() {
             </Link>
             <span className="mono">Case study / {project.displayId}</span>
           </div>
-          <h1 className="crop page-heading">{project.title}</h1>
+          <Headline>{project.title}</Headline>
           <div className="mono facts">
             <span>{project.client}</span>
             <span>{project.category}</span>

@@ -68,6 +68,10 @@ async function startServer() {
   });
 
   // Scripted previews have opaque origins. Only expose their static assets.
+  app.get('/scrollbars.css', (_req, res, next) => {
+    res.set('Cross-Origin-Resource-Policy', 'cross-origin');
+    next();
+  });
   app.use('/samples', (req, res, next) => {
     if (/^\/[a-z]+\/[a-z0-9-]+\.(woff2|webp|svg|css|js)$/.test(req.path)) {
       res.set('Cross-Origin-Resource-Policy', 'cross-origin');

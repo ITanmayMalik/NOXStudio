@@ -1,3 +1,4 @@
+import { Headline } from '../components/Motion';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { PROJECTS } from '../constants';
@@ -14,10 +15,7 @@ export default function Home() {
       <section className="wrap hero home-hero">
         <div className="hero-text">
           <p className="mono eyebrow">Alberta branding and web design</p>
-          <h1 className="crop page-heading">
-            Frame the idea. <br />
-            Build it to last<span aria-hidden="true">.</span>
-          </h1>
+          <Headline>{'Frame the idea.\nBuild it to last.'}</Headline>
           <p className="lead">
             I design brands and build websites, web apps and mobile apps for small businesses in Edmonton
             and Calgary.
@@ -29,12 +27,12 @@ export default function Home() {
             <span>Taking new projects</span>
           </div>
         </div>
-        <Showcase />
+        <Showcase autoplay />
       </section>
       <section className="paper">
         <div className="wrap block selected">
           <div>
-            <h2>Client work</h2>
+            <Headline level={2}>Client work</Headline>
             <Link to="/portfolio" className="text-link">
               All case studies
             </Link>
@@ -56,7 +54,7 @@ export default function Home() {
       <ServiceIndex />
       <section className="paper">
         <div className="wrap outline">
-          <h2>From brief to launch</h2>
+          <Headline level={2}>From brief to launch</Headline>
           <div>
             <ol className="sequence">
               <li>Tell me what your team or customers need.</li>

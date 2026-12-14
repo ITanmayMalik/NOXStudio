@@ -1,7 +1,3 @@
-const pause = document.querySelector('.ticker button');
-pause.onclick = () => {
-  pause.textContent = pause.parentElement.classList.toggle('paused') ? 'Play' : 'Pause';
-};
 const tabs = document.querySelectorAll('#fit button'),
   desc = document.querySelector('#fit p'),
   initial = desc.textContent;

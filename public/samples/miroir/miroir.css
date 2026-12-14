@@ -126,7 +126,7 @@ h1 {
 }
 .filters span {
   margin-left: auto;
-  color: #675e5e;
+  color: #111111;
 }
 button {
   min-height: 42px;
@@ -149,7 +149,7 @@ article h2 {
   margin-top: 14px;
 }
 article p {
-  color: #695956;
+  color: #111111;
 }
 article div {
   border: 1px solid #aa9c93;
@@ -222,7 +222,7 @@ li button {
   header,
   nav {
     gap: 10px;
-    font-size: 14px;
+    font-size: 16px;
   }
   .edit {
     display: block;
@@ -230,16 +230,16 @@ li button {
   }
   .edit p {
     margin-top: 14px;
-    font-size: 15px;
+    font-size: 16px;
   }
   .grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 28px 12px;
   }
   .filters {
-    gap: 18px;
+    gap: 10px;
     padding: 8px 0;
-    font-size: 14px;
+    font-size: 16px;
   }
   .filters span {
     display: none;

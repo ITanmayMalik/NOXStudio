@@ -121,9 +121,9 @@ section {
 }
 #menu p:first-child {
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: #56603b;
-  font-size: 14px;
+  letter-spacing: 0.035em;
+  color: #111111;
+  font-size: 16px;
   font-weight: bold;
 }
 h1 {
@@ -163,7 +163,7 @@ label {
   min-height: 44px;
 }
 input {
-  accent-color: #56603b;
+  accent-color: #111111;
   width: 21px;
   height: 21px;
   flex: none;
@@ -213,7 +213,8 @@ footer {
   }
   nav {
     font-size: 16px;
-    gap: 5vw;
+    gap: 3vw;
+    text-align: center;
   }
   section {
     display: block;
@@ -240,14 +241,10 @@ footer {
     margin-bottom: 20px;
   }
   footer {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
-@media (max-width: 360px) {
-  nav {
-    font-size: 14px;
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

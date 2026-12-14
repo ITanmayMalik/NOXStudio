@@ -195,7 +195,7 @@ footer {
     width: 42vw;
   }
   nav {
-    font-size: 14px;
+    font-size: 16px;
   }
   .pop,
   #pair {
@@ -230,7 +230,7 @@ footer {
     margin-bottom: 24px;
   }
   footer {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

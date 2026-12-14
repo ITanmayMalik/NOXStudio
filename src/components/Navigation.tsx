@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 
 export const pages = [
@@ -13,9 +13,16 @@ export default function Navigation() {
   const isContact = useLocation().pathname === '/contact';
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const compact = () => header.current?.classList.toggle('compact', window.scrollY > 48);
+    compact();
+    window.addEventListener('scroll', compact, { passive: true });
+    return () => window.removeEventListener('scroll', compact);
+  }, []);
   return (
     <header
-      id="top"
+      ref={header}
       tabIndex={-1}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && open) {

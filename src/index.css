@@ -18,7 +18,7 @@
   --line: #d9d6cf;
   --ember: #ff5a36;
   --rule: 1px solid #1111113d;
-  --label: 12px;
+  --label: 13px;
   --body: clamp(16px, 1.25vw, 18px);
   --sub: clamp(20px, 1.75vw, 28px);
   --section: clamp(26px, 3.3vw, 54px);
@@ -69,13 +69,7 @@ button,
 select {
   cursor: pointer;
 }
-a,
-button {
-  transition:
-    color 0.18s ease-out,
-    background-color 0.18s ease-out,
-    border-color 0.18s ease-out;
-}
+
 svg {
   flex: none;
   vertical-align: middle;
@@ -108,41 +102,6 @@ header:focus,
 .wrap {
   width: min(89%, 1420px);
   margin-inline: auto;
-}
-main {
-  position: relative;
-  isolation: isolate;
-}
-/* The kit's Sand SVG contains eight repeats across each axis. */
-main::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url('/pattern-crop-sand.svg') center top / 640px auto repeat;
-  opacity: 0.6;
-}
-@media (max-width: 760px) {
-  main::before {
-    background-size: 448px auto;
-  }
-}
-
-/* Leave copy and controls on plain Sand. */
-.lead,
-.hero-text .actions,
-.contact .email,
-.intro > p,
-.project-note,
-.case-summary p,
-.service-index .row p,
-.case .facts,
-.case .case-nav,
-.faq details,
-main figcaption,
-.filters button {
-  background-color: var(--sand);
 }
 .paper {
   background: var(--paper);
@@ -179,7 +138,7 @@ h3,
 .text-link,
 label {
   font: 600 var(--label)/1.5 var(--mono);
-  letter-spacing: 0.065em;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
 }
 .btn,
@@ -203,7 +162,7 @@ figcaption button {
 }
 .btn:hover {
   background: var(--night);
-  color: var(--ember);
+  color: var(--paper);
 }
 .btn.quote {
   background: var(--ember);
@@ -232,8 +191,7 @@ figcaption button {
 }
 header {
   border-bottom: 1px solid var(--ink);
-  position: relative;
-  z-index: 2;
+  z-index: 4;
   background: var(--sand);
 }
 .bar,
@@ -300,9 +258,7 @@ footer a:not(.btn):hover {
 
   line-height: 0.91;
 }
-.hero h1 span {
-  color: var(--ember);
-}
+
 .lead,
 .intro > p:not(.mono) {
   font-size: var(--sub);
@@ -441,7 +397,7 @@ figcaption button:hover,
 }
 .intro .mono,
 .contact .mono {
-  color: #44433e;
+  color: var(--ink);
 }
 .service {
   display: grid;
@@ -787,7 +743,7 @@ footer {
 }
 .foot-nav .mono {
   margin: 0 0 6px;
-  color: var(--line);
+  color: var(--paper);
 }
 .foot-nav a:not(.logo),
 .base a {
@@ -1033,7 +989,7 @@ footer {
   .base,
   .filters button,
   figcaption .mono {
-    letter-spacing: 0.035em;
+    letter-spacing: 0.015em;
   }
   .btn,
   .btn.quote {
@@ -1060,7 +1016,7 @@ footer {
   .foot-nav {
     grid-template-columns: 1fr 1fr;
     gap: 14px 10px;
-    font-size: 15px;
+    font-size: 16px;
   }
   .foot-nav > div {
     display: block;
@@ -1177,7 +1133,7 @@ footer {
   gap: 8px 28px;
 }
 .actions span {
-  color: #45433e;
+  color: var(--ink);
 }
 .selected,
 .process,
@@ -1548,5 +1504,185 @@ footer {
   }
   .client-window figcaption {
     font-size: 16px;
+  }
+}
+/* Keep the initial layout and reading order even before hydration. */
+html {
+  scroll-padding-top: 104px;
+}
+header {
+  --lift: 18px;
+  position: sticky;
+  top: 0;
+}
+header.compact {
+  transform: translateY(calc(-1 * var(--lift)));
+}
+header.compact .bar > * {
+  transform: translateY(calc(var(--lift) / 2));
+}
+@media (max-width: 900px) {
+  header.compact .bar > .main-nav {
+    transform: none;
+  }
+  .main-nav.open {
+    max-height: calc(100svh - 84px);
+    overflow: auto;
+  }
+}
+@media (scripting: none) {
+  .toggle,
+  .showcase button,
+  .filters,
+  .browser-bar button {
+    display: none;
+  }
+  .home-hero figcaption {
+    display: block;
+  }
+  @media (max-width: 900px) {
+    header {
+      position: relative;
+    }
+    .bar {
+      flex-wrap: wrap;
+      height: auto;
+      padding-top: 10px;
+    }
+    .main-nav {
+      position: static;
+      display: flex;
+      order: 3;
+      justify-content: space-between;
+      padding: 0;
+      border: none;
+    }
+  }
+}
+@media (max-width: 1050px) {
+  header {
+    --lift: 12px;
+  }
+}
+.headline-word {
+  display: inline-block;
+}
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  clip-path: inset(0 0 0 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+.showcase-frame {
+  display: grid;
+  isolation: isolate;
+}
+.showcase-frame picture {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+.showcase-frame .current {
+  z-index: 1;
+}
+.showcase-frame::before,
+.showcase-frame::after {
+  z-index: 2;
+}
+.showcase figcaption button {
+  flex: none;
+  width: 44px;
+}
+.showcase figcaption .mono {
+  text-wrap: balance;
+}
+@media (max-width: 420px) {
+  .home-hero figcaption {
+    display: grid;
+    grid-template-columns: 1fr repeat(3, 44px);
+    gap: 4px;
+  }
+  .home-hero figcaption .mono {
+    letter-spacing: 0;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.compact,
+  header.compact .bar > * {
+    transform: none;
+  }
+  .playback,
+  .page-wipe {
+    display: none;
+  }
+  .home-hero figcaption {
+    display: flex;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header,
+  header .bar > * {
+    transition: transform 180ms ease-out;
+  }
+  :is(.service-index .row, .service-short, .service + .service, .sequence li, .steps > div) {
+    position: relative;
+    border-top-color: transparent;
+  }
+  :is(.service-index .row, .service-short, .service + .service, .sequence li, .steps > div)::after {
+    position: absolute;
+    content: '';
+    inset: -1px 0 auto;
+    border-top: var(--rule);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  :is(
+      .service-index .row,
+      .service-short,
+      .service + .service,
+      .sequence li,
+      .steps > div
+    ).revealed::after {
+    animation: draw-rule 380ms ease-out;
+  }
+  :is(picture.crop, .showcase-frame)::before {
+    --out: -1;
+  }
+  :is(picture.crop, .showcase-frame)::after {
+    --out: 1;
+  }
+  :is(picture.crop, .showcase-frame)::before,
+  :is(picture.crop, .showcase-frame)::after {
+    transition: transform 180ms ease-out;
+  }
+  :is(picture.crop, .showcase-frame).revealed::before,
+  :is(picture.crop, .showcase-frame).revealed::after {
+    animation: frame-in 420ms ease-out;
+  }
+  @media (hover: hover) {
+    :is(a, .case-preview):hover picture.crop::before,
+    :is(a, .case-preview):hover picture.crop::after,
+    .showcase-frame:hover::before,
+    .showcase-frame:hover::after {
+      transform: translateY(calc(var(--out) * 4px)) scaleX(1.014);
+    }
+  }
+}
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes frame-in {
+  from {
+    transform: translateY(calc(var(--out) * 12px)) scaleX(1.035);
+  }
+  to {
+    transform: translateY(0) scaleX(1);
   }
 }
