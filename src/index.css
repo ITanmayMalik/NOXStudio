@@ -110,9 +110,39 @@ header:focus,
   margin-inline: auto;
 }
 main {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='1'%3E%3Cpath stroke='%231111110f' d='M.5 0v1'/%3E%3C/svg%3E");
-  background-size: min(7.4166667%, 118.3333px) 100%;
-  background-position: max(5.5vw, calc((100vw - 1420px) / 2)) top;
+  position: relative;
+  isolation: isolate;
+}
+/* The kit's Sand SVG contains eight repeats across each axis. */
+main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/pattern-crop-sand.svg') center top / 640px auto repeat;
+  opacity: 0.6;
+}
+@media (max-width: 760px) {
+  main::before {
+    background-size: 448px auto;
+  }
+}
+
+/* Leave copy and controls on plain Sand. */
+.lead,
+.hero-text .actions,
+.contact .email,
+.intro > p,
+.project-note,
+.case-summary p,
+.service-index .row p,
+.case .facts,
+.case .case-nav,
+.faq details,
+main figcaption,
+.filters button {
+  background-color: var(--sand);
 }
 .paper {
   background: var(--paper);
