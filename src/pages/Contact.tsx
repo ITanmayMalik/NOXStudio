@@ -62,18 +62,18 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Contact & Project Quotes"
+        title="Contact Us for a Design Quote"
         description="Tell NOX Studio about your branding, website, graphic design or hosting project. Get a quote or email info@noxstdio.com. We reply within 72 hours."
       />
       <section className="wrap contact">
         <div>
           <p className="mono">Contact / Alberta, Canada</p>
           <h1 className="pattern">
-            Get a <span className="crop">quote</span>
+            <span className="crop">Contact us</span>
           </h1>
           <p className="lead">
-            Tell us what you’re building. We’ll reply within 72 hours to talk through the scope, timing
-            and budget.
+            Contact us for a quote on your brand, website, graphics or hosting. We’ll reply within 72
+            hours to talk through the scope, timing and budget.
           </p>
           <a href="mailto:info@noxstdio.com" className="email">
             info@noxstdio.com <ArrowUpRight size={20} />

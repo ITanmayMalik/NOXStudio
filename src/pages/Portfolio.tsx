@@ -10,12 +10,22 @@ export default function Portfolio() {
   );
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        media="(max-width:480px)"
+        href={'/work/' + PROJECTS[0].id + '-600.avif'}
+        fetchPriority="high"
+      />
       <SEO
-        title="Portfolio of Branding, Web & App Projects"
+        title="Design Portfolio | Alberta Branding, Web & Apps"
         description="Explore the studio’s work in brand identity, websites, custom apps and managed hosting, from Alberta cafés to clothing labels."
       />
-      <Intro label="Portfolio" title="Our work">
-        <p>Browse by service or open a project to see the brief and what we built.</p>
+      <Intro label="Selected projects" title="Design portfolio">
+        <p>
+          Explore our design portfolio by service, or open a project to see the brief and what we built.
+        </p>
       </Intro>
       <section aria-label="Projects" className="paper">
         <div className="wrap block gallery">

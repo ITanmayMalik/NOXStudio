@@ -8,19 +8,20 @@ export default function About() {
   return (
     <>
       <SEO
-        title="About the Studio"
+        title="About Our Alberta Design Studio"
         description="Meet NOX Studio, a small design studio based in Calgary and Edmonton. We build brands and websites for businesses in Alberta and around the world."
       />
       <section className="wrap hero">
         <div className="hero-text">
           <p className="mono">About / Calgary &amp; Edmonton</p>
           <h1 className="pattern">
-            Built in
-            <br /> Alberta<span aria-hidden="true">.</span>
+            About our <br />
+            Alberta <br />
+            design studio<span aria-hidden="true">.</span>
           </h1>
           <p className="lead">
-            We’re a small design studio in Calgary and Edmonton. We work directly with business owners
-            and startups here and around the world.
+            Our Alberta design studio works from Calgary and Edmonton. We work directly with business
+            owners and startups here and around the world.
           </p>
           <p className="lead">
             We start with what your customers need to know. Then we build the identity, website and

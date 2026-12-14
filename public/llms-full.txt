@@ -39,3 +39,7 @@ We start with discovery, agree on a strategy, design and test the work, then lau
 - https://www.noxstdio.com/privacy
 - https://www.noxstdio.com/acceptable-use
 - https://www.noxstdio.com/cookie-notice
+
+## Service questions
+
+[Common questions](https://www.noxstdio.com/services#questions) about scope, timelines, hosting and quotes.

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
@@ -9,12 +9,16 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import ProjectDetail from './pages/ProjectDetail';
 import Services from './pages/Services';
-import Terms from './pages/Terms';
-import Privacy from './pages/Privacy';
-import AcceptableUse from './pages/AcceptableUse';
-import CookieNotice from './pages/CookieNotice';
+const Terms = lazy(() => import('./pages/Terms'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const AcceptableUse = lazy(() => import('./pages/AcceptableUse'));
+const CookieNotice = lazy(() => import('./pages/CookieNotice'));
 
-export default function App() {
+const legal = { Terms, Privacy, AcceptableUse, CookieNotice };
+export default function App({
+  policies = legal,
+}: { policies?: Record<keyof typeof legal, React.ComponentType> } = {}) {
+  const { Terms, Privacy, AcceptableUse, CookieNotice } = policies;
   const { pathname, hash } = useLocation();
   const previous = useRef(pathname);
   useEffect(() => {
@@ -32,19 +36,27 @@ export default function App() {
     <>
       <Navigation />
       <main id="main" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/portfolio/:id" element={<ProjectDetail />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/acceptable-use" element={<AcceptableUse />} />
-          <Route path="/cookie-notice" element={<CookieNotice />} />
-          <Route path="*" element={<Missing />} />
-        </Routes>
+        <Suspense
+          fallback={
+            <p className="wrap block" role="status">
+              Loading page…
+            </p>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/portfolio/:id" element={<ProjectDetail />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/acceptable-use" element={<AcceptableUse />} />
+            <Route path="/cookie-notice" element={<CookieNotice />} />
+            <Route path="*" element={<Missing />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
     </>

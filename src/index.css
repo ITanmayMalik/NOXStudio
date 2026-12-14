@@ -1080,3 +1080,23 @@ footer {
 .notice a {
   text-decoration: underline;
 }
+
+.faq h2 {
+  margin-bottom: 32px;
+}
+.faq details {
+  border-top: var(--rule);
+}
+.faq summary {
+  padding: 20px 0;
+  cursor: pointer;
+  font-size: var(--sub);
+  font-weight: 650;
+}
+.faq p {
+  max-width: 65ch;
+  padding: 0 0 24px;
+}
+.faq details:last-of-type {
+  border-bottom: var(--rule);
+}
