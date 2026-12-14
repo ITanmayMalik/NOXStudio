@@ -1,31 +1,31 @@
 export const questions = [
   [
     'Where does NOX Studio work?',
-    'We work from Edmonton and Calgary with small businesses and startups in Alberta and beyond.',
+    'I work from Edmonton and Calgary with small businesses and startups in Alberta and beyond.',
   ],
   [
     'What comes with a brand identity?',
-    'Your team gets logo files and a guide to using the colours and type. We can also prepare files for social media.',
+    'I send you the logo files and a guide to your colours and type. I can also prepare files for social media.',
   ],
   [
     'Can I start with just a logo?',
-    'Yes. Tell us where you’ll use it first so we can quote the files and versions you need.',
+    'Yes. Tell me where you’ll use it so I can quote for the versions you need.',
   ],
   [
     'Can you redesign an existing website?',
-    'Yes. Send the current site and tell us which pages your customers use most.',
+    'Yes. Send me the link and tell me which pages your customers use most.',
   ],
   [
     'Can my team edit the website?',
-    'Yes, if the build includes content management. We can show your team how to make edits at handover.',
+    'Yes, if the site includes content management. I can show your team how to make changes.',
   ],
   [
     'How long does a project take?',
-    'A typical branding project or website build takes one to two weeks. We confirm timing once we know the scope.',
+    'A brand identity or website usually takes one to two weeks. I’ll confirm the timing once I know what you need.',
   ],
   [
     'Do you design for print and social media?',
-    'Yes. We design print pieces, presentations, product graphics and social posts using your brand guidelines.',
+    'Yes. I use your brand guidelines for print, presentations, product graphics and social posts.',
   ],
   [
     'What does managed hosting include?',
@@ -33,10 +33,10 @@ export const questions = [
   ],
   [
     'How much will my project cost?',
-    'Use the averages above as a guide. We quote for the work you need.',
+    'The rates above are averages. I’ll base your quote on the work you need.',
   ],
   [
     'How do I request a quote?',
-    'Use the contact form or email info@noxstdio.com. Tell us what you need and include any deadline or budget. We’ll reply within 72 hours.',
+    'Use the form or email info@noxstdio.com. Tell me about the project, your deadline and any budget you have in mind. I’ll reply within 72 hours.',
   ],
 ];

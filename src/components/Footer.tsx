@@ -36,7 +36,7 @@ export default function Footer() {
               </>
             ) : (
               <>
-                <h2>Tell us about your project.</h2>
+                <h2>Tell me about your project.</h2>
                 <Link className="btn" to="/contact">
                   Get a quote
                 </Link>

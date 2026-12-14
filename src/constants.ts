@@ -8,7 +8,7 @@ export type Project = {
   site?: string;
   problem: string;
   work: string;
-  result?: string;
+  functionality?: string;
   alt: string;
 };
 export const FEATURED_COUNT = 6;
@@ -24,7 +24,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       year: '2024',
       problem: 'The café’s menu and location were difficult to find on a phone.',
       work: 'I refreshed the identity and photographed the food and coffee. I also built the mobile menu and set up hosting.',
-      result: 'Visitors can see what’s on the menu and find their way to the café before they set out.',
+      functionality: 'The mobile menu shows what’s available and how to get to the café.',
       alt: 'Coffee and pastries menu with a two-colour print of a coffee cup',
     },
     {
@@ -47,7 +47,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       year: '2026',
       problem: 'A Vancouver ice cream shop wanted to take preorders even as the flavours changed.',
       work: 'I built a photo menu and a mobile ordering app, then set up the website and hosting.',
-      result: 'Customers can check which flavours are available and order ahead on their phone.',
+      functionality: 'Customers can check today’s flavours and preorder on their phones.',
       alt: 'Vancouver ice cream shop with three illustrated cones',
     },
     {
@@ -59,8 +59,8 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       year: '2025',
       problem: 'Clients needed to see large photographs without waiting for the entire gallery to load.',
       work: 'I organised the photographs into sets. I built a gallery with a booking form and a companion app.',
-      result:
-        'The photographer can send a specific set from a phone. Clients can browse it and request a booking.',
+      functionality:
+        'The photographer can share a set from a phone. Clients can browse the photos and request a booking.',
       alt: 'Mountain studies gallery with an illustrated ridge at sunset',
     },
     {
@@ -83,8 +83,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       year: '2025',
       problem: 'The shop needed to reflect the look of the label’s first collection.',
       work: 'I built the shop around photographs of the fabric and fit. I also designed the identity and planned the launch posts.',
-      result:
-        'The same art direction carries through from the first social post to the shop and checkout.',
+      functionality: 'The launch posts, shop and checkout use the same art direction.',
       alt: 'Activewear store with track lanes in green and black',
     },
     {
@@ -97,8 +96,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem:
         'An Edmonton caterer needed more information from event planners before the team could quote a job.',
       work: 'I built a menu planner and enquiry form and moved the website to managed hosting.',
-      result:
-        'Planners can send their menu choices with the event details so the team can prepare a quote.',
+      functionality: 'Planners can send menu choices and event details together for a quote.',
       alt: 'Office lunch planner and an illustrated place setting',
     },
     {
@@ -110,7 +108,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       year: '2024',
       problem: 'A Calgary technology company’s services were hard to find on a phone.',
       work: 'I grouped services by customer need and built a responsive site with a chatbot for common questions.',
-      result: 'Visitors can compare services, ask a question and book a consultation from the site.',
+      functionality: 'Visitors can compare services, ask a question and book a consultation.',
       alt: 'Calgary IT services with a blue illustration of stacked layers',
     },
     {
@@ -122,7 +120,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       year: '2025',
       problem: 'A bakery in Plano took orders in person, even during the morning rush.',
       work: 'I refreshed the identity and built a site and app for preorders. I set up hosting and trained the bakery team.',
-      result: 'Customers can choose their baked goods and place an order before they arrive.',
+      functionality: 'Customers can order baked goods before they arrive.',
       alt: 'A golden loaf beside a link to the bakery pickup list',
     },
     {
@@ -135,8 +133,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem:
         'A Toronto label needed a storefront that could handle the rush around a collection release.',
       work: 'I rebuilt the store and made a shopping app with large product photos and a shorter checkout.',
-      result:
-        'Shoppers can move from a collection photograph to the product and checkout on their phone.',
+      functionality: 'On a phone, shoppers can go from a collection photo to the product and checkout.',
       alt: 'A crewneck on a plum textile pattern in the Toronto store',
     },
     {
@@ -148,7 +145,8 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       year: '2024',
       problem: 'A Florida clothing label needed a recognisable identity for its first releases.',
       work: 'I designed the logo, chose the colours and wrote guidelines for social posts.',
-      result: 'The team can carry the same look from a collection announcement through to launch day.',
+      functionality:
+        'The guidelines show the team how to use the identity in posts leading up to a launch.',
       alt: 'Three illustrated hoodies in moss, chalk and coal',
     },
     {
@@ -160,7 +158,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       year: '2025',
       problem: 'People looking for a plumber in a hurry had to search the old site for contact details.',
       work: 'I put the phone number and booking form first, rewrote the service pages and set up hosting.',
-      result: 'Homeowners can check which services are available and call or book from the same screen.',
+      functionality: 'Homeowners can check services and call or book from one screen.',
       alt: 'Booking preparation guide and blue pipe bends',
     },
     {
@@ -172,7 +170,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       year: '2025',
       problem: 'An event planner needed a reliable way to take corporate bookings during busy periods.',
       work: 'I simplified the booking form, refreshed the identity and moved the site to managed hosting.',
-      result: 'Visitors can review past events and start a booking from the same site.',
+      functionality: 'Visitors can look through past events and start a booking.',
       alt: 'Corporate event booking guide and burgundy arches',
     },
     {
@@ -185,7 +183,7 @@ export const PROJECTS: (Project & { displayId: string })[] = (
       problem:
         'A Canadian startup needed to explain a technical product to people seeing it for the first time.',
       work: 'I refreshed the identity, explained the product on the site and moved it to managed hosting before the funding announcement.',
-      result: 'The new pages pair each feature with a clear next step for a prospective customer.',
+      functionality: 'Each product feature points customers to the next step.',
       alt: 'Marketing service guide and an intersecting set of violet rings',
     },
   ] satisfies Project[]

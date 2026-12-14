@@ -1,49 +1,25 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { PROJECTS } from '../constants';
-import { ProjectScreen } from '../components/ProjectScreen';
+import { Showcase } from '../components/Showcase';
 import { ServiceIndex } from './Services';
 
-const owned = PROJECTS.filter((p) => p.site);
-
-function Showcase() {
-  const [index, setIndex] = useState(0);
-  const project = owned[index];
-  return (
-    <figure aria-label="Featured work" className="showcase">
-      <Link to={'/portfolio/' + project.id} aria-label={'View ' + project.title}>
-        <ProjectScreen project={project} eager />
-      </Link>
-      <figcaption>
-        <span className="mono" aria-live="polite" aria-atomic="true">
-          0{index + 1} / {project.title}
-          {project.id === 'nox-archive' ? ' demo' : ''}
-        </span>
-        <button className="mono" onClick={() => setIndex((index + 1) % owned.length)}>
-          Next project
-        </button>
-      </figcaption>
-    </figure>
-  );
-}
 export default function Home() {
   return (
     <>
       <SEO
-        title="Alberta Branding & Web Design"
-        description="NOX Studio designs brand identities and builds fast websites for small businesses and startups. Based in Calgary and Edmonton, we work across Alberta and beyond."
+        title="Alberta branding and web design"
+        description="I design brands and build fast websites for small businesses and startups in Edmonton, Calgary and beyond."
       />
       <section className="wrap hero home-hero">
         <div className="hero-text">
-          <h1 className="pattern">
-            Alberta <br />
-            branding &amp; <br />
-            web design<span aria-hidden="true">.</span>
+          <p className="mono eyebrow">Alberta branding and web design</p>
+          <h1 className="crop page-heading">
+            Frame the idea. <br />
+            Build it to last<span aria-hidden="true">.</span>
           </h1>
           <p className="lead">
-            We work with small businesses and startups in Edmonton and Calgary, from a first logo to a
-            website your team can edit.
+            I make brands and websites for small businesses in Edmonton and Calgary.
           </p>
           <div className="actions">
             <Link to="/portfolio" className="text-link">
@@ -82,13 +58,13 @@ export default function Home() {
           <h2>From brief to launch</h2>
           <div>
             <ol className="sequence">
-              <li>Tell us what your customers need.</li>
-              <li>Agree on scope and price.</li>
-              <li>Check the design in use.</li>
-              <li>Launch and hand over the files.</li>
+              <li>Tell me what your customers need.</li>
+              <li>I’ll outline the work and price for your approval.</li>
+              <li>I’ll test the design where you’ll use it.</li>
+              <li>After launch, I’ll send you the files.</li>
             </ol>
             <Link to="/services#process" className="text-link">
-              See how we work
+              See how I work
             </Link>
           </div>
         </div>

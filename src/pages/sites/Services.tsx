@@ -6,7 +6,7 @@ const plumbing = [
   [
     'Repairs',
     'A leak or a fixture that isn’t working',
-    'Tell us which room it’s in, what you’ve noticed and when the problem started.',
+    'Note which room it’s in, what you’ve noticed and when the problem started.',
   ],
   [
     'Installation',
