@@ -4,8 +4,8 @@ import type { Project } from '../constants';
 export function ProjectNote() {
   return (
     <p className="project-note">
-      This is real work. I changed the client names and recreated the visuals and websites for this
-      portfolio.
+      I host every site in this portfolio. I changed the client names and recreated the visuals and
+      websites to protect their privacy.
     </p>
   );
 }

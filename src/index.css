@@ -1315,12 +1315,12 @@ footer {
   padding-block: 32px;
 }
 .story .text-link {
-  justify-self: start;
+  margin-top: 12px;
 }
 .story p {
-  max-width: 53ch;
-  font-size: var(--sub);
-  line-height: 1.35;
+  max-width: 62ch;
+  font-size: var(--body);
+  line-height: 1.55;
 }
 .story + .quote {
   margin: 10px 0 14px 42.6%;
@@ -1444,9 +1444,7 @@ footer {
     gap: 10px 6px;
     padding: 22px 0;
   }
-  .story .text-link {
-    grid-column: 2;
-  }
+  .story-copy,
   .steps p,
   .story p {
     grid-column: 2;
