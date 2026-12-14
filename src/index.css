@@ -394,7 +394,6 @@ figcaption button:hover,
   gap: 12px;
   margin-bottom: clamp(24px, 2.6vw, 48px);
 }
-.foot-nav,
 .policies {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -753,11 +752,17 @@ footer {
   color: var(--paper);
 }
 .foot-intro {
-  padding-block: var(--space);
+  padding-block: 18px;
   border-bottom: 1px solid #ffffff40;
-  gap: 25px;
+  gap: 16px;
+}
+.foot-intro h2 {
+  font-size: var(--sub);
+  line-height: 1.05;
 }
 .foot-intro .btn {
+  flex: none;
+  padding: 12px 16px;
   background: var(--paper);
   color: var(--ink);
 }
@@ -768,26 +773,40 @@ footer {
   outline-color: var(--paper);
 }
 .foot-nav {
+  display: grid;
   grid-template-columns: 4fr 2fr 3fr 3fr;
-  padding-block: 54px;
+  gap: 18px;
+  padding-block: 24px;
+  font-size: 16px;
+}
+.foot-nav .logo {
+  width: 124px;
 }
 .foot-nav p {
-  margin: 18px 0 6px;
+  margin-top: 10px;
 }
 .foot-nav .mono {
-  margin: 0 0 18px;
+  margin: 0 0 6px;
   color: var(--line);
 }
-.foot-nav nav a {
-  display: block;
+.foot-nav a:not(.logo),
+.base a {
+  display: flex;
+  align-items: center;
   width: fit-content;
-  padding: 4px 0;
+  min-height: 30px;
 }
 .base {
-  gap: 24px;
-  padding-block: 26px;
+  gap: 4px 24px;
+  padding-block: 10px;
   border-top: 1px solid #ffffff40;
   flex-wrap: wrap;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .foot-nav a:not(.logo),
+  .base a {
+    min-height: 44px;
+  }
 }
 @media (max-width: 1050px) {
   .main-nav {
@@ -849,16 +868,6 @@ footer {
   }
   figcaption .mono {
     letter-spacing: 0;
-  }
-  .foot-nav {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .foot-nav > div {
-    grid-column: 1/-1;
-    margin-bottom: 18px;
-  }
-  .foot-intro h2 {
-    max-width: 20ch;
   }
   .intro > div,
   .intro > p,
@@ -970,26 +979,30 @@ footer {
   .case h1 {
     margin: 24px 0;
   }
-  .policies,
-  .foot-nav {
+  .policies {
     grid-template-columns: 1fr 1fr;
   }
-
   .foot-nav {
-    padding-block: 32px;
-    gap: 24px 10px;
+    grid-template-columns: repeat(3, 1fr);
+    padding-block: 18px;
+    gap: 14px;
   }
-  .foot-nav nav:last-child {
+  .foot-nav > div {
     grid-column: 1/-1;
-  }
-  .foot-intro {
     display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 24px;
+    align-items: center;
   }
-  .foot-intro .btn {
-    justify-self: start;
+  .foot-nav .logo {
+    grid-row: span 2;
+  }
+  .foot-nav p:not(.mono) {
+    margin: 0;
   }
   .base {
-    gap: 16px;
+    column-gap: 16px;
+    padding-block: 12px 4px;
   }
   .base span {
     flex-basis: 100%;
@@ -1037,8 +1050,27 @@ footer {
   .form-box {
     padding: 14px 16px 20px;
   }
+  .foot-intro {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .foot-intro h2 {
+    flex: 1 1 145px;
+  }
+  .foot-nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 10px;
+    font-size: 15px;
+  }
+  .foot-nav > div {
+    display: block;
+    grid-column: auto;
+  }
+  .foot-nav p:not(.mono) {
+    margin-top: 10px;
+  }
   .base {
-    gap: 10px;
+    column-gap: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1050,8 +1082,6 @@ footer {
   }
 }
 
-.foot-nav nav a,
-.base a,
 .email,
 .filters button {
   min-height: 44px;
@@ -1305,9 +1335,6 @@ footer {
   margin-inline: 0;
 }
 
-.foot-intro {
-  padding-block: clamp(34px, 4vw, 60px);
-}
 @media (max-width: 1050px) {
   .selected > div:first-child,
   .process h2,
@@ -1404,9 +1431,6 @@ footer {
   }
   .legal-end {
     padding-block: 24px;
-  }
-  .foot-intro .btn {
-    margin: 0;
   }
 }
 
