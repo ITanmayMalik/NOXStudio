@@ -98,16 +98,6 @@ async function startServer() {
     res.sendStatus(404);
   });
 
-  app.get(
-    [
-      '/portfolio/stats-tracker',
-      '/portfolio/website-redesign',
-      '/portfolio/website-redesign/preview',
-      '/samples/nodal/index.html',
-    ],
-    (_req, res) => res.redirect(308, '/portfolio'),
-  );
-
   // Keep sitemaps, robots and explicit LLM files independent of content negotiation.
   app.use((req, res, next) => {
     if (!['GET', 'HEAD'].includes(req.method)) return next();
