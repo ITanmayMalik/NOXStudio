@@ -1,38 +1,62 @@
-# NOX Studio. Retain public URLs while serving the selected release.
-RewriteEngine On
-RewriteBase /
-RewriteCond %{HTTP_HOST} ^noxstdio\.com$ [NC]
-RewriteRule ^ https://www.noxstdio.com%{REQUEST_URI} [R=301,L]
-RewriteRule \.(zip|bak|log|env)$ - [F,L,NC]
-RewriteRule ^(?:portfolio/(?:stats-tracker|website-redesign(?:/preview)?)|samples/nodal/index\.html)/?$ /portfolio [R=301,L]
-RewriteRule ^studio-[a-f0-9]+/ - [L]
-RewriteRule ^api/quote/?$ __RELEASE__/quote.php [L]
-# Offer Markdown for page requests only. Explicit file URLs always keep their own content.
-RewriteCond %{HTTP:Accept} (^|,)[[:space:]]*text/markdown([,;]|$) [NC]
-RewriteCond %{DOCUMENT_ROOT}/__RELEASE__/$1/index.html -f
-RewriteRule ^([a-z0-9-]+(?:/[a-z0-9-]+)?)/?$ __RELEASE__/llms-full.txt [L]
-RewriteCond %{HTTP:Accept} (^|,)[[:space:]]*text/markdown([,;]|$) [NC]
-RewriteRule ^(?:index\.html)?$ __RELEASE__/llms.txt [L]
-RewriteRule ^index\.md$ __RELEASE__/llms.txt [L]
-RewriteRule ^(?:index\.html)?$ __RELEASE__/index.html [L]
-RewriteCond %{DOCUMENT_ROOT}/__RELEASE__/$1/index.html -f
-RewriteRule ^([a-z0-9-]+(?:/[a-z0-9-]+)*)/?$ __RELEASE__/$1/index.html [L]
-RewriteCond %{DOCUMENT_ROOT}/__RELEASE__/$1 -f
-RewriteRule ^([a-zA-Z0-9_./-]+\.[a-zA-Z0-9]+)$ __RELEASE__/$1 [L]
+# ==============================================================================
+# NOX Studio (.htaccess)
+# Clean URLs, canonical www routing, LLM Markdown negotiation, & security headers
+# ==============================================================================
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Canonical domain (redirect apex noxstdio.com -> https://www.noxstdio.com)
+  RewriteCond %{HTTP_HOST} ^noxstdio\.com$ [NC]
+  RewriteRule ^ https://www.noxstdio.com%{REQUEST_URI} [R=301,L]
+
+  # 2. Block direct access to archives, backups, logs, and env files
+  RewriteRule \.(zip|bak|log|env)$ - [F,L,NC]
+
+  # 3. Active release pass-through & quote API endpoint
+  RewriteRule ^studio-[a-f0-9]+/ - [L]
+  RewriteRule ^api/quote/?$ __RELEASE__/quote.php [L]
+
+  # 4. AI / LLM Markdown content negotiation (pages only; explicit files stay intact)
+  RewriteCond %{HTTP:Accept} (^|,)[[:space:]]*text/markdown([,;]|$) [NC]
+  RewriteCond %{DOCUMENT_ROOT}/__RELEASE__/$1/index.html -f
+  RewriteRule ^([a-z0-9-]+(?:/[a-z0-9-]+)?)/?$ __RELEASE__/llms-full.txt [L]
+
+  RewriteCond %{HTTP:Accept} (^|,)[[:space:]]*text/markdown([,;]|$) [NC]
+  RewriteRule ^(?:index\.html)?$ __RELEASE__/llms.txt [L]
+  RewriteRule ^index\.md$ __RELEASE__/llms.txt [L]
+
+  # 5. Clean page URLs & static files (sitemap.xml, robots.txt, llms*.txt, assets)
+  RewriteRule ^(?:index\.html)?$ __RELEASE__/index.html [L]
+
+  RewriteCond %{DOCUMENT_ROOT}/__RELEASE__/$1/index.html -f
+  RewriteRule ^([a-z0-9-]+(?:/[a-z0-9-]+)*)/?$ __RELEASE__/$1/index.html [L]
+
+  RewriteCond %{DOCUMENT_ROOT}/__RELEASE__/$1 -f
+  RewriteRule ^([a-zA-Z0-9_./-]+\.[a-zA-Z0-9]+)$ __RELEASE__/$1 [L]
+</IfModule>
+
 ErrorDocument 404 /__RELEASE__/404.html
 
+# 6. Security headers, XML viewer CSP, Vary, & preview font CORS
 <IfModule mod_headers.c>
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' __CSS_HASHES__; img-src 'self' data:; font-src 'self'; frame-ancestors 'self' https://thenoxprojects.com https://www.thenoxprojects.com; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
-  <FilesMatch "\.xml$">
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
-  </FilesMatch>
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+  <FilesMatch "\.xml$">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+  </FilesMatch>
+
   <FilesMatch "\.(html|txt)$">
     Header merge Vary Accept
   </FilesMatch>
+
   <FilesMatch "\.woff2$">
     Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
