@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 
 export const pages = [
   ['Home', '/'],
-  ['Work', '/portfolio'],
+  ['Portfolio', '/portfolio'],
   ['Services', '/services'],
   ['About', '/about'],
   ['Contact', '/contact'],

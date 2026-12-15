@@ -65,7 +65,7 @@ export default function SEO({
   const full = title + ' | NOX Studio';
   const image = base + '/og-image.png';
   const trail = [['Home', '/']];
-  if (project) trail.push(['Work', '/portfolio']);
+  if (project) trail.push(['Portfolio', '/portfolio']);
   if (path !== '/') trail.push([project?.title ?? title, path]);
   const page = {
     '@context': 'https://schema.org',

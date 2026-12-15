@@ -67,8 +67,8 @@ export default function Portfolio() {
   return (
     <>
       <SEO
-        title="Design Portfolio | Alberta Branding, Web & Apps"
-        description="Browse my design portfolio, from a Kelowna café to a Vancouver ice cream shop. Explore the client homepages and view the original NOX projects."
+        title="Portfolio"
+        description="Explore 13 branding, website, mobile app, and custom software case studies built and hosted by NOX Studio."
       />
       <div className="wrap portfolio">
         <div className="portfolio-heading">
