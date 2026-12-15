@@ -62,8 +62,8 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Request a Design or Development Quote"
-        description="Request a quote for branding, a website, an iOS or Android app, a web app, custom software, design or hosting. I’ll reply within 72 hours."
+        title="Get a Quote"
+        description="Request a custom quote for branding, web design, mobile apps, software, or hosting. Direct reply within 72 hours."
       />
       <section className="wrap contact">
         <div>
