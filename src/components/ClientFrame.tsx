@@ -30,7 +30,7 @@ export function ClientFrame({ id, standalone = false }: { id: string; standalone
   if (standalone)
     return (
       <>
-        <title>{site.name}</title>
+        <title>{`${site.name} Preview | NOX Studio`}</title>
         <meta name="robots" content="noindex,nofollow" />
         <h1 className="sr">{site.name} interactive homepage</h1>
         {frame}

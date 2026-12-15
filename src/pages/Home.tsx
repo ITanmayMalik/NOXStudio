@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Alberta branding and web design"
+        title="NOX Studio | Branding, Web & Software"
         description="I design brand kits and build websites, web apps, iOS and Android apps and custom software for small businesses and startups in Edmonton and Calgary."
       />
       <section className="wrap hero home-hero">

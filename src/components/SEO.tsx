@@ -62,7 +62,7 @@ export default function SEO({
 }) {
   const path = useLocation().pathname.replace(/\/$/, '').toLowerCase() || '/';
   const canonical = base + path;
-  const full = title + ' | NOX Studio';
+  const full = title === 'NOX Studio' || title.startsWith('NOX Studio | ') ? title : title + ' | NOX Studio';
   const image = base + '/og-image.png';
   const trail = [['Home', '/']];
   if (project) trail.push(['Portfolio', '/portfolio']);
