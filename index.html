@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#e9e3d6" />
-    <meta name="author" content="The NOX Projects" />
+    <meta name="author" content="Tanmay Malik, The NOX Projects" />
     <meta
       name="keywords"
-      content="NOX Studio, Alberta brand identity, Calgary web design, web apps, iOS and Android app development, custom software development, Edmonton graphic design, managed hosting"
+      content="NOX Studio, NOX Studio design, NOX Studio Calgary, NOX Studio Edmonton, Alberta brand identity, Calgary branding, Edmonton branding, Calgary web design, Edmonton web design, web development Alberta, web apps, iOS and Android app development, custom software development, Calgary graphic design, Edmonton graphic design, managed website hosting, The NOX Projects, NOX Projects, Tanmay Malik, Tan Malik, NOX Archive, NOX Afterhours, Calgary, Edmonton, Alberta, Canada"
     />
     <link rel="icon" href="/favicon.ico?v=white" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.svg?v=white" type="image/svg+xml" sizes="any" />
@@ -34,10 +34,40 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Person",
+            "@id": "https://thenoxprojects.com/#founder",
+            "name": "Tanmay Malik",
+            "alternateName": ["Tan Malik", "Tan"],
+            "url": "https://thenoxprojects.com/about/",
+            "sameAs": [
+              "https://www.linkedin.com/in/tanmaymalik/",
+              "https://www.instagram.com/i_tanmaymalik/",
+              "https://github.com/ITanmayMalik"
+            ]
+          },
+          {
             "@type": "Organization",
             "@id": "https://thenoxprojects.com/#organization",
             "name": "The NOX Projects",
-            "url": "https://thenoxprojects.com/"
+            "alternateName": ["NOX Projects", "NOX"],
+            "url": "https://thenoxprojects.com/",
+            "founder": { "@id": "https://thenoxprojects.com/#founder" },
+            "areaServed": ["Calgary", "Edmonton", "Alberta", "Canada"],
+            "subOrganization": [
+              { "@id": "https://www.noxstdio.com/#studio" },
+              {
+                "@type": "Organization",
+                "@id": "https://noxarchive.ca/#organization",
+                "name": "NOX Archive",
+                "url": "https://noxarchive.ca/"
+              },
+              {
+                "@type": "Organization",
+                "@id": "https://www.noxafterhours.com/#organization",
+                "name": "NOX Afterhours",
+                "url": "https://www.noxafterhours.com/"
+              }
+            ]
           },
           {
             "@type": ["ProfessionalService", "LocalBusiness"],
@@ -48,14 +78,14 @@
             "logo": "https://www.noxstdio.com/nox-black.svg",
             "image": "https://www.noxstdio.com/og-image.png",
             "email": "info@noxstdio.com",
-            "founder": { "@type": "Person", "name": "Tanmay Malik" },
+            "founder": { "@id": "https://thenoxprojects.com/#founder" },
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Calgary",
               "addressRegion": "AB",
               "addressCountry": "CA"
             },
-            "areaServed": ["Calgary", "Edmonton", "Worldwide"],
+            "areaServed": ["Calgary", "Edmonton", "Alberta", "Canada", "Worldwide"],
             "knowsAbout": ["Branding", "Web development", "Web apps", "iOS app development", "Android app development", "Custom software development", "Graphic design", "Managed hosting"],
             "sameAs": ["https://www.instagram.com/noxstdio/", "https://linkedin.com/company/noxstdio/"]
           },

@@ -10,14 +10,14 @@ export default function About() {
     <>
       <SEO
         title="About"
-        description="NOX Studio is part of The NOX Projects. I work directly with business owners and startups from Edmonton and Calgary."
+        description="NOX Studio is founded by Tanmay Malik (Tan) as part of The NOX Projects. Direct branding, web, app, and software work from Edmonton and Calgary, Alberta."
       />
       <section className="wrap hero about-hero">
         <div className="hero-text">
           <Headline>About the studio.</Headline>
           <p className="lead">
-            From Edmonton and Calgary, I work directly with business owners and startups in Alberta and
-            around the world.
+            Founded by Tanmay Malik, I work directly from Edmonton and Calgary with business owners and
+            startups across Alberta and around the world.
           </p>
           <p className="lead">
             I design brand kits and build websites and apps for the web, iOS and Android. If a tool you
