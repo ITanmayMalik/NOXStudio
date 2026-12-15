@@ -2,7 +2,23 @@ import { Headline } from '../components/Motion';
 import { ClientFrame, clientSites } from '../components/ClientFrame';
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
-import { PROJECTS } from '../constants';
+import { PROJECTS, type ProjectId } from '../constants';
+
+const CASE_STUDY_TITLES: Record<ProjectId, string> = {
+  'cafe-upgrade': 'Café Identity & Site',
+  'nox-archive': 'NOX Archive',
+  'vancouver-ice-cream': 'Ice Cream Preorders',
+  'photography-portfolio': 'Photography Portfolio',
+  'the-nox-projects': 'The NOX Projects',
+  'la-clothing-brand': 'LA Clothing Label',
+  'catering-service-edmonton': 'Catering Enquiries',
+  'artisan-bakery': 'Bakery Ordering App',
+  'clothingsite-toronto': 'Clothing Store & App',
+  'brand-identity': 'Apparel Identity',
+  'plumbing-service': 'Plumbing Website',
+  'event-hosting': 'Event Bookings',
+  'startup-marketing': 'Startup Website',
+};
 import { projectStories } from '../projectStories';
 import { Missing } from '../components/Layout';
 import { ProjectScreen } from '../components/ProjectScreen';
@@ -44,7 +60,7 @@ export default function ProjectDetail() {
   );
   return (
     <>
-      <SEO title={project.title + ' Case Study'} description={project.work} project={project} />
+      <SEO title={CASE_STUDY_TITLES[project.id]} description={project.work} project={project} />
       <article>
         <div className="wrap case">
           <div className="case-nav">

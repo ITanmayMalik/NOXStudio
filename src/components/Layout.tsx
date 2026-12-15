@@ -16,7 +16,7 @@ export function Intro({ title, children }: { title: string; children?: ReactNode
 export function Missing() {
   return (
     <>
-      <SEO title="Page not found" description="The requested page could not be found." missing />
+      <SEO title="Page Not Found" description="The requested page could not be found." missing />
       <Intro title="404. Page not found">
         <Link viewTransition className="btn" to="/">
           Back to home
