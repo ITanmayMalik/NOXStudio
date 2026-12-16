@@ -66,7 +66,7 @@ export default function SEO({
   const path = useLocation().pathname.replace(/\/$/, '').toLowerCase() || '/';
   const canonical = base + path;
   const full = title === 'NOX Studio' || title.startsWith('NOX Studio | ') || title.endsWith(' | NOX Studio') ? title : title + ' | NOX Studio';
-  const image = base + '/nox-studio-edmonton-design-og.png';
+  const image = base + '/nox-studio-og-frame-the-idea.png';
   const trail = [['Home', '/']];
   if (project) trail.push(['Portfolio', '/portfolio']);
   if (path !== '/') trail.push([project?.title ?? title, path]);
@@ -116,7 +116,7 @@ export default function SEO({
       <meta property="og:image" content={image} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="NOX Studio. Structured design for your business." />
+      <meta property="og:image:alt" content="NOX Studio. Frame the idea. Build it to last." />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={full} />
       <meta name="twitter:description" content={description} />
