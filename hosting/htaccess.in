@@ -16,6 +16,9 @@ Options -Indexes
   # 2. Block direct access to archives, backups, logs, and env files
   RewriteRule \.(zip|bak|log|env)$ - [F,L,NC]
 
+  # Samples use relative file names, so their address needs the trailing slash.
+  RewriteRule ^(samples/[a-z0-9-]+)$ /$1/ [R=301,L]
+
   # 3. Active release pass-through & quote API endpoint
   RewriteRule ^studio-[a-f0-9]+/ - [L]
   RewriteRule ^api/quote/?$ __RELEASE__/quote.php [L]
