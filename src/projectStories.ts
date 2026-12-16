@@ -1,97 +1,78 @@
+import { draftStories } from './portfolioDrafts';
 import type { ProjectId } from './constants';
 
 type Story = { problem: string; work: string; functionality: string };
 
 export const projectStories = {
   'cafe-upgrade': {
-    problem:
-      'Someone walking through Kelowna might want to check the pastry selection and find the café before deciding where to stop. On the old site, both the menu and the location were hard to find on a phone.',
-    work: 'I refreshed the café’s identity and photographed the food and coffee. I gave the menu and directions their own links at the top of the page, then split the menu into hot drinks, iced drinks and baking. I set up hosting for the site and still run it today.',
-    functionality:
-      'Customers can switch from the coffee list to the pastry case without losing their place. Short descriptions explain what’s in each drink. Once they’ve decided, the Visit link takes them straight to the location and details about ordering at the counter.',
+    problem: "The café’s menu and location were hard to find on a phone. It needed a site that helped people decide what to order and find their way there.",
+    work: "We refreshed the identity, photographed the food and coffee, and put the menu and directions at the top of the site. We organised the menu into drinks and baking, and we continue to manage the hosting.",
+    functionality: "Customers can browse the menu, check what’s in each drink and find directions without searching through the site. The café has one place to share its food, coffee and visiting information.",
   },
   'nox-archive': {
-    problem:
-      'If a teammate changes a deadline in chat while I’m away from my desk, the original task can tell a different story by the time I get back. I wanted a way to check the conversation and the work it referred to in the same place.',
-    work: 'I built and host NOX Archive. I made the project the starting point for the app, with its documents, tasks and team chat grouped together. I also gave recent projects and assigned work a place on the opening screen.',
-    functionality:
-      'I can open a recent project on my phone, read the discussion and check what’s assigned to me. When I’m back at my desk, the same project holds the files I need to pick up the work.',
+    problem: 'We were using several apps to manage one project. Documents, tasks and conversations were spread across different tools, and getting the features we needed meant paying for several subscriptions. We wanted everything together in one app.',
+    work: 'We built and host NOX Archive around a shared project workspace, bringing documents, tasks, sprints and conversations together. Our aim was to include more of the tools we needed in one place and reduce the cost of maintaining separate subscriptions.',
+    functionality: 'We can keep a project’s context beside its work, open the same workspace on the web or Android, and spend less time moving between apps. The goal is one workspace that covers more of a project’s needs without a separate subscription for each tool.',
   },
   'vancouver-ice-cream': {
-    problem:
-      'The flavours at this Vancouver shop change, and a customer who saw a scoop in a photo last week might be looking for it today. The shop needed a way to show the current selection before someone placed a preorder.',
-    work: 'I built a photo menu for the website and a mobile app for preorders. I paired each scoop with a short description and added a way to explore flavour combinations. The shop can change the menu as new batches come out.',
-    functionality:
-      'Customers can browse the flavours, see what goes into each scoop and pick a combination. For example, choosing pistachio as the bottom scoop brings up a suggestion for a tart berry ripple on top. They can place a preorder through the app.',
+    problem: "The shop’s flavours change regularly, but older photos didn’t always reflect what was available. Customers needed to see the current selection before placing a preorder.",
+    work: "We built a photo menu and a mobile app for preorders. Each flavour has a short description, and customers can explore combinations before ordering. Staff can update the selection as new batches are ready.",
+    functionality: "Customers can check the current flavours, compare ingredients and put together an order on their phones. Flavour suggestions help them try combinations, such as pistachio with a berry ripple.",
   },
   'photography-portfolio': {
-    problem:
-      'The photographer wanted clients to see the detail in a landscape before deciding whether to commission a shoot. Loading a whole collection of large files up front meant a long wait for the first image on a phone.',
-    work: 'I organised the photographs into sets and gave each image most of the screen. I kept the controls in the margin and added an index for people looking for a particular shot. I built the booking form and companion app, and I host the portfolio.',
-    functionality:
-      'The photographer can share a set from a phone. An editor can move through it in sequence or use the index to return to a particular frame. The title changes with the photograph, so both people can refer to the same image when discussing a booking.',
+    problem: "The photographer needed a portfolio that showed the detail in the work without making visitors wait for an entire collection of large images to load on a phone.",
+    work: "We grouped the photographs into collections and kept the images at the centre of the page. We added a simple index, a booking form and a companion app, and set up hosting for the portfolio.",
+    functionality: "The photographer can share a collection from a phone, and clients can browse it in order or return to a specific image. Clear titles make it easier to discuss individual photographs and request a booking.",
   },
   'the-nox-projects': {
-    problem:
-      'The NOX Projects is the parent company behind a design studio, a workspace app and a luxury streetwear label. Someone looking for a developer has a very different reason to visit from someone looking for clothing. The homepage had to make those choices clear.',
-    work: 'I built a homepage that introduces each venture in a few lines, with a direct link to its own site. I also set up a preview so people can browse NOX Studio’s work without losing their place on the parent site.',
-    functionality:
-      'Visitors can head to NOX Afterhours to explore the label or open NOX Archive to try the workspace. Someone looking for help with a website can browse case studies and start a quote request right inside the studio preview.',
+    problem: 'We wanted one website to show all our projects. As the parent company behind NOX Studio, NOX Archive and NOX Afterhours, The NOX Projects needed a homepage that brings those ventures together.',
+    work: 'We built the parent company’s homepage with a short introduction to each venture and links to its own website. Visitors can see what we are building and choose the project they want to explore.',
+    functionality: 'The homepage is the starting point for our projects. Visitors can follow the links to NOX Studio, open the NOX Archive workspace or explore NOX Afterhours.',
   },
   'la-clothing-brand': {
-    problem:
-      'The first collection had to carry the identity of a new LA activewear label. A running shot could show how a piece moved, but it was hard to judge the cut of the shorts or the height of a waistband from that shot alone.',
-    work: 'I designed the identity and planned the launch posts around the track photography. For the shop, I paired the campaign images with close-ups and wrote fit notes for each piece. I carried the same type and colours through checkout.',
-    functionality:
-      'The countdown tells shoppers when the collection drops in Los Angeles time. They can switch between the shorts and tights to compare how each fits, down to the split at the hem and where the waistband sits.',
+    problem: "The activewear label needed an identity and shop for its first collection. Campaign photography showed the clothes in motion, but shoppers also needed a closer look at the fabric and fit.",
+    work: "We designed the identity and launch posts, then built the shop around campaign images, product close-ups and practical fit notes. We carried the same colours and type through to checkout.",
+    functionality: "Shoppers can see when the collection launches and compare the fit of different pieces before buying. Product details show features that are harder to judge in campaign photos, such as waistbands and split hems.",
   },
   'catering-service-edmonton': {
-    problem:
-      'An Edmonton caterer needed more than a date and a request for lunch to prepare a quote. A boardroom meeting and a standing reception call for different food, and details like building access can change how the team plans delivery.',
-    work: 'I moved menu selection ahead of the enquiry form. Planners can put dishes together and review their choices before adding event details. I included prompts about dietary needs and office delivery, then moved the site to the managed hosting I provide.',
-    functionality:
-      'A planner can start with a grazing board, add sandwiches and check the whole menu in one list. They can remove a dish or go back for another option. The enquiry brings the food choices and event details together so the caterer can price the job.',
+    problem: "The caterer needed enquiries that included enough detail to prepare a quote. A date and headcount alone didn’t explain the menu, dietary needs or delivery arrangements.",
+    work: "We built a menu planner that lets organisers choose dishes before adding their event details. We included questions about dietary requirements and building access, then moved the site to managed hosting.",
+    functionality: "Organisers can review and adjust their menu before sending an enquiry. The caterer receives the food choices and event details together, making it easier to prepare a quote and plan delivery.",
   },
   'artisan-bakery': {
-    problem:
-      'The morning rush at this Plano bakery started before every loaf was out of the oven. Customers ordered at the counter, so someone who came in for focaccia could make the trip only to find it was still baking.',
-    work: 'I refreshed the bakery’s identity and built a website and preorder app around the bake schedule. I put the ready time beside each loaf and connected the pickup choices to those times. I trained the bakery team on the preorder system. I also host the website.',
-    functionality:
-      'Customers can plan a pickup around the bread they want or the time they have. An early pickup shows the sourdough. Choose a later window and the rye and focaccia appear as they come out of the oven. Customers can preorder before heading over.',
+    problem: "Customers sometimes arrived before the bread they wanted was ready. The bakery needed a way to show its bake schedule and let people order for a suitable pickup time.",
+    work: "We refreshed the identity and built a website and preorder app around the daily bake schedule. We linked each loaf to its ready time and pickup options, trained the team and set up hosting.",
+    functionality: "Customers can choose their bread and see when it will be ready, or start with a pickup time and browse what’s available. They can order ahead before making the trip.",
   },
   'clothingsite-toronto': {
-    problem:
-      'When a collection dropped, shoppers came to this Toronto label’s store looking for a particular piece. On a phone, comparing similar cuts meant moving between product photos, size options and the bag just to check what they’d picked.',
-    work: 'I rebuilt the store and made a companion shopping app. I put size selection beside each photo, added filters by garment type and kept the bag in a side panel. I shortened checkout and set up the hosting for the storefront.',
-    functionality:
-      'A shopper can narrow the collection to hoodies, check where each one falls and choose a size from the grid. The bag opens over the collection so they can check the style and size, remove an item or go back to the same spot before checkout.',
+    problem: "Shopping the collection on a phone took too much back-and-forth between product pages, size options and the bag. The store needed a simpler way to browse and compare pieces.",
+    work: "We rebuilt the storefront and created a companion shopping app. We added garment filters, put size choices beside the product photos, kept the bag in a side panel and shortened checkout. We also set up hosting.",
+    functionality: "Shoppers can filter the collection, choose a size and check their bag without losing their place. They can review or remove items, then return to browsing before checking out.",
   },
   'brand-identity': {
-    problem:
-      'This Florida clothing label needed a recognisable identity for its first releases. A full-width lookbook photo leaves plenty of room for a name. A cropped post showing the fit of a sleeve can leave almost none.',
-    work: 'I designed the logo and chose a high-contrast palette that works against both pale denim and dark fleece. I wrote guidelines for placing the mark on photography and using the same type across launch posts.',
-    functionality:
-      'The team can use the same identity on a wide collection shot and a close crop for social media. The lookbook shows how that works. The name sits on a solid panel, while the fit notes leave the photographs clear enough to see how the clothes hang.',
+    problem: "The clothing label needed a recognisable identity for its first releases. The logo had to work across lookbook photography and smaller, closely cropped social posts.",
+    work: "We designed the logo, chose a high-contrast palette and wrote guidelines for using the identity on photography. We also set the type and layout rules for the launch posts.",
+    functionality: "The team has a consistent identity it can use across campaign images and social content. The guidelines show how to place the logo and fit notes while keeping the clothing visible.",
   },
   'plumbing-service': {
-    problem:
-      'When water starts collecting under a sink, finding a phone number matters more than knowing the name of the part that’s leaking. On this Nashville company’s old site, people had to hunt for contact details before they could ask for help.',
-    work: 'I moved the phone number and booking link to the top of the site. I rewrote the service pages around problems people can see, like a dripping tap or a slow drain. I also built a visit checklist and set up the hosting.',
-    functionality:
-      'A homeowner can call straight away or choose a job to see what to have ready. For a leak in an apartment, the checklist asks where the water appears and who can let the plumber in. A business gets prompts about opening hours and site access.',
+    problem: "The company’s phone number was hard to find on the old site. Homeowners needed a clearer service list and a quicker way to call or request a visit.",
+    work: "We moved the phone number and booking link to the top of the page. We rewrote the services around common problems, added a visit checklist and set up hosting.",
+    functionality: "Customers can find the right service, call the company or prepare a booking from one place. The checklist helps them explain the problem and share access details before the plumber arrives.",
   },
   'event-hosting': {
-    problem:
-      'A Dallas event planner needed a reliable way to take corporate booking enquiries during busy periods. Before picking a date, an organiser might need to picture how a board meeting could turn into dinner or where guests would sit for speeches.',
-    work: 'I moved the site to managed hosting and simplified the booking form. I also refreshed the identity and organised the photography by room. I put the planning calendar after the room descriptions so people could compare spaces before settling on a date.',
-    functionality:
-      'An organiser can compare a boardroom dinner in the Salon with a larger reception in the Hall, then mark a date to discuss. The calendar lets them plan a booking without implying the room is available. The planner confirms the details.',
+    problem: "The event planner needed a reliable site for corporate enquiries. Organisers also needed a clearer picture of the rooms before discussing dates and booking details.",
+    work: "We refreshed the identity, organised the photography by room and simplified the booking form. We added a planning calendar after the room descriptions and moved the site to managed hosting.",
+    functionality: "Organisers can compare spaces and suggest a date with their enquiry. The calendar helps start the conversation; the planner confirms availability and the final booking details.",
   },
   'startup-marketing': {
-    problem:
-      'A Canadian startup was preparing for a funding announcement. People coming to the site for the first time needed to understand what its launch planner did. A list of scheduling features left them to work out how it would fit into their own week.',
-    work: 'I refreshed the identity and wrote the homepage around familiar launch tasks. I built an example planner that works backwards from a release date, then moved the site to managed hosting before the announcement.',
-    functionality:
-      'Visitors can choose a product release, a retail launch or a move into a new market and see what each involves. When they enter a launch date, the planner shows when to finish drafts, review links and publish. Changing the date recalculates the schedule.',
+    problem: "The startup was preparing for a funding announcement, but its website didn’t clearly explain the launch planner. Visitors needed to understand how it would help them organise a real launch.",
+    work: "We refreshed the identity and rewrote the homepage around familiar launch tasks. We built an example planner that works backwards from a release date and moved the site to managed hosting before the announcement.",
+    functionality: "Visitors can choose a launch type and enter a date to see when drafts, reviews and publishing are due. Changing the date updates the schedule, giving them a practical introduction to the product.",
   },
+  'nox-afterhours': {
+    problem: 'NOX Afterhours is our luxury streetwear label. We wanted it to have its own storefront and identity alongside our other ventures.',
+    work: 'We built the label’s storefront and connected it to The NOX Projects so visitors can find it from our parent website.',
+    functionality: 'Visitors can explore the label and its collections in a dedicated shopping interface. The screens show our own NOX Afterhours website.',
+  },
+  ...draftStories,
 } satisfies Record<ProjectId, Story>;

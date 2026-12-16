@@ -1,8 +1,11 @@
+import ServiceLanding from './pages/ServiceLanding';
+import Integrations from './components/Integrations';
 import { PageEffects } from './components/Motion';
-import { useEffect, useRef, lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Outlet, Route, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
+import { RouteScroll } from './components/RouteScroll';
 import { Missing } from './components/Layout';
 import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
@@ -29,6 +32,7 @@ export function studioRoutes(
       <Route path="/portfolio/:id" element={<ProjectDetail />} />
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/services/:service" element={<ServiceLanding />} />
       <Route path="/services" element={<Services />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<Privacy />} />
@@ -40,22 +44,11 @@ export function studioRoutes(
 }
 
 function App() {
-  const { pathname, hash } = useLocation();
-  const previous = useRef(pathname);
+  const { pathname } = useLocation();
   const preview = /^\/portfolio\/[^/]+\/preview\/?$/.test(pathname);
-  useEffect(() => {
-    const target = document.getElementById(hash.slice(1));
-    if (target) {
-      target.focus({ preventScroll: true });
-      target.scrollIntoView();
-    } else if (previous.current !== pathname) {
-      window.scrollTo(0, 0);
-      document.getElementById('main')?.focus({ preventScroll: true });
-    }
-    previous.current = pathname;
-  }, [pathname, hash]);
   return (
     <>
+      <Integrations />
       {!preview && <Navigation />}
       <main id="main" tabIndex={-1}>
         <Suspense
@@ -66,6 +59,7 @@ function App() {
           }
         >
           <Outlet />
+          <RouteScroll />
           {!preview && <PageEffects />}
         </Suspense>
       </main>

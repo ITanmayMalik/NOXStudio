@@ -6,10 +6,10 @@ Founded by Tanmay Malik (Tan), NOX Studio’s parent company is [The NOX Project
 
 ## Services
 
-[Services and rates](https://www.noxstdio.com/services). All prices are negotiable. I’ll confirm the scope, price and timeline before I start. After launch, I hand over the files.
+[Services and rates](https://www.noxstdio.com/services). All prices are negotiable. We’ll confirm the scope, price and timeline before we start. After launch, we hand over the files.
 
 ### [Branding](https://www.noxstdio.com/services#branding)
-I can build a full brand kit, write guidelines for your existing brand or design just the pieces you need.
+We can build a full brand kit, write guidelines for your existing brand or design just the pieces you need.
 - Primary and secondary logos
 - Typography and colour palette
 - Brand guidelines with examples for print and web
@@ -18,7 +18,7 @@ Average rate: $5,000 per project.
 Timing: 1–2 weeks.
 
 ### [Websites](https://www.noxstdio.com/services#website-developing)
-I build fast websites your team can update.
+We build fast websites your team can update.
 - Page structure and interface design
 - Responsive development
 - Content management
@@ -27,7 +27,7 @@ Average rate: $6,500 per build.
 Timing: 1–2 weeks.
 
 ### [Mobile apps](https://www.noxstdio.com/services#mobile-apps)
-I build iOS and Android apps that you can publish on the Apple App Store and Google Play.
+We build iOS and Android apps that you can publish on the Apple App Store and Google Play.
 - Ordering and pickup apps
 - Booking and appointment requests
 - Companion apps for existing websites
@@ -35,7 +35,7 @@ Custom quote.
 Timing: Timeline based on scope.
 
 ### [Web apps & software](https://www.noxstdio.com/services#software-development)
-I build custom web apps and business software. If you only need one feature added or rebuilt, I can do that too.
+We build custom web apps and business software. If you only need one feature added or rebuilt, we can do that too.
 - Customer portals
 - Internal tools for tracking orders and approvals
 - New or rebuilt features for existing apps
@@ -43,7 +43,7 @@ Custom quote.
 Timing: Timeline based on scope.
 
 ### [Graphic design](https://www.noxstdio.com/services#graphic-design)
-I use your brand guidelines to design print pieces, presentations and social posts.
+We use your brand guidelines to design print pieces, presentations and social posts.
 - Social posts and feed layouts
 - Product graphics, print and brand assets
 - Creative direction and posting strategy
@@ -52,7 +52,7 @@ Average rate: $2,000 per month.
 Timing: Ongoing support.
 
 ### [Managed hosting](https://www.noxstdio.com/services#managed-hosting)
-I host your site. If you need help, you can contact me directly.
+We host your site. If you need help, you can contact us directly.
 - Website hosting
 - Security monitoring
 - Weekly backups and speed checks
@@ -66,73 +66,88 @@ Timing: Ongoing.
 
 ### Where does NOX Studio work?
 
-I work from Edmonton and Calgary with small businesses and startups in Alberta and beyond.
+We work from Edmonton and Calgary with small businesses and startups in Alberta and beyond.
 
 ### What’s in a full brand kit?
 
 You get primary and secondary logos, a colour palette, typography and social media assets. The brand guidelines show your team which logo to use, how much space to leave around it and how to use the colours and type together.
 
-### Can I order part of a brand kit?
+### Can you quote for part of a brand kit?
 
-Yes. If you already have a logo and only need brand guidelines, I’ll quote for the guide alone. You can also start with just a logo.
+Yes. If you already have a logo and only need brand guidelines, we’ll quote for the guide alone. You can also start with just a logo.
 
 ### Can you redesign an existing website?
 
-Yes. Send me the link and tell me which pages your customers use most.
+Yes. Send us the link and tell us which pages your customers use most.
 
-### Can my team edit the website?
+### Can our team edit the website?
 
-Yes, if the site includes content management. I can show your team how to make changes.
+Yes, if the site includes content management. We can show your team how to make changes.
 
 ### Can you build an app for both iOS and Android?
 
-Yes. I can build for either platform or both. Tell me what people should be able to do in the app and whether it needs to work with your existing website or software.
+Yes. We can build for either platform or both. Tell us what people should be able to do in the app and whether it needs to work with your existing website or software.
 
 ### Can you rebuild a feature from another app?
 
-Yes. For example, if your team likes how one app tracks orders but needs different approval steps, I can build that feature around your process.
+Yes. For example, if your team likes how one app tracks orders but needs different approval steps, we can build that feature around your process.
 
 ### How long does a project take?
 
-A brand identity or website usually takes one to two weeks. I’ll confirm the timing once I know what you need.
+A brand identity or website usually takes one to two weeks. We’ll confirm the timing once we know what you need.
 
 ### Do you design for print and social media?
 
-Yes. I use your brand guidelines for print, presentations, product graphics and social posts.
+Yes. We use your brand guidelines for print, presentations, product graphics and social posts.
 
 ### What does managed hosting include?
 
 Hosting includes security monitoring, weekly backups, speed checks and direct support.
 
-### How much will my project cost?
+### How much will a project cost?
 
-The rates above are averages. All prices are negotiable. Tell me what you need most and what you can spend, and I’ll explain what I can include.
+The rates above are averages. All prices are negotiable. Tell us what you need most and what you can spend, and we’ll explain what we can include.
 
-### How do I request a quote?
+### How can we request a quote?
 
-Use the form or email info@noxstdio.com. Tell me about the project, your deadline and any budget you have in mind. I’ll reply within 72 hours.
+Use the form or email info@noxstdio.com. Tell us about the project, your deadline and any budget you have in mind. We’ll reply within 72 hours.
 
 ## Projects
 
-I host every site in [my portfolio](https://www.noxstdio.com/portfolio). The client homepages use changed names, logos and stock photography to protect client identities. NOX Archive and The NOX Projects are my own work.
+We present client work and our own ventures in [our portfolio](https://www.noxstdio.com/portfolio). The client homepages use changed names, logos and stock photography to protect client identities. The NOX Projects, NOX Archive and NOX Afterhours are our own work.
 
-- [Café identity & site](https://www.noxstdio.com/portfolio/cafe-upgrade). I refreshed the identity and photographed the food and coffee. I also built the mobile menu and set up hosting.
-- [NOX Archive](https://www.noxstdio.com/portfolio/nox-archive). I built NOX Archive around a shared project view, with documents, tasks and team chat in the same workspace.
-- [Ice cream preorders](https://www.noxstdio.com/portfolio/vancouver-ice-cream). I built a photo menu and a mobile ordering app, then set up the website and hosting.
-- [Photography portfolio](https://www.noxstdio.com/portfolio/photography-portfolio). I organised the photographs into sets. I built a gallery with a booking form and a companion app.
-- [The NOX Projects](https://www.noxstdio.com/portfolio/the-nox-projects). I built the parent website with separate introductions and links to NOX Studio, NOX Archive and NOX Afterhours.
-- [LA clothing label](https://www.noxstdio.com/portfolio/la-clothing-brand). I built the shop around photographs of the fabric and fit. I also designed the identity and planned the launch posts.
-- [Catering enquiries](https://www.noxstdio.com/portfolio/catering-service-edmonton). I built a menu planner and enquiry form and moved the website to managed hosting.
-- [Bakery ordering app](https://www.noxstdio.com/portfolio/artisan-bakery). I refreshed the identity and built a site and app for preorders. I set up hosting and trained the bakery team.
-- [Clothing store & app](https://www.noxstdio.com/portfolio/clothingsite-toronto). I rebuilt the store and made a shopping app with large product photos and a shorter checkout.
-- [Apparel identity](https://www.noxstdio.com/portfolio/brand-identity). I designed the logo, chose the colours and wrote guidelines for social posts.
-- [Plumbing website](https://www.noxstdio.com/portfolio/plumbing-service). I put the phone number and booking form first, rewrote the service pages and set up hosting.
-- [Event bookings](https://www.noxstdio.com/portfolio/event-hosting). I simplified the booking form, refreshed the identity and moved the site to managed hosting.
-- [Startup website](https://www.noxstdio.com/portfolio/startup-marketing). I refreshed the identity, explained the product on the site and moved it to managed hosting before the funding announcement.
+- [The NOX Projects](https://www.noxstdio.com/portfolio/the-nox-projects). We built our parent company’s homepage to bring our projects together and link visitors to NOX Studio, NOX Archive and NOX Afterhours.
+- [NOX Archive](https://www.noxstdio.com/portfolio/nox-archive). We built NOX Archive to keep a project’s documents, tasks and conversations in one app, with fewer separate tools and subscriptions.
+- [NOX Afterhours](https://www.noxstdio.com/portfolio/nox-afterhours). We built a dedicated storefront for NOX Afterhours, our luxury streetwear label, and linked it from The NOX Projects.
+- [Café identity & site](https://www.noxstdio.com/portfolio/cafe-upgrade). We refreshed the identity and photographed the food and coffee. We also built the mobile menu and set up hosting.
+- [Ice cream preorders](https://www.noxstdio.com/portfolio/vancouver-ice-cream). We built a photo menu and a mobile ordering app, then set up the website and hosting.
+- [Photography portfolio](https://www.noxstdio.com/portfolio/photography-portfolio). We organised the photographs into sets. We built a gallery with a booking form and a companion app.
+- [LA clothing label](https://www.noxstdio.com/portfolio/la-clothing-brand). We built the shop around photographs of the fabric and fit. We also designed the identity and planned the launch posts.
+- [Catering enquiries](https://www.noxstdio.com/portfolio/catering-service-edmonton). We built a menu planner and enquiry form and moved the website to managed hosting.
+- [Bakery ordering app](https://www.noxstdio.com/portfolio/artisan-bakery). We refreshed the identity and built a site and app for preorders. We set up hosting and trained the bakery team.
+- [Clothing store & app](https://www.noxstdio.com/portfolio/clothingsite-toronto). We rebuilt the store and made a shopping app with large product photos and a shorter checkout.
+- [Apparel identity](https://www.noxstdio.com/portfolio/brand-identity). We designed the logo, chose the colours and wrote guidelines for social posts.
+- [Plumbing website](https://www.noxstdio.com/portfolio/plumbing-service). We put the phone number and booking form first, rewrote the service pages and set up hosting.
+- [Event bookings](https://www.noxstdio.com/portfolio/event-hosting). We simplified the booking form, refreshed the identity and moved the site to managed hosting.
+- [Startup website](https://www.noxstdio.com/portfolio/startup-marketing). We refreshed the identity, explained the product on the site and moved it to managed hosting before the funding announcement.
+- [Northline · Architecture website](https://www.noxstdio.com/portfolio/northline-architecture). We rebuilt the site with Next.js and Sanity so the team could manage it themselves. Visitors can filter projects by type, year and status, switch between photos and drawings, and search press coverage and awards. Enquiries go to the right team based on the work requested.
+- [Cedarvale · Retreat website](https://www.noxstdio.com/portfolio/cedarvale-retreat). We designed and built the site in Astro, connecting Cloudbeds for bookings and Stripe for gift cards. We added cabin comparisons, a property map, spa and dining options, and guest guides to share before arrival.
+- [PRISM · Film festival website](https://www.noxstdio.com/portfolio/prism-film-festival). We adapted the festival identity for the web and built the site with Next.js, a content management system and Eventive ticketing. We added film filters, a personal schedule with clash alerts, ticket-status updates and a press accreditation form.
+- [Fieldnote · Publishing website](https://www.noxstdio.com/portfolio/fieldnote-publishing). We brought the reading and shop experiences together using Astro and Shopify. We designed article layouts with margin notes and images readers can enlarge, then added book previews, edition details, subscriptions and a stockist map.
+- [Tideline · Conservation website](https://www.noxstdio.com/portfolio/tideline-conservation). We reorganised the content and built an accessible site to WCAG 2.1 AA standards. We added a content management system, a Mapbox project map, cleanup dates, recurring Stripe donations, downloadable project summaries and a coastal species guide.
+- [Orbit Dental · Dental practice website](https://www.noxstdio.com/portfolio/orbit-dental). We designed the site, rewrote the copy and provided photography guidance. We built it in Next.js and connected NexHealth for booking and intake forms. We added treatment information, clinician profiles, insurance and membership guides, and booking options for each location.
+- [Copper Kettle · Café website](https://www.noxstdio.com/portfolio/copper-kettle). We built a Shopify storefront with menu sections staff can edit. We added pastry pickup windows and a coffee subscription builder with roast, grind and delivery choices, plus wholesale enquiries and clear hours and location details.
+- [APERTURE · Sound studio website](https://www.noxstdio.com/portfolio/aperture-sound). We designed a dark site and built a custom Web Audio player connected to a content management system. Audio keeps playing while visitors browse, with waveform controls and before-and-after comparisons. We also added equipment downloads, project filters and a booking enquiry form.
+- [Waypoint · Travel planning app](https://www.noxstdio.com/portfolio/waypoint-travel). We designed and built the iOS and Android app in React Native with a Supabase backend. Groups can rearrange daily plans, collaborate, add Mapbox route pins and track shared expenses. Maps and booking notes are saved for use offline.
+- [Pulse · Habit tracking app](https://www.noxstdio.com/portfolio/pulse-habit). We shaped the product, designed its interactions and built it in React Native. We added weekly targets, reset prompts, home-screen widgets and monthly summaries, with local-first sync and support for Apple Health and Health Connect.
+- [Shelf · Reading list app](https://www.noxstdio.com/portfolio/shelf-reading). We designed the identity, interfaces and shared components, then built the React Native app and web frontend. Readers can scan ISBNs, organise shelves, keep chapter notes and capture quotes with their camera. We also added Goodreads imports and Markdown exports.
+- [Flow Plumbing · Plumbing website](https://www.noxstdio.com/portfolio/flow-field-service). We rebuilt the site in Next.js and connected ServiceTitan for scheduling and call tracking. We separated urgent dispatch from routine bookings, added neighbourhood service pages and diagnostic pricing information, and let customers attach photos. We also connected the company’s verified reviews.
+- [Canopy · Plant care app](https://www.noxstdio.com/portfolio/canopy-plant-care). We worked with the nursery horticulturists, designed the app and icons, and built it in Flutter with an editable care database. We added plant collections by room, watering and feeding reminders, light checks, pest advice and QR codes linked to nursery labels.
+- [Tempo · Studio booking app](https://www.noxstdio.com/portfolio/tempo-studio-booking). We designed and built the web and mobile booking experience using Next.js, PostgreSQL, Stripe and Seam. We added live room availability, equipment extras, peak and off-peak prices, deposit and balance payments, timed entry codes and a calendar for staff.
 
 ## Contact
 
-[Get a quote](https://www.noxstdio.com/contact) or email info@noxstdio.com. I reply within 72 hours.
+[Get a quote](https://www.noxstdio.com/contact) or email info@noxstdio.com. We reply within 72 hours.
 
 ## Policies
 

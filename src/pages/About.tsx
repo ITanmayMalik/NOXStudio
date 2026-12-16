@@ -16,12 +16,12 @@ export default function About() {
         <div className="hero-text">
           <Headline>About the studio.</Headline>
           <p className="lead">
-            Founded by Tanmay Malik, I work directly from Edmonton and Calgary with business owners and
+            Founded by Tanmay Malik, NOX Studio works directly from Edmonton and Calgary with business owners and
             startups across Alberta and around the world.
           </p>
           <p className="lead">
-            I design brand kits and build websites and apps for the web, iOS and Android. If a tool you
-            use at work is missing a feature, I can build it for you.
+            We design brand kits and build websites and apps for the web, iOS and Android. If a tool you
+            use at work is missing a feature, we can build it for you.
           </p>
         </div>
         <Showcase />
@@ -36,9 +36,9 @@ export default function About() {
               <p>
                 {
                   [
-                    'The parent company of NOX Studio. I built its website to bring the studio, NOX Afterhours and NOX Archive together.',
+                    'The parent company of NOX Studio. We built its website to bring the studio, NOX Afterhours and NOX Archive together.',
                     'A luxury streetwear label.',
-                    'I built this workspace so teams can keep project files, tasks and conversations together on a phone or desktop.',
+                    'We built this workspace so teams can keep project files, tasks and conversations together on a phone or desktop.',
                   ][i]
                 }
               </p>

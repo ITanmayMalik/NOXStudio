@@ -1,3 +1,4 @@
+import { seoConfig, isSet } from '../seoConfig';
 import { useLocation } from 'react-router-dom';
 import { PROJECTS, type Project } from '../constants';
 import { services } from '../serviceCatalog';
@@ -54,16 +55,18 @@ export default function SEO({
   description,
   missing = false,
   project,
+  graph = [],
 }: {
   title: string;
   description: string;
   missing?: boolean;
   project?: Project;
+  graph?: Record<string, unknown>[];
 }) {
   const path = useLocation().pathname.replace(/\/$/, '').toLowerCase() || '/';
   const canonical = base + path;
-  const full = title === 'NOX Studio' || title.startsWith('NOX Studio | ') ? title : title + ' | NOX Studio';
-  const image = base + '/og-image.png';
+  const full = title === 'NOX Studio' || title.startsWith('NOX Studio | ') || title.endsWith(' | NOX Studio') ? title : title + ' | NOX Studio';
+  const image = base + '/nox-studio-edmonton-design-og.png';
   const trail = [['Home', '/']];
   if (project) trail.push(['Portfolio', '/portfolio']);
   if (path !== '/') trail.push([project?.title ?? title, path]);
@@ -98,7 +101,7 @@ export default function SEO({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(page).replaceAll('<', '\\u003c'),
+            __html: JSON.stringify({'@context':'https://schema.org','@graph':[page,...graph,{'@type':'ProfessionalService','@id':base+'/#studio',name:'NOX Studio',address:{'@type':'PostalAddress',addressLocality:'Edmonton',addressRegion:'AB',addressCountry:'CA'},areaServed:['Edmonton','Calgary','Alberta','Canada','Worldwide'],...(isSet(seoConfig.PHONE)?{telephone:seoConfig.PHONE}:{}),sameAs:[seoConfig.GBP_URL,seoConfig.APPLE_MAPS_URL,seoConfig.YELP_URL,seoConfig.BBB_URL,seoConfig.CLUTCH_URL,seoConfig.DESIGNRUSH_URL,seoConfig.TRUSTPILOT_URL].filter(isSet)}]}).replaceAll('<', '\\u003c'),
           }}
         />
       )}

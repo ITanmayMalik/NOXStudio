@@ -1,3 +1,4 @@
+import { analyticsEnabled } from '../seoConfig';
 import { NavLink } from 'react-router-dom';
 import { Intro } from '../components/Layout';
 import SEO from '../components/SEO';
@@ -20,7 +21,7 @@ export default function Privacy() {
             </NavLink>
           ))}
         </nav>
-        <div className="wrap legal">
+        <div className="wrap legal"><p>{analyticsEnabled ? "Optional Google Analytics and/or Microsoft Clarity measurement is enabled. Providers may use cookies and process browsing, device and interaction data outside Canada. Contact info@noxstdio.com about your preferences." : "Analytics and session recording are disabled; no measurement cookies are set."}</p>
           <div>
             <div>
               <h2>01. Who handles your information</h2>

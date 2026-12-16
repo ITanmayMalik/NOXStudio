@@ -1,3 +1,4 @@
+import { analyticsOrigins } from './src/seoConfig.ts';
 import express from 'express';
 import compression from 'compression';
 import helmet from 'helmet';
@@ -19,11 +20,11 @@ async function startServer() {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: production ? ["'self'"] : ["'self'", "'unsafe-inline'"],
+          scriptSrc: production ? ["'self'", ...analyticsOrigins] : ["'self'", "'unsafe-inline'"],
           styleSrc: ["'self'", ...(production ? styleHashes() : ["'unsafe-inline'"])],
           fontSrc: ["'self'"],
-          imgSrc: ["'self'", 'data:'],
-          connectSrc: production ? ["'self'"] : ["'self'", 'ws:'],
+          imgSrc: ["'self'", 'data:', ...analyticsOrigins],
+          connectSrc: production ? ["'self'", ...analyticsOrigins] : ["'self'", 'ws:'],
           frameAncestors: ["'self'", 'https://thenoxprojects.com', 'https://www.thenoxprojects.com'],
           baseUri: ["'none'"],
           objectSrc: ["'none'"],
@@ -70,7 +71,7 @@ async function startServer() {
     next();
   });
   app.use('/samples', (req, res, next) => {
-    if (/^\/[a-z]+\/[a-z0-9-]+\.(woff2|webp|svg|css|js)$/.test(req.path)) {
+    if (/^\/[a-z0-9-]+\/[a-z0-9-]+\.(woff2|webp|svg|css|js)$/.test(req.path)) {
       res.set('Cross-Origin-Resource-Policy', 'cross-origin');
       if (req.path.endsWith('.woff2')) res.set('Access-Control-Allow-Origin', '*');
     }
@@ -85,7 +86,7 @@ async function startServer() {
     // Static reads should not consume the page and API request budget.
     skip: (req) =>
       (req.method === 'GET' || req.method === 'HEAD') &&
-      /^\/(?:assets\/|work\/|samples\/[a-z]+\/)?[\w.-]+\.(?:avif|webp|png|ico|svg|woff2|css|js)$/.test(
+      /^\/(?:assets\/|work\/|samples\/[a-z0-9-]+\/)?[\w.-]+\.(?:avif|webp|png|ico|svg|woff2|css|js)$/.test(
         req.path,
       ),
     standardHeaders: true,

@@ -22,6 +22,7 @@ const template = readFileSync('dist/index.html', 'utf8')
 for (const { folder } of Object.values(clientSites)) {
   const dir = 'dist/samples/' + folder + '/';
   const html = readFileSync(dir + 'index.html', 'utf8')
+    .replace(/<html\b/, '<html data-portfolio-preview')
     .replace('<link rel="stylesheet" href="/scrollbars.css" />', '')
     .replace(
       /<link rel="stylesheet" href="([a-z-]+\.css)" \/>/,

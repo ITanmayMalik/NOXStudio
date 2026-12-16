@@ -1,3 +1,4 @@
+import { analyticsEnabled } from '../seoConfig';
 import { NavLink } from 'react-router-dom';
 import { Intro } from '../components/Layout';
 import SEO from '../components/SEO';
@@ -20,13 +21,12 @@ export default function CookieNotice() {
             </NavLink>
           ))}
         </nav>
-        <div className="wrap legal">
+        <div className="wrap legal"><p>{analyticsEnabled ? "Optional Google Analytics and/or Microsoft Clarity measurement is enabled. Providers may use cookies and process browsing, device and interaction data outside Canada. Contact info@noxstdio.com about your preferences." : "Analytics and session recording are disabled; no measurement cookies are set."}</p>
           <div>
             <div>
               <h2>01. Cookies on this site</h2>
               <p>
-                The website does not set cookies for sign-in, checkout, advertising or analytics. You can
-                request a quote without accepting cookies.
+                {analyticsEnabled ? 'Optional measurement may use cookies. Contact us about your preferences.' : 'The website does not set analytics or advertising cookies. You can request a quote without accepting cookies.'}
               </p>
             </div>
             <div>
@@ -40,7 +40,7 @@ export default function CookieNotice() {
             <div>
               <h2>03. Measurement and security</h2>
               <p>
-                The studio site does not run analytics tags, advertising pixels or session recording. The
+                {analyticsEnabled ? 'Optional measurement is enabled as described above. The' : 'The studio site does not run analytics tags, advertising pixels or session recording. The'}
                 server limits requests using IP addresses. See the{' '}
                 <NavLink viewTransition to="/privacy">privacy policy</NavLink> for more about security and enquiry
                 handling.

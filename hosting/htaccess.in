@@ -43,7 +43,7 @@ ErrorDocument 404 /__RELEASE__/404.html
 
 # 6. Security headers, XML viewer CSP, Vary, & preview font CORS
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' __CSS_HASHES__; img-src 'self' data:; font-src 'self'; frame-ancestors 'self' https://thenoxprojects.com https://www.thenoxprojects.com; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' __ANALYTICS_ORIGINS__; connect-src 'self' __ANALYTICS_ORIGINS__; style-src 'self' __CSS_HASHES__; img-src 'self' data: __ANALYTICS_ORIGINS__; font-src 'self'; frame-ancestors 'self' https://thenoxprojects.com https://www.thenoxprojects.com; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Content-Type-Options "nosniff"
@@ -60,4 +60,24 @@ ErrorDocument 404 /__RELEASE__/404.html
   <FilesMatch "\.woff2$">
     Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+ <FilesMatch "\.html$">
+  Header set Cache-Control "no-cache"
+ </FilesMatch>
+ <FilesMatch "\.(png|jpe?g|webp|svg|ico)$">
+  Header set Cache-Control "public, max-age=2592000"
+ </FilesMatch>
+ <FilesMatch "(-[A-Za-z0-9_-]{8,}\.(js|css)|\.woff2)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+ </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+ ExpiresActive On
+ ExpiresByType text/html "access plus 0 seconds"
+ ExpiresByType image/webp "access plus 1 month"
+ ExpiresByType image/png "access plus 1 month"
+ ExpiresByType image/svg+xml "access plus 1 month"
+ ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>

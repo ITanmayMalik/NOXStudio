@@ -32,3 +32,9 @@
 img[src='logo.svg'] {
   height: auto;
 }
+
+/* A preview's scroll boundaries must not move the enclosing case study. */
+html[data-portfolio-preview],
+html[data-portfolio-preview] body {
+  overscroll-behavior: contain;
+}

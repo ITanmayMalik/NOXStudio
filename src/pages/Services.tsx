@@ -1,3 +1,4 @@
+import { servicePages } from '../servicePages';
 import { Headline } from '../components/Motion';
 import { questions } from '../faq';
 import { Link } from 'react-router-dom';
@@ -15,7 +16,7 @@ export function ServiceIndex() {
         </Link>
       </div>
       {services.map((s, i) => (
-        <Link viewTransition key={s.id} className="row" to={'/services#' + s.id}>
+        <Link viewTransition key={s.id} className="row" to={servicePages.find(p=>p.serviceId===s.id || (s.id==='graphic-design' && p.serviceId==='branding') || (s.id==='software-development' && p.serviceId==='mobile-apps')) ? '/services/'+servicePages.find(p=>p.serviceId===s.id || (s.id==='graphic-design' && p.serviceId==='branding') || (s.id==='software-development' && p.serviceId==='mobile-apps'))!.slug : '/services#'+s.id}>
           <span className="mono">0{i + 1}</span>
           <h3>{s.name}</h3>
           <p>{s.summary}</p>
@@ -28,19 +29,19 @@ export function Process() {
   return (
     <section className="paper">
       <div className="wrap block process" id="process" tabIndex={-1}>
-        <Headline level={2}>How I work</Headline>
+        <Headline level={2}>How we work</Headline>
         <div className="steps">
           {[
-            ['The brief', 'Tell me who will use the work and what they need to do.'],
+            ['The brief', 'Tell us who will use the work and what they need to do.'],
             [
               'Scope',
-              'I’ll confirm what’s included, the price and the timeline with you before I start.',
+              'We’ll confirm what’s included, the price and the timeline with you before we start.',
             ],
             [
               'Design',
-              'I test the design where people will see it, on a phone or a shop sign, for example.',
+              'We test the design where people will see it, on a phone or a shop sign, for example.',
             ],
-            ['Handover', 'After launch, I check the work and show you how to use your files and tools.'],
+            ['Handover', 'After launch, we check the work and show you how to use your files and tools.'],
           ].map(([title, copy], i) => (
             <div key={title}>
               <span className="mono">0{i + 1}</span>
@@ -62,7 +63,7 @@ export default function Services() {
       />
       <Intro title="Services">
         <p>
-          Budget shouldn’t stand in the way of great design. My prices are fully negotiable. I can adjust
+          Budget shouldn’t stand in the way of great design. Our prices are fully negotiable. We can adjust
           what’s included to fit your budget without compromising on quality.
         </p>
       </Intro>
