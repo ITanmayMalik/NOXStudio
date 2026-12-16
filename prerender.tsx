@@ -30,7 +30,16 @@ for (const { folder } of Object.values(clientSites)) {
         '<style>' + readFileSync(dir + file, 'utf8').replaceAll('\r\n', '\n') + scrollbars + '</style>',
     );
   if (!html.includes('<style>')) throw Error('Missing sample stylesheet in ' + folder);
-  writeFileSync(dir + 'index.html', html);
+  const [id, site] = Object.entries(clientSites).find(([, s]) => s.folder === folder)!;
+  const about = site.name + ' sample homepage by NOX Studio. An interactive portfolio piece with illustrative names, photography and business details.';
+  const head =
+    '<meta name="description" content="' + about.replaceAll('&', '&amp;') + '">' +
+    '<meta name="keywords" content="' + site.name.replaceAll('&', '&amp;') + ', NOX Studio, web design sample, portfolio, Edmonton web design">' +
+    '<link rel="canonical" href="https://www.noxstdio.com/portfolio/' + id + '">';
+  writeFileSync(
+    dir + 'index.html',
+    html.replace(/<meta name="robots" content="noindex,nofollow"\s*\/?>/, '').replace('</head>', () => head + '</head>'),
+  );
 }
 
 const routes = Array.from(

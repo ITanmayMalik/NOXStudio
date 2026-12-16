@@ -107,6 +107,7 @@ export default function SEO({
       )}
       <meta property="og:locale" content="en_CA" />
       <meta name="description" content={description} />
+      <meta name="keywords" content={[title, 'NOX Studio', 'web design Edmonton', 'branding Edmonton', 'graphic design', 'app development', 'Calgary', 'Alberta'].join(', ')} />
       {missing ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
       <meta property="og:type" content={path.startsWith('/portfolio/') ? 'article' : 'website'} />
       <meta property="og:site_name" content="NOX Studio" />

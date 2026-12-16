@@ -33,7 +33,9 @@ export function ClientFrame({ id, standalone = false }: { id: string; standalone
     return (
       <>
         <title>{`${site.name} Preview | NOX Studio`}</title>
-        <meta name="robots" content="noindex,nofollow" />
+        <meta name="description" content={site.name + ' homepage concept by NOX Studio. An interactive portfolio preview with illustrative names, photography and business details.'} />
+        <meta name="keywords" content={site.name + ', NOX Studio, web design preview, portfolio concept, Edmonton web design'} />
+        <link rel="canonical" href={'https://www.noxstdio.com/portfolio/' + id} />
         <h1 className="sr">{site.name} interactive homepage</h1>
         {frame}
       </>
