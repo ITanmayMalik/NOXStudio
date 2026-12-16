@@ -11,7 +11,8 @@
     "start": "node server.ts --production",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "test": "node --test quotes.test.ts"
+    "test": "node --test quotes.test.ts",
+    "build:hosting": "npm run build && node hosting/prepare.mjs && node hosting/assemble.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.1",
