@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://www.noxstdio.com/services/web-design-edmonton</loc>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/services/graphic-design-edmonton</loc>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/services/app-development-edmonton</loc>
+  </url>
+  <url>
     <loc>https://www.noxstdio.com/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
@@ -21,10 +30,13 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://www.noxstdio.com/portfolio/cafe-upgrade</loc>
+    <loc>https://www.noxstdio.com/portfolio/the-nox-projects</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image>
-      <image:loc>https://www.noxstdio.com/work/cafe-upgrade-1600.webp</image:loc>
+      <image:loc>https://www.noxstdio.com/work/the-nox-projects-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/the-nox-projects-phone.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -35,6 +47,22 @@
     </image:image>
     <image:image>
       <image:loc>https://www.noxstdio.com/work/nox-archive-phone.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/nox-afterhours</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/nox-afterhours-1600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/nox-afterhours-phone.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/cafe-upgrade</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/cafe-upgrade-1600.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -49,16 +77,6 @@
     <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://www.noxstdio.com/work/photography-portfolio-1600.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.noxstdio.com/portfolio/the-nox-projects</loc>
-    <lastmod>2026-12-14</lastmod>
-    <image:image>
-      <image:loc>https://www.noxstdio.com/work/the-nox-projects-1600.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.noxstdio.com/work/the-nox-projects-phone.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -115,6 +133,90 @@
     <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://www.noxstdio.com/work/startup-marketing-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/northline-architecture</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/northline-architecture-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/cedarvale-retreat</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/cedarvale-retreat-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/prism-film-festival</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/prism-film-festival-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/fieldnote-publishing</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/fieldnote-publishing-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/tideline-conservation</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/tideline-conservation-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/orbit-dental</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/orbit-dental-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/copper-kettle</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/copper-kettle-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/aperture-sound</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/aperture-sound-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/waypoint-travel</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/waypoint-travel-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/pulse-habit</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/pulse-habit-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/shelf-reading</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/shelf-reading-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/flow-field-service</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/flow-field-service-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/canopy-plant-care</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/canopy-plant-care-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.noxstdio.com/portfolio/tempo-studio-booking</loc>
+    <image:image>
+      <image:loc>https://www.noxstdio.com/work/tempo-studio-booking-1600.webp</image:loc>
     </image:image>
   </url>
   <url>

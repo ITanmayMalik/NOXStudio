@@ -1,3 +1,4 @@
+import { analyticsOrigins } from '../src/seoConfig.ts';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, cpSync } from 'node:fs';
 import { styleHashes } from './styleHashes.ts';
@@ -35,6 +36,7 @@ writeFileSync(
   '.hostinger/active.htaccess',
   read('hosting/htaccess.in')
     .replaceAll('__RELEASE__', release)
+    .replaceAll('__ANALYTICS_ORIGINS__', analyticsOrigins.join(' '))
     .replace('__CSS_HASHES__', hashes.join(' ')),
 );
 console.log(release);

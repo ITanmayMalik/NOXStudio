@@ -4,8 +4,7 @@ import type { Project } from '../constants';
 export function ProjectNote() {
   return (
     <p className="project-note">
-      I host every site in this portfolio. I changed the client names and recreated the visuals and
-      websites to protect their privacy.
+      Client work and our own ventures. Client previews use changed names, logos and stock photography to protect privacy.
     </p>
   );
 }

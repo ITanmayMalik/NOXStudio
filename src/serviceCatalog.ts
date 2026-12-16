@@ -3,7 +3,7 @@ export const services = [
     id: 'branding',
     name: 'Branding',
     summary:
-      'I can build a full brand kit, write guidelines for your existing brand or design just the pieces you need.',
+      'We can build a full brand kit, write guidelines for your existing brand or design just the pieces you need.',
     items: [
       'Primary and secondary logos',
       'Typography and colour palette',
@@ -16,7 +16,7 @@ export const services = [
   {
     id: 'website-developing',
     name: 'Websites',
-    summary: 'I build fast websites your team can update.',
+    summary: 'We build fast websites your team can update.',
     items: [
       'Page structure and interface design',
       'Responsive development',
@@ -29,7 +29,7 @@ export const services = [
   {
     id: 'mobile-apps',
     name: 'Mobile apps',
-    summary: 'I build iOS and Android apps that you can publish on the Apple App Store and Google Play.',
+    summary: 'We build iOS and Android apps that you can publish on the Apple App Store and Google Play.',
     items: [
       'Ordering and pickup apps',
       'Booking and appointment requests',
@@ -42,7 +42,7 @@ export const services = [
     id: 'software-development',
     name: 'Web apps & software',
     summary:
-      'I build custom web apps and business software. If you only need one feature added or rebuilt, I can do that too.',
+      'We build custom web apps and business software. If you only need one feature added or rebuilt, we can do that too.',
     items: [
       'Customer portals',
       'Internal tools for tracking orders and approvals',
@@ -54,7 +54,7 @@ export const services = [
   {
     id: 'graphic-design',
     name: 'Graphic design',
-    summary: 'I use your brand guidelines to design print pieces, presentations and social posts.',
+    summary: 'We use your brand guidelines to design print pieces, presentations and social posts.',
     items: [
       'Social posts and feed layouts',
       'Product graphics, print and brand assets',
@@ -67,7 +67,7 @@ export const services = [
   {
     id: 'managed-hosting',
     name: 'Managed hosting',
-    summary: 'I host your site. If you need help, you can contact me directly.',
+    summary: 'We host your site. If you need help, you can contact us directly.',
     items: [
       'Website hosting',
       'Security monitoring',

@@ -69,8 +69,8 @@ export default function Contact() {
         <div>
           <Headline>Get a quote</Headline>
           <p className="lead">
-            Tell me what you need and when. My prices are negotiable, so share your budget if you have
-            one. I’ll reply within 72 hours.
+            Tell us what you need and when. Our prices are negotiable, so share your budget if you have
+            one. We’ll reply within 72 hours.
           </p>
           <a href="mailto:info@noxstdio.com" className="email">
             info@noxstdio.com
@@ -86,7 +86,7 @@ export default function Contact() {
               }}
             >
               <h2>Quote request sent</h2>
-              <p>I’ll reply within 72 hours.</p>
+              <p>We’ll reply within 72 hours.</p>
               <button className="btn" onClick={() => set('idle')}>
                 Send another enquiry
               </button>
@@ -141,7 +141,7 @@ export default function Contact() {
                 </p>
               )}
               <p className="notice">
-                I’ll use your details to reply. Leave out passwords and payment details.{' '}
+                We’ll use your details to reply. Leave out passwords and payment details.{' '}
                 <Link viewTransition to="/privacy">Privacy policy</Link>
               </p>
               <button type="submit" className="btn quote" disabled={status === 'sending'}>

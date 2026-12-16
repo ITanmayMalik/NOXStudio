@@ -4,9 +4,10 @@ import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { PROJECTS, type ProjectId } from '../constants';
 
-const CASE_STUDY_TITLES: Record<ProjectId, string> = {
+const CASE_STUDY_TITLES: Partial<Record<ProjectId, string>> = {
   'cafe-upgrade': 'Café Identity & Site',
   'nox-archive': 'NOX Archive',
+  'nox-afterhours': 'NOX Afterhours',
   'vancouver-ice-cream': 'Ice Cream Preorders',
   'photography-portfolio': 'Photography Portfolio',
   'the-nox-projects': 'The NOX Projects',
@@ -22,6 +23,7 @@ const CASE_STUDY_TITLES: Record<ProjectId, string> = {
 import { projectStories } from '../projectStories';
 import { Missing } from '../components/Layout';
 import { ProjectScreen } from '../components/ProjectScreen';
+import { ProjectFacts } from '../components/ProjectFacts';
 
 export default function ProjectDetail() {
   const { id } = useParams();
@@ -41,12 +43,12 @@ export default function ProjectDetail() {
       </div>
       <div>
         <span className="mono">02</span>
-        <h2>What I did</h2>
+        <h2>What we did</h2>
         <p>{details.work}</p>
       </div>
       <div>
         <span className="mono">03</span>
-        <h2>What it does</h2>
+        <h2>Outcome</h2>
         <div className="story-copy">
           <p>{details.functionality}</p>
           {project.site && (
@@ -60,27 +62,17 @@ export default function ProjectDetail() {
   );
   return (
     <>
-      <SEO title={CASE_STUDY_TITLES[project.id]} description={project.work} project={project} />
+      <SEO title={CASE_STUDY_TITLES[project.id] ?? project.title} description={project.work} project={project} />
       <article>
         <div className="wrap case">
           <div className="case-nav">
-            <Link viewTransition to="/portfolio" className="text-link">
+            <Link viewTransition to="/portfolio" state={{ restorePortfolio: true }} className="text-link">
               All work
             </Link>
             <span className="mono">Case study / {project.displayId}</span>
           </div>
           <Headline>{project.title}</Headline>
-          <div className="mono facts">
-            <span>{project.client}</span>
-            <span>{project.category}</span>
-            {project.site ? (
-              <span>{project.site}</span>
-            ) : (
-              <span>
-                {project.location} / {project.year}
-              </span>
-            )}
-          </div>
+          <ProjectFacts project={project} />
           {embedded ? (
             <ClientFrame key={project.id} id={project.id} />
           ) : (
@@ -104,8 +96,10 @@ export default function ProjectDetail() {
               {project.site ? (
                 <p className="project-note">
                   {project.id === 'nox-archive'
-                    ? 'I built NOX Archive. These screens show the demo workspace.'
-                    : 'I built this homepage for The NOX Projects.'}
+                    ? 'We built NOX Archive. These screens show the demo workspace.'
+                    : project.id === 'nox-afterhours'
+                      ? 'We built this storefront for NOX Afterhours, our luxury streetwear label.'
+                      : 'We built this homepage for The NOX Projects.'}
                 </p>
               ) : null}
             </>

@@ -1,7 +1,9 @@
 import { animate } from 'motion/mini';
 import { Headline, useReducedMotion } from '../components/Motion';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
+import { ProjectFacts } from '../components/ProjectFacts';
+import { readNavigationState, saveNavigationState, portfolioFilterKey, lastPortfolioFilterKey } from '../lib/portfolioNavigation';
 import SEO from '../components/SEO';
 import { ProjectNote, ProjectScreen } from '../components/ProjectScreen';
 import { FEATURED_COUNT, PROJECTS } from '../constants';
@@ -13,9 +15,21 @@ function Website({ site, title }: { site?: string; title: string }) {
     </a>
   ) : null;
 }
-const filters = ['All', 'Branding', 'Web', 'Apps', 'Hosting', 'My projects'];
+const filters = ['All', 'Branding', 'Web', 'Apps', 'Hosting', 'Our projects'];
 export default function Portfolio() {
   const [filter, choose] = useState('All');
+  const location = useLocation();
+  const navigation = useNavigationType();
+  useLayoutEffect(() => {
+    if (navigation !== 'POP' && !location.state?.restorePortfolio) return;
+    const saved = readNavigationState(portfolioFilterKey(location.key))
+      ?? (location.state?.restorePortfolio ? readNavigationState(lastPortfolioFilterKey) : null);
+    if (saved && filters.includes(saved)) choose(saved);
+  }, [location.key, location.state, navigation]);
+  useLayoutEffect(() => {
+    saveNavigationState(portfolioFilterKey(location.key), filter);
+    saveNavigationState(lastPortfolioFilterKey, filter);
+  }, [filter, location.key]);
   const list = useRef<HTMLElement>(null);
   const before = useRef(new Map<string, number>());
   const reduced = useReducedMotion();
@@ -60,7 +74,7 @@ export default function Portfolio() {
   const projects = PROJECTS.filter(
     (p) =>
       filter === 'All' ||
-      (filter === 'My projects' ? !!p.site : p.category.includes(filter === 'Apps' ? 'App' : filter)),
+      (filter === 'Our projects' ? !!p.site : p.category.includes(filter === 'Apps' ? 'App' : filter)),
   );
   const limit = filter === 'All' ? FEATURED_COUNT : projects.length;
   const rest = projects.slice(limit);
@@ -68,7 +82,7 @@ export default function Portfolio() {
     <>
       <SEO
         title="Portfolio"
-        description="Explore 13 branding, website, mobile app, and custom software case studies built and hosted by NOX Studio."
+        description="Explore NOX Studio websites, apps and branding, with client case studies and our own ventures."
       />
       <div className="wrap portfolio">
         <div className="portfolio-heading">
@@ -95,10 +109,9 @@ export default function Portfolio() {
             <article id={p.id} className={p.site ? 'case-preview own' : 'case-preview'} key={p.id}>
               <ProjectScreen project={p} eager={i === 0} />
               <div className="case-summary">
-                <p className="mono">
-                  <span>{p.displayId}</span> {p.client}
-                </p>
+                <p className="mono case-number">Project {p.displayId}</p>
                 <h2>{p.title}</h2>
+                <ProjectFacts project={p} compact />
                 <p>{p.work}</p>
                 {p.functionality && (
                   <p className="functionality">
@@ -132,9 +145,10 @@ export default function Portfolio() {
                   <Link viewTransition to={'/portfolio/' + p.id}>
                     <ProjectScreen project={p} />
                     <p className="mono">
-                      {p.displayId} / {p.category}
+                      Project {p.displayId}
                     </p>
                     <h3>{p.title}</h3>
+                    <ProjectFacts project={p} compact />
                   </Link>
                   <Website {...p} />
                 </article>

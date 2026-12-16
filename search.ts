@@ -1,3 +1,4 @@
+import { servicePages } from './src/servicePages';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pages } from './src/components/Navigation';
 import { policies } from './src/components/Footer';
@@ -7,7 +8,7 @@ import { PROJECTS } from './src/constants';
 
 const base = 'https://www.noxstdio.com';
 const projectPaths = PROJECTS.map(({ id }) => '/portfolio/' + id);
-const routes = [...pages.map(([, path]) => path), ...projectPaths, ...policies.map(([, path]) => path)];
+const routes = Array.from(new Set([...servicePages.map(p=>'/services/'+p.slug), ...pages.map(([, path]) => path), ...projectPaths, ...policies.map(([, path]) => path)]));
 const resources = ['/llms.txt', '/llms-full.txt'];
 // Preserve editorial dates across rebuilds. Omit lastmod on new entries until dated.
 const dates = new Map(
@@ -49,7 +50,7 @@ const full = [
   '## Services',
   '[Services and rates](' +
     base +
-    '/services). All prices are negotiable. I’ll confirm the scope, price and timeline before I start. After launch, I hand over the files.',
+    '/services). All prices are negotiable. We’ll confirm the scope, price and timeline before we start. After launch, we hand over the files.',
   ...services.map((s) =>
     [
       '### [' + s.name + '](' + base + '/services#' + s.id + ')',
@@ -63,12 +64,12 @@ const full = [
   '[Common questions](' + base + '/services#questions)',
   ...questions.map(([q, a]) => '### ' + q + '\n\n' + a),
   '## Projects',
-  'I host every site in [my portfolio](' +
+  'We present client work and our own ventures in [our portfolio](' +
     base +
-    '/portfolio). The client homepages use changed names, logos and stock photography to protect client identities. NOX Archive and The NOX Projects are my own work.',
+    '/portfolio). The client homepages use changed names, logos and stock photography to protect client identities. The NOX Projects, NOX Archive and NOX Afterhours are our own work.',
   PROJECTS.map((p, i) => '- [' + p.title + '](' + base + projectPaths[i] + '). ' + p.work).join('\n'),
   '## Contact',
-  '[Get a quote](' + base + '/contact) or email info@noxstdio.com. I reply within 72 hours.',
+  '[Get a quote](' + base + '/contact) or email info@noxstdio.com. We reply within 72 hours.',
   '## Policies',
   policies.map(([name, path]) => '- [' + name + '](' + base + path + ')').join('\n'),
 ].join('\n\n');

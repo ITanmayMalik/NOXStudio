@@ -1,6 +1,8 @@
+import { draftFrameSites } from '../portfolioDrafts';
 import { useState } from 'react';
 
-export const clientSites: Record<string, { name: string; folder: string }> = {
+export const clientSites: Record<string, { name: string; folder: string; localSite?: boolean }> = {
+  ...draftFrameSites,
   'brand-identity': { name: 'Driftline', folder: 'drift' },
   'startup-marketing': { name: 'Outset', folder: 'outset' },
   'photography-portfolio': { name: 'Ridge Index', folder: 'ridge' },
@@ -46,8 +48,7 @@ export function ClientFrame({ id, standalone = false }: { id: string; standalone
       </div>
       <div className={phone ? 'browser-content phone-size' : 'browser-content'}>{frame}</div>
       <figcaption>
-        The name, logo and images have been changed, using stock photography, to protect the client's
-        identity.
+        The name, logo and images have been changed, using stock photography, to protect the client's identity.
       </figcaption>
     </figure>
   );

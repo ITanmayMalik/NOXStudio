@@ -1,3 +1,4 @@
+import { servicePages } from '../servicePages';
 import { Link, useLocation } from 'react-router-dom';
 import { pages } from './Navigation';
 
@@ -16,8 +17,8 @@ export default function Footer() {
   const { pathname } = useLocation();
   const related: Record<string, [string, string, string]> = {
     '/privacy': ['How does this site use cookies?', 'Cookie notice', '/cookie-notice'],
-    '/cookie-notice': ['What happens to my enquiry?', 'Privacy policy', '/privacy'],
-    '/terms': ['What can I host?', 'Acceptable use', '/acceptable-use'],
+    '/cookie-notice': ['What happens to an enquiry?', 'Privacy policy', '/privacy'],
+    '/terms': ['What content can be hosted?', 'Acceptable use', '/acceptable-use'],
     '/acceptable-use': ['Who manages hosting?', 'Hosting terms', '/terms'],
   };
   const policy = related[pathname];
@@ -36,7 +37,7 @@ export default function Footer() {
               </>
             ) : (
               <>
-                <h2>Tell me about your project.</h2>
+                <h2>Tell us about your project.</h2>
                 <Link viewTransition className="btn" to="/contact">
                   Get a quote
                 </Link>
@@ -45,7 +46,7 @@ export default function Footer() {
           </div>
         )}
         <div className="foot-nav">
-          <div>
+          <div className="foot-brand">
             <Link viewTransition className="logo" to="/">
               <img src="/nox-white.svg" alt="NOX Studio home" loading="lazy" width="152" height="59" />
             </Link>
@@ -54,6 +55,7 @@ export default function Footer() {
           </div>
           {[
             ['Studio', pages],
+            ['Edmonton services', servicePages.map((p, i)=>[['Web design', 'Branding & graphic design', 'App development'][i],'/services/'+p.slug])],
             ['Legal', policies],
             ['Other sites', family],
           ].map(([label, items]: [string, string[][]]) => (
