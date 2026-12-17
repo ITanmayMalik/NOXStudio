@@ -175,6 +175,10 @@ const projects = [
 ] as const satisfies readonly Project[];
 
 export type ProjectId = (typeof projects)[number]['id'];
-export const PROJECTS: (Project & { id: ProjectId; displayId: string })[] = projects.map(
+/** The order shown on the site: Cedarvale takes a featured place and the catering site takes Cedarvale's old one. */
+const trade: Partial<Record<ProjectId, ProjectId>> = { 'catering-service-edmonton': 'cedarvale-retreat', 'cedarvale-retreat': 'catering-service-edmonton' };
+const ordered = projects.map((project) => (trade[project.id] ? projects.find((other) => other.id === trade[project.id])! : project));
+
+export const PROJECTS: (Project & { id: ProjectId; displayId: string })[] = ordered.map(
   (project, index) => ({ ...project, displayId: String(index + 1).padStart(2, '0') }),
 );
