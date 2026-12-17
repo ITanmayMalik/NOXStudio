@@ -40,7 +40,7 @@ export default function Home() {
             </Link>
           </div>
           <div>
-            {['brand-identity', 'photography-portfolio', 'artisan-bakery'].map((id, i) => {
+            {['brand-identity', 'catering-service-edmonton', 'artisan-bakery'].map((id, i) => {
               const project = PROJECTS.find((p) => p.id === id)!;
               return (
                 <Link viewTransition className="row" to={'/portfolio/' + id} key={id}>
