@@ -70,15 +70,16 @@ const projects = [
     alt: 'Sundae Club ice cream menu and sprinkle cone',
   },
   {
-    id: 'catering-service-edmonton',
-    title: 'Catering enquiries',
-    client: 'Corporate caterer',
-    location: 'EDMONTON, AB',
-    category: 'Web & Hosting',
+    id: 'photography-portfolio',
+    title: 'Photography portfolio',
+    client: 'Photographer',
+    location: 'NEW YORK CITY, NY',
+    category: 'Web, App & Hosting',
     year: '2025',
-    work: 'We built a menu planner and enquiry form and moved the website to managed hosting.',
-    functionality: 'Planners can send menu choices and event details together for a quote.',
-    alt: 'Gatherwell catering menu builder beside a grazing board',
+    work: 'We organised the photographs into sets. We built a gallery with a booking form and a companion app.',
+    functionality:
+      'The photographer can share a set from a phone. Clients can browse the photos and request a booking.',
+    alt: 'Ridge Index landscape gallery with mountain photographs',
   },
   {
     id: 'la-clothing-brand',
@@ -92,16 +93,15 @@ const projects = [
     alt: 'Relay Dept. track collection with sprinter and drop countdown',
   },
   {
-    id: 'photography-portfolio',
-    title: 'Photography portfolio',
-    client: 'Photographer',
-    location: 'NEW YORK CITY, NY',
-    category: 'Web, App & Hosting',
+    id: 'catering-service-edmonton',
+    title: 'Catering enquiries',
+    client: 'Corporate caterer',
+    location: 'EDMONTON, AB',
+    category: 'Web & Hosting',
     year: '2025',
-    work: 'We organised the photographs into sets. We built a gallery with a booking form and a companion app.',
-    functionality:
-      'The photographer can share a set from a phone. Clients can browse the photos and request a booking.',
-    alt: 'Ridge Index landscape gallery with mountain photographs',
+    work: 'We built a menu planner and enquiry form and moved the website to managed hosting.',
+    functionality: 'Planners can send menu choices and event details together for a quote.',
+    alt: 'Gatherwell catering menu builder beside a grazing board',
   },
   {
     id: 'artisan-bakery',
@@ -175,8 +175,8 @@ const projects = [
 ] as const satisfies readonly Project[];
 
 export type ProjectId = (typeof projects)[number]['id'];
-/** The order shown on the site: Cedarvale takes a featured place and the catering site takes Cedarvale's old one. */
-const trade: Partial<Record<ProjectId, ProjectId>> = { 'catering-service-edmonton': 'cedarvale-retreat', 'cedarvale-retreat': 'catering-service-edmonton' };
+/** The order shown on the site: Cedarvale takes photography's featured place and photography takes Cedarvale's old one. */
+const trade: Partial<Record<ProjectId, ProjectId>> = { 'photography-portfolio': 'cedarvale-retreat', 'cedarvale-retreat': 'photography-portfolio' };
 const ordered = projects.map((project) => (trade[project.id] ? projects.find((other) => other.id === trade[project.id])! : project));
 
 export const PROJECTS: (Project & { id: ProjectId; displayId: string })[] = ordered.map(
