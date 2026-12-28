@@ -1,19 +1,21 @@
 # NOX Studio
 
-An Alberta design studio, part of [The NOX Projects](https://thenoxprojects.com). [NOX Afterhours](https://www.noxafterhours.com) is a luxury streetwear label. [NOX Archive](https://noxarchive.ca) is at noxarchive.ca.
+NOX Studio is an Alberta design and software studio. We help businesses build a visual identity, launch a website and create apps or tools for the people who use them every day.
 
-Install with `npm ci`. Run `npm run dev` for local development, `npm run lint` for TypeScript and `npm run build` to build the site. Preview the production build with `npm run preview` on Node 22.18+.
+[Browse our portfolio](https://www.noxstdio.com/portfolio) · [Request a quote](https://www.noxstdio.com/contact)
 
-Vite builds the React app. The build runs npm run search before rendering. It uses the navigation, policies, projects, services, FAQs and the introduction in public/llms.txt to generate public/sitemap.xml and public/llms-full.txt. Keep public/llms.txt current and only update lastmod dates in the sitemap for pages with substantial changes. The generator preserves those dates. Run npm run search -- --check to detect stale files. The render step uses the sitemap to generate HTML, metadata and social previews. Express serves the generated pages and handles Markdown requests.
+## What are you working on?
 
-## Production configuration
+| Your goal | How we can help |
+| --- | --- |
+| Launch a brand | Create a logo, colour palette, typography and graphics for print and digital use. |
+| Update a website | Rethink the layout, make key information easier to find and build pages that work on phones and desktops. |
+| Bring an app to customers | Design the screens and build an iOS or Android experience around what customers need to do. |
+| Simplify a daily task | Build custom software for a workflow your team currently manages by hand. |
+| Keep a site online | Arrange managed hosting for your website. |
 
-Run npm start behind a TLS reverse proxy. Express listens on 127.0.0.1 by default. Configure PORT and BIND_HOST for the host. Set TRUST_PROXY to the actual proxy IP or CIDR if it isn't on loopback. Only expose Express through that proxy. Have the proxy replace incoming forwarded headers, preserve Host and set X-Forwarded-Proto and X-Forwarded-For. Keep the parent domain allowed in any CDN framing policy. Restart after rebuilding to refresh the CSS hash.
+## Starting a conversation
 
-Supply SMTP_HOST, SMTP_USER, SMTP_PASSWORD and SMTP_PORT (465 for TLS or 587 for STARTTLS) through the server's secret settings. Never use a VITE_ prefix or commit credentials. The sender must be authorised to send from info@noxstdio.com. Test a quote and verify delivery there. Unconfigured delivery returns 503 and the page offers direct email. No automated reply goes to the visitor.
+Send us a short description of your project, who it’s for and what you want them to be able to do. If you have a deadline, a budget range or a current website, include those too. A few sentences are enough to get started.
 
-Run npm test for the offline form checks. Rate limits are in memory per process. Use shared limits at the edge for multiple replicas. Check the hosting and mail providers' storage locations and retention practices against the privacy notice before publishing.
-
-## Hostinger Web Hosting
-
-The existing noxstdio.com domain runs PHP 8.3. On Node 22.18+ run npm run build and then node hosting/prepare.mjs. Upload the generated .hostinger/studio-* directory to public_html with its name intact. Check the release before replacing the root .htaccess with .hostinger/active.htaccess. Keep a copy of the previous rules for rollback. Change the active rules last. The PHP endpoint uses the local mail service with a fixed sender and recipient. Confirm receipt in the studio inbox before relying on delivery. The Express deployment above still uses SMTP.
+[Explore our services](https://www.noxstdio.com/services) · [Tell us about your project](https://www.noxstdio.com/contact)
